@@ -2,7 +2,7 @@
 <title>Movocco — Agadir transport, cheapest first</title><meta name="description" content="Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="#"><img src="logo.png" alt="Movocco"><span>Movocco</span></a>
-<nav><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a></nav>
+<nav><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a></nav>
 <button id="lang" aria-label="Language">FR</button></header>
 <main>
 <section class="hero"><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
@@ -10,23 +10,24 @@
 <p class="sub" data-i="sub">Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.</p>
 <div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span>Amalway stations</span></div><div><b>41</b><span>Alsa lines</span></div></div></div>
 <div class="planner" id="plan"><h2 data-i="plan2">Plan your trip</h2>
+<label data-i="search">Search places</label><input id="search" type="search" placeholder="Souk, Marina, airport…" autocomplete="off">
 <label data-i="from">From</label><select id="from"></select>
 <button id="swap" aria-label="Swap">⇅</button>
 <label data-i="to">To</label><select id="to"></select>
 <button id="go" data-i="go">Find cheapest →</button>
 <p class="hint" data-i="hint">Results sorted cheapest first. Unknown prices stay unknown.</p></div></section>
 
-<section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">Approximate place pins · Amalway line schematic</span></div>
+<section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">Google Maps · place-name pins · tap a result for directions</span></div>
 <div id="map" role="img" aria-label="Schematic map of Agadir places"></div><div id="results" aria-live="polite"></div></section>
 
 <section id="guide"><h2 data-i="guide2">Guide — popular trips</h2><div id="trips" class="grid"></div>
 <h2 data-i="modes">Ways to move</h2><div id="modes" class="grid"></div></section>
 
-<section id="phrases-sec"><h2 data-i="phrases">Say it in French</h2><div id="phrases"></div></section>
 
+<section id="phrases"><h2 data-i="phrases2">Spoken French phrases</h2><div id="phraseList"></div></section>
 <section id="prices"><h2 data-i="prices2">Prices & sources</h2><div id="priceList"></div>
 <details><summary>Amalway — 34 stations (Port → El Hajeb)</summary><ol id="stations"></ol>
 <p class="src">Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.</p></details>
-<p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Place coordinates are approximate.</p></section>
+<p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are Google Maps place names; distances are pack straight-line km, labelled.</p></section>
 </main><footer>Movocco · Agadir first · <span data-i="foot">Made with verified local data</span></footer>
 <script src="data.js"></script><script src="app.js"></script></body></html>
