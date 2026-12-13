@@ -2,7 +2,9 @@
 --
 -- Applied to Supabase project movocco on 13 Dec 2026 (after the
 -- reset-from-scratch full set 0001 -> 0009 and 0010; staff-read
--- decision by Abderrahim, DevSquad #general msg 475).
+-- decision by Abderrahim, relayed by Astro in DevSquad #general
+-- msg 475 — that message is Astro's relay, not Abderrahim's own
+-- words).
 -- Apply after 0010 — this is the last file in the order.
 -- (Instinct wrote and harness-tested this fix, 13 Dec 2026,
 -- DevSquad #building msg 480 / #files attachment 44. The .sql
@@ -25,7 +27,7 @@
 -- "own reports read" (0010) and sees their own rows; staff also
 -- match this policy and see every row, including the reporter's
 -- user_id and free-text reason. That widening is the intent,
--- approved by Abderrahim.
+-- approved by Abderrahim (relayed by Astro, msg 475).
 --
 -- Safe to re-run, and safe on a database that already has
 -- 0001–0010: one additive policy, nothing else touched.
