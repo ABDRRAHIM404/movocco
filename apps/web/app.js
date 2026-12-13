@@ -61,3 +61,8 @@ $('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('
 if($('search'))$('search').oninput=options;
 $('lang').onclick=()=>{lang=lang==='en'?'fr':'en';render()};
 render();
+// Motion: scroll reveal + header shadow (respect reduced motion via CSS)
+(function(){var els=document.querySelectorAll('.mapwrap,section,footer');els.forEach(function(e){e.classList.add('reveal')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
+else els.forEach(function(e){e.classList.add('in')});
+addEventListener('scroll',function(){document.querySelector('header').classList.toggle('scrolled',scrollY>10)},{passive:true});})();
