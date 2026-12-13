@@ -4,19 +4,20 @@
 // price_current 5 DH = local ground check 13 Dec 2026, not a published tariff. Unknown stays null.
 window.MOVOCCO={
 checked:"2026-12-13",
-// q = Google Maps place-name query (central map). No invented/approximate coordinates are
-// used for pins, distances or walking thresholds — pack straight-line km only, labelled.
+// q = Google Maps place-name query (central map). lat/lon/stop = real ALSA stop coordinates
+// from Instinct data.js v3.1 (DevSquad #files attachment 18, read 2026-12-13): pin is a bus
+// stop, not a doorway. Walking uses pack straight-line km only, labelled.
 places:[
-{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
-{id:"corniche",en:"Agadir Corniche / Beach",fr:"Corniche / Plage d'Agadir",q:"Agadir Corniche Beach, Morocco",kind:"Beach"},
-{id:"souk",en:"Souk El Had",fr:"Souk El Had",q:"Souk El Had, Agadir, Morocco",kind:"Market",amalway:"Souk El Had"},
-{id:"marina",en:"Marina / Le Port",fr:"Marina / Le Port",q:"Agadir Marina, Morocco",kind:"Marina",amalway:"Port"},
-{id:"oufella",en:"Agadir Oufella Kasbah",fr:"Kasbah Agadir Oufella",q:"Agadir Oufella Kasbah, Morocco",kind:"Landmark"},
-{id:"gare",en:"Agadir Bus Station",fr:"Gare routière d'Agadir",q:"Gare Routière Agadir, Morocco",kind:"Station"},
-{id:"taghazout",en:"Taghazout",fr:"Taghazout",q:"Taghazout, Morocco",kind:"Village",outside:true},
-{id:"crocoparc",en:"Crocoparc",fr:"Crocoparc",q:"Crocoparc Agadir, Morocco",kind:"Attraction",outside:true},
-{id:"airport",en:"Agadir Al Massira Airport",fr:"Aéroport Agadir Al Massira",q:"Agadir Al Massira Airport, Morocco",kind:"Airport",outside:true},
-{id:"elhajeb",en:"El Hajeb (Tikiouine) — Amalway terminus",fr:"El Hajeb (Tikiouine) — terminus Amalway",q:"El Hajeb Tikiouine Agadir, Morocco",kind:"Station",amalway:"El Hajeb",outside:true}
+{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4175,lon:-9.6000,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
+{id:"corniche",en:"Agadir Corniche / Beach",fr:"Corniche / Plage d'Agadir",lat:30.4237,lon:-9.6103,stop:"Al Mouggar",q:"Agadir Corniche Beach, Morocco",kind:"Beach"},
+{id:"souk",en:"Souk El Had",fr:"Souk El Had",lat:30.4137,lon:-9.5782,stop:"Souk El Had Entree 6",q:"Souk El Had, Agadir, Morocco",kind:"Market",amalway:"Souk El Had"},
+{id:"marina",en:"Marina / Le Port",fr:"Marina / Le Port",lat:30.4298,lon:-9.6147,stop:"MARINA",q:"Agadir Marina, Morocco",kind:"Marina",amalway:"Port"},
+{id:"oufella",en:"Agadir Oufella Kasbah",fr:"Kasbah Agadir Oufella",lat:30.4299,lon:-9.6237,stop:"Agadir Kasbah Oufela",q:"Agadir Oufella Kasbah, Morocco",kind:"Landmark"},
+{id:"gare",en:"Agadir Bus Station",fr:"Gare routière d'Agadir",lat:30.4165,lon:-9.5663,stop:"Gare Routiere",q:"Gare Routière Agadir, Morocco",kind:"Station"},
+{id:"taghazout",en:"Taghazout",fr:"Taghazout",lat:30.5387,lon:-9.6958,stop:"Taghazout",q:"Taghazout, Morocco",kind:"Village",outside:true},
+{id:"crocoparc",en:"Crocoparc",fr:"Crocoparc",lat:30.3884,lon:-9.4833,stop:"CROCOPARC",q:"Crocoparc Agadir, Morocco",kind:"Attraction",outside:true},
+{id:"airport",en:"Agadir Al Massira Airport",fr:"Aéroport Agadir Al Massira",lat:30.3310,lon:-9.4104,stop:"Aeroport Massira",q:"Agadir Al Massira Airport, Morocco",kind:"Airport",outside:true},
+{id:"elhajeb",en:"El Hajeb (Tikiouine) — Amalway terminus",fr:"El Hajeb (Tikiouine) — terminus Amalway",lat:30.3760,lon:-9.4954,stop:"El Hajeb Tikiouine",q:"El Hajeb Tikiouine Agadir, Morocco",kind:"Station",amalway:"El Hajeb",outside:true}
 ],
 amalwayStations:["Port","La Marina","Mohammed V","Wilaya","Place Al Amal","Rue de la Foire","Al Inbiaat","La Résistance","Abattoirs","Al Kamra","Hay El Hassani","Souk El Had","Amsernate","Al Massira","Al Fidiya","Hassan I","Dakhla","Place Al Ouid","Salam","Facultés","Al Houda","L'Avenue","Ajdir","Place Argan","Ahl Souss","Tassila","Targa","Sidi Fares","Azghar","Assaka","Souiri","Souk Lakhmis","Azzaitoune","El Hajeb"],
 modes:[
@@ -43,7 +44,14 @@ routes:{
 "corniche|talborjt":{walkKm:1.2,options:[{mode:"alsa",fare:5,note:{en:"L8/L98, 1.0 km straight-line — or walk 1.2 km.",fr:"L8/L98, 1,0 km à vol d'oiseau — ou 1,2 km à pied."},time:{en:"Time not published",fr:"Temps non publié"}}]},
 "marina|souk":{options:[{mode:"amalway",fare:5,note:{en:"Amalway Port → Souk El Had. No direct Alsa bus: Marina is L12 only (Marina–Aït Melloul round the bay, never reaches Souk El Had).",fr:"Amalway Port → Souk El Had. Pas de bus Alsa direct : Marina = L12 seul (Marina–Aït Melloul par la baie, n'atteint jamais Souk El Had)."},time:{en:"Segment time not published",fr:"Temps de segment non publié"}}]},
 "elhajeb|souk":{options:[{mode:"amalway",fare:5,note:{en:"Amalway Souk El Had → El Hajeb. Segment time NOT published — ~45 min is the operator's whole-line (Port→El Hajeb) launch figure, not this segment.",fr:"Amalway Souk El Had → El Hajeb. Temps de segment NON publié — ~45 min est le chiffre de lancement de la ligne entière (Port→El Hajeb), pas ce segment."},time:{en:"Segment time not published",fr:"Temps de segment non publié"}}]},
-"elhajeb|marina":{options:[{mode:"amalway",fare:5,note:{en:"Amalway whole line Port → El Hajeb, 34 stations. ~45 min is the operator launch figure for the whole line.",fr:"Amalway ligne entière Port → El Hajeb, 34 stations. ~45 min = chiffre de lancement opérateur pour la ligne entière."},time:{en:"~45 min whole line (launch figure)",fr:"~45 min ligne entière (lancement)"}}]}
+"elhajeb|marina":{options:[{mode:"amalway",fare:5,note:{en:"Amalway whole line Port → El Hajeb, 34 stations. ~45 min is the operator launch figure for the whole line.",fr:"Amalway ligne entière Port → El Hajeb, 34 stations. ~45 min = chiffre de lancement opérateur pour la ligne entière."},time:{en:"~45 min whole line (launch figure)",fr:"~45 min ligne entière (lancement)"}}]},
+// Dataset-generated pairs (Instinct, DevSquad #building msg 380). Two of his six held back
+// by head decision: corniche|souk (boarding stop name "Camping Med V V" reads as a typo)
+// and elhajeb|talborjt (alighting stop not named El Hajeb) — not shipped until names verified.
+"corniche|taghazout":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Zone fare published — STALE (pre-January), current fare unknown",fr:"Tarif de zone publié — PÉRIMÉ (avant janvier), tarif actuel inconnu"},note:{en:"Alsa L32, board Al Mouggar V, get off Taghazout, 17 stops, 15.2 km straight-line. Outside Agadir boundary — 5 DH city fare does not apply.",fr:"Alsa L32, montée Al Mouggar V, descente Taghazout, 17 arrêts, 15,2 km à vol d'oiseau. Hors limite d'Agadir — le 5 DH urbain ne s'applique pas."},time:{en:"Time not published",fr:"Temps non publié"}}]},
+"gare|souk":{walkKm:0.7,options:[{mode:"alsa",fare:5,note:{en:"Alsa L2, board Entree amsernat-Ecole, get off Marche Des Poissons, 1 stop, 0.7 km straight-line.",fr:"Alsa L2, montée Entree amsernat-Ecole, descente Marche Des Poissons, 1 arrêt, 0,7 km à vol d'oiseau."},time:{en:"Time not published",fr:"Temps non publié"}}]},
+"gare|marina":{options:[{mode:"alsa",fare:5,note:{en:"Alsa L12, board MARINA V, get off Gare Routiere V, 10 stops, 4.9 km straight-line (round the bay).",fr:"Alsa L12, montée MARINA V, descente Gare Routiere V, 10 arrêts, 4,9 km à vol d'oiseau (par la baie)."},time:{en:"Time not published",fr:"Temps non publié"}}]},
+"marina|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Marina→Kasbah. Reach Pied Oufela on foot/taxi first, then Alsa L24, board Pied Oufela Agadir, get off Agadir Kasbah Oufela, 1 stop, 0.8 km straight-line.",fr:"Pas de bus direct Marina→Kasbah. Rejoindre d'abord Pied Oufela à pied/taxi, puis Alsa L24, montée Pied Oufela Agadir, descente Agadir Kasbah Oufela, 1 arrêt, 0,8 km à vol d'oiseau."},time:{en:"Time not published",fr:"Temps non publié"}}]}
 },
 trips:[
 {from:"airport",to:"talborjt",en:"Airport → City centre",fr:"Aéroport → Centre-ville",note:{en:"L-AE shuttle 50 DH single / 80 return to P.E. Vallée des oiseaux, then ~1.5 km to Talborjt.",fr:"Navette L-AE 50 DH aller / 80 aller-retour jusqu'à P.E. Vallée des oiseaux, puis ~1,5 km vers Talborjt."}},

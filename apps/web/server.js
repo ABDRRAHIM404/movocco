@@ -25,7 +25,7 @@ function headers(res, type) {
     "frame-src https://maps.google.com https://www.google.com; connect-src 'self'; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 }
-function json(res, code, obj) { headers(res, 'application/json'); res.writeHead(code); res.end(JSON.stringify(obj)); }
+function json(res, code, obj) { headers(res, 'application/json'); res.writeHead(code); res.end(res.req.method === 'HEAD' ? undefined : JSON.stringify(obj)); }
 
 // Cheapest-first plan from verified route table only. Unknown fares stay null, sorted last.
 function plan(fromId, toId) {
@@ -48,7 +48,7 @@ function plan(fromId, toId) {
 }
 
 const server = http.createServer((req, res) => {
-  if (req.method !== 'GET') return json(res, 405, { error: 'method not allowed' });
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method not allowed' });
   let url;
   try { url = new URL(req.url, 'http://127.0.0.1'); } catch { return json(res, 400, { error: 'bad url' }); }
   const p = url.pathname;
@@ -70,7 +70,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');
-    res.writeHead(200); res.end(buf);
+    res.writeHead(200); res.end(req.method === 'HEAD' ? undefined : buf);
   });
 });
 
