@@ -1,9 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081c33">
 <title>Movocco — Agadir transport, cheapest first</title><meta name="description" content="Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.">
 <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#plan">Skip to trip planner</a>
 <header><a class="brand" href="#"><img src="logo-dark.png" alt="Movocco — Travel Plan Explore Morocco"></a>
-<nav><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a></nav>
-<button id="lang" aria-label="Language">FR</button></header>
+<nav aria-label="Primary"><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a></nav>
+<button id="lang" aria-label="Switch to French">FR</button></header>
 <main>
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
 <h1 data-i="h1">Get around Agadir,<br><em>cheapest first.</em></h1>
@@ -13,14 +15,14 @@
 <label class="field field-wide"><span data-i="search">Search places</span><input id="search" type="search" placeholder="Souk, Marina, airport…" autocomplete="off"></label>
 <div class="pairs">
 <label class="field"><span data-i="from">From</span><select id="from"></select></label>
-<button id="swap" aria-label="Swap">⇅</button>
+<button id="swap" aria-label="Swap start and destination">⇅</button>
 <label class="field"><span data-i="to">To</span><select id="to"></select></label>
 </div>
 <button id="go" data-i="go">Find cheapest →</button>
 <p class="hint" data-i="hint">Results sorted cheapest first. Unknown prices stay unknown.</p></div></section>
 
 <section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">OpenStreetMap · pins are ALSA bus stops from the dataset</span></div>
-<div id="map" aria-live="polite"></div><div id="results" aria-live="polite"></div></section>
+<div id="map" role="region" aria-label="Map of Agadir with ALSA bus stop pins" aria-live="polite"></div><div id="results" aria-live="polite"></div></section>
 
 <section id="guide"><h2 data-i="guide2">Guide — popular trips</h2><div id="trips" class="grid"></div>
 <h2 data-i="modes">Ways to move</h2><div id="modes" class="grid"></div></section>
@@ -31,5 +33,6 @@
 <details><summary>Amalway — 34 stations (Port → El Hajeb)</summary><ol id="stations"></ol>
 <p class="src">Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.</p></details>
 <p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are the ALSA stops nearest each place, with their dataset coordinates — a stop is not a doorway. Distances are straight-line km from the pack, labelled.</p></section>
-</main><footer>Movocco · Agadir first · <span data-i="foot">Made with verified local data</span></footer>
+</main>
+<nav class="bottomnav" aria-label="Mobile"><a href="#plan"><span class="bi" aria-hidden="true">🧭</span><span data-i="plan">Plan</span></a><a href="#guide"><span class="bi" aria-hidden="true">🗺️</span><span data-i="guide">Guide</span></a><a href="#prices"><span class="bi" aria-hidden="true">🏷️</span><span data-i="prices">Prices</span></a><a href="#phrases"><span class="bi" aria-hidden="true">💬</span><span data-i="phrases">French phrases</span></a></nav><footer>Movocco · Agadir first · <span data-i="foot">Made with verified local data</span></footer>
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

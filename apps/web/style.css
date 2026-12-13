@@ -185,3 +185,130 @@ footer{background:linear-gradient(90deg,var(--navy),#0d2f52);color:#cfe0ef;borde
 .stoppop strong{font-size:14px}
 .stoppop span{font-size:12px;color:#607181}
 .maplibregl-popup-content{border-radius:14px;padding:10px 14px;box-shadow:0 10px 28px rgba(8,28,51,.25)}
+
+/* =====================================================================
+   UI/UX polish v4 (owner direction 2026-12-13) — professional UI,
+   laws of UI, purposeful motion. One consolidated layer on top of the
+   existing design identity: navy #102B46 / orange #F36D3C /
+   cyan #0D99B5 / warm bg #FAF9F6. No rebrand, no new dependencies.
+   ===================================================================== */
+:root{
+  /* 4/8pt spacing system + one radius system + one shadow system */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --r-s:12px;--r-m:16px;--r-l:20px;--r-xl:26px;--r-pill:999px;
+  --shadow-s:0 4px 14px rgba(8,28,51,.07);
+  --shadow-m:0 14px 34px rgba(8,28,51,.12);
+  --shadow-l:0 24px 60px rgba(8,28,51,.28);
+  /* Motion: 150–300ms, ease-out, transform/opacity only */
+  --ease:cubic-bezier(.2,.7,.2,1);--dur:220ms;
+  /* Text colours that pass WCAG AA on their backgrounds (checked):
+     price orange #F36D3C on white was 2.97:1 (fail) -> #C24E24 = 4.76:1.
+     Secondary text #64748B was 4.52:1 (borderline) -> #52677A = 5.57:1. */
+  --ink:#102B46;--ink-2:#33475E;--ink-3:#52677A;
+  --price:#C24E24;--surface:#fff;--line:#E4E9EC;--bg:#FAF9F6;
+}
+body{font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg)}
+::selection{background:rgba(243,109,60,.28)}
+
+/* --- Keyboard: one visible focus ring everywhere (was: almost none) --- */
+:focus-visible{outline:3px solid rgba(13,153,181,.65);outline-offset:2px;border-radius:var(--r-s)}
+select:focus-visible,#search:focus-visible{outline:3px solid rgba(243,109,60,.55);outline-offset:1px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy2);color:#fff;padding:12px 18px;border-radius:0 0 var(--r-m) 0;z-index:50;font-weight:700}
+.skip:focus{left:0}
+
+/* --- Fitts's law: every touch target at least 44px --- */
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+#lang{min-height:44px}
+.mapcard-link{display:inline-flex;align-items:center;min-height:44px}
+summary{display:flex;align-items:center;min-height:44px}
+.result .dirlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0B7A91;text-decoration:none}
+.result .dirlink:hover{text-decoration:underline}
+/* Stop pins: 44px invisible hit area, 16px visible dot (was 16px total) */
+.stopdot{width:44px;height:44px;background:transparent;border:0;box-shadow:none;position:relative}
+.stopdot:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#0D99B5;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(8,28,51,.4);transition:transform var(--dur) var(--ease),background var(--dur)}
+.stopdot:hover,.stopdot:focus-visible{background:transparent}
+.stopdot:hover:after,.stopdot:focus-visible:after{background:#F36D3C;transform:scale(1.25)}
+
+/* --- Hierarchy & contrast fixes --- */
+.src{color:var(--ink-3)}
+.price{color:var(--price);font-size:22px;letter-spacing:-.01em}
+.badge.warn{color:#7A5F00} /* was 4.44:1, now AA */
+#go{background:linear-gradient(90deg,#E85A28,#D9531F);min-height:56px;font-size:17px}
+#go:hover{background:linear-gradient(90deg,#D9531F,#C24E24)}
+section>h2,.maphead h2{margin:0 0 var(--s5)}
+.card,.prow,.result{border-color:var(--line);border-radius:var(--r-l)}
+.card{box-shadow:var(--shadow-s)}
+/* Von Restorff: the cheapest result must be unmistakable */
+.result.best{border:2px solid var(--orange);background:linear-gradient(90deg,#FFF4EC,#fff);box-shadow:var(--shadow-m)}
+.result.best .badge{background:var(--orange);color:#fff}
+/* Similarity with difference: trips = actions, modes = info, phrases = quotes */
+.trip{position:relative;padding-right:52px}
+.trip:after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:900;color:var(--orange);transition:transform var(--dur) var(--ease)}
+.trip:hover:after{transform:translate(4px,-50%)}
+.card .icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--r-m);background:#FDEEE6;font-size:28px}
+#phraseList .prow{border-left:4px solid #0D99B5;border-radius:var(--r-m)}
+#priceList .prow{border-radius:var(--r-m)}
+
+/* --- Motion: shorter, staggered, purposeful (was .8s everything) --- */
+.hero-copy>*{animation-duration:.55s}
+.planner{animation-duration:.6s}
+.reveal{transform:translateY(16px);transition:opacity .45s ease,transform .45s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result{animation:fadeUp .35s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+.result:hover{transform:translateY(-2px)} /* was translateX: jittery */
+.card:hover{transform:translateY(-4px)}
+button{transition:transform var(--dur) var(--ease),background var(--dur),box-shadow var(--dur)}
+button:active{transform:scale(.98)}
+.mpin>span{animation:pinPop .3s var(--ease) both}
+@keyframes pinPop{from{opacity:0;transform:translate(-6px,-80%) scale(.8)}to{opacity:1}}
+.mpin.e>span{animation-name:pinPopE}
+@keyframes pinPopE{from{opacity:0;transform:translate(calc(-100% + 6px),-2px) scale(.8)}to{opacity:1}}
+
+/* --- Doherty threshold: instant skeleton feedback on search --- */
+.skel{display:grid;gap:12px}
+.skel div{height:92px;border-radius:var(--r-l);border:1px solid var(--line);
+  background:linear-gradient(100deg,#fff 40%,#F1E9DF 50%,#fff 60%);background-size:200% 100%;
+  animation:shimmer 1s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* Designed empty state (was: silently blank) */
+.empty{border:2px dashed #D8C9B8;border-radius:var(--r-l);padding:var(--s6) var(--s5);
+  text-align:center;color:var(--ink-2);background:#FFFDF9}
+.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:var(--s2)}
+
+/* --- Jakob's law: mobile gets a familiar bottom tab bar
+       (was: navigation simply disappeared under 820px) --- */
+.bottomnav{display:none}
+@media(max-width:820px){
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(8,28,51,.96);backdrop-filter:blur(10px);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    min-height:52px;justify-content:center;color:#CFE0EF;text-decoration:none;
+    font-size:12px;font-weight:700;border-radius:var(--r-m)}
+  .bottomnav a .bi{font-size:20px;line-height:1}
+  .bottomnav a:active{background:rgba(243,109,60,.25);color:#fff}
+  body{padding-bottom:76px}
+  footer{padding-bottom:36px}
+}
+
+/* --- Dark scheme (identity kept: navy surfaces, orange accent) --- */
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0B1B2E;--surface:#122A44;--line:rgba(255,255,255,.12);
+    --ink:#E8EEF5;--ink-2:#C3D2E2;--ink-3:#9FB3C8;--price:#FF9A66}
+  body{background:var(--bg);color:var(--ink)}
+  .card,.prow,.result,details,.mapwrap{background:var(--surface);border-color:var(--line)}
+  .result.best{background:linear-gradient(90deg,#2A2118,var(--surface))}
+  .card p,.result p{color:var(--ink-2)}
+  section>h2,.maphead h2,.result h3,.card h3{color:var(--ink)}
+  .planner{background:var(--surface);color:var(--ink)}
+  .planner h2{color:var(--ink)}
+  select,#search{background:#0B1B2E;color:var(--ink);border-color:var(--line)}
+  .stats div{background:rgba(18,42,68,.94)} .stats span{color:var(--ink-3)}
+  .empty{background:#10233A;border-color:rgba(255,255,255,.2);color:var(--ink-2)}
+  .empty b{color:var(--ink)}
+  .skel div{background:linear-gradient(100deg,#122A44 40%,#1B3A5C 50%,#122A44 60%);background-size:200% 100%}
+  #stations{color:var(--ink-2)}
+  .mapcard{background:#10233A;border-color:var(--line)}
+  .stopname{color:var(--ink)} .stopmeta,.mapcard-note{color:var(--ink-3)}
+  .result .dirlink{color:#4FC3D9}
+}
