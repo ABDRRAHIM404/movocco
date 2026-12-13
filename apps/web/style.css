@@ -312,3 +312,29 @@ button:active{transform:scale(.98)}
   .stopname{color:var(--ink)} .stopmeta,.mapcard-note{color:var(--ink-3)}
   .result .dirlink{color:#4FC3D9}
 }
+
+/* =====================================================================
+   Microinteractions v5 (owner direction 2026-12-13): press spring,
+   expanding/growing cards, sliding tab highlight. 150-300ms,
+   transform/opacity only, interruptible (transitions retarget
+   mid-flight), fully off under prefers-reduced-motion below.
+   ===================================================================== */
+/* Button press: shrink a little, spring back with a slight overshoot */
+button,#go,#swap,#lang,.trip,.bottomnav a{
+  transition:transform 180ms cubic-bezier(.34,1.56,.64,1),background 180ms,box-shadow 180ms,border-color 180ms}
+button:active,#go:active,#swap:active,.trip:active{transform:scale(.96)}
+/* Expanding cards: results grow from where they are (top edge anchored) */
+.result{transform-origin:top center;animation-name:growIn}
+@keyframes growIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+.card{transform-origin:center}
+.card:active{transform:scale(.98)}
+/* Sliding tab highlight: active nav link keeps the orange underline,
+   bottom tab gets a pill that transitions between tabs */
+header nav a.active{color:#fff}
+header nav a.active:after{width:100%}
+.bottomnav a{position:relative;transition:background 220ms,color 220ms,transform 180ms cubic-bezier(.34,1.56,.64,1)}
+.bottomnav a.active{background:rgba(243,109,60,.28);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

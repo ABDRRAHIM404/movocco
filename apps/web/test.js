@@ -118,6 +118,18 @@ const { server, plan } = require('./server.js');
   }
   assert(appJs.includes('/api/plan') && appJs.includes('localRows'), 'UI planner uses API with local fallback');
   assert(index.includes('Explore Morocco'), 'owner slogan in index');
+  // Microinteractions v5: press spring, growing cards, sliding tab
+  // highlight, FLIP animated sorting, counters, reduced-motion guards.
+  const cssMicro = require('fs').readFileSync(__dirname + '/style.css', 'utf8');
+  assert(cssMicro.includes('cubic-bezier(.34,1.56,.64,1)'), 'press spring overshoot easing');
+  assert(cssMicro.includes('@keyframes growIn') && cssMicro.includes('transform-origin:top center'), 'cards grow from place');
+  assert(cssMicro.includes('.bottomnav a.active') && cssMicro.includes('header nav a.active:after'), 'sliding tab highlight styles');
+  assert(cssMicro.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion guard in CSS');
+  assert(appJs.includes('data-key=') && appJs.includes('getBoundingClientRect'), 'FLIP animated sorting hooks');
+  assert(appJs.includes('setActive') && appJs.includes('translateX(${next > current'), 'slide direction by nav order');
+  assert(appJs.includes("querySelectorAll('.stats b')"), 'hero number counters');
+  assert(appJs.includes('clearTimeout(_searchTimer)'), 'interruptible search (latest wins)');
+  assert(appJs.includes("matchMedia('(prefers-reduced-motion: reduce)')"), 'JS reduced-motion check');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

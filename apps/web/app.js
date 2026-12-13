@@ -64,7 +64,7 @@ for(const id of ['petit','grand','app']){const m=mode(id);rows.push({...m,note:'
 rows.sort((x,y)=>(x.fare??999)-(y.fare??999));
 return{rows,note:route&&route.note?route.note[lang]:route?'':T[lang].nodirect}}
 function renderRows(a,b,rows,note){$('results').innerHTML=`<h3>${esc(a[lang])} → ${esc(b[lang])}</h3>`+(note?`<p class="src">${esc(note)}</p>`:'')+rows.map((r,i)=>`
-<article class="result${i===0&&r.fare!==null?' best':''}" style="--i:${i}"><div class="icon" aria-hidden="true">${r.icon}</div><div><h3>${esc(r[lang])} ${i===0&&r.fare!==null?`<span class="badge">${T[lang].cheapest}</span>`:''} ${r.fare===null?`<span class="badge warn">${T[lang].unknown}</span>`:''}</h3>
+<article class="result${i===0&&r.fare!==null?' best':''}" data-key="${esc(r.id||r.mode||i)}" style="--i:${i}"><div class="icon" aria-hidden="true">${r.icon}</div><div><h3>${esc(r[lang])} ${i===0&&r.fare!==null?`<span class="badge">${T[lang].cheapest}</span>`:''} ${r.fare===null?`<span class="badge warn">${T[lang].unknown}</span>`:''}</h3>
 <p><b>${esc(r.fareLabel[lang])}</b>${r.note?' · '+esc(r.note):''}</p><p class="src">${T[lang].time}: ${esc(r.time||'—')} · ${esc(r.source)} ${T[lang].checked} ${r.checked}.</p>
 <a class="dirlink" href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${T[lang].dirs}</a></div>
 <div class="price">${r.fare===null?'—':r.fare+' DH'}</div></article>`).join('')}
@@ -84,7 +84,7 @@ $('priceList').innerHTML=D.prices.map(p=>`<div class="prow"><b>${esc(p[lang])}</
 $('phraseList').innerHTML=D.phrases.map(p=>`<div class="prow"><b lang="fr">${esc(p.fr)}</b><br><span class="src">${esc(p.en)}</span></div>`).join('');
 $('stations').innerHTML=D.amalwayStations.map(s=>`<li>${esc(s)}</li>`).join('');results()}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function search(){if(reducedMotion()){results();return}$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;setTimeout(results,180)}
+let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
 $('go').onclick=search;$('from').onchange=search;$('to').onchange=search;
 $('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
 if($('search'))$('search').oninput=options;
@@ -95,3 +95,81 @@ render();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
 else els.forEach(function(e){e.classList.add('in')});
 addEventListener('scroll',function(){document.querySelector('header').classList.toggle('scrolled',scrollY>10)},{passive:true});})();
+
+/* =====================================================================
+   Microinteractions v5 (owner direction 2026-12-13, shiv.remastered
+   reel): animated sorting (FLIP), sliding tab highlight, slide
+   direction, number counters. Press spring + card grow live in
+   style.css. All of it: 150-300ms, transform/opacity only,
+   interruptible, and off under prefers-reduced-motion.
+   ===================================================================== */
+(function microinteractions() {
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Animated sorting: when cheapest-first order changes, each result row
+     visibly travels from its old position to its new one (FLIP). */
+  const originalRenderRows = renderRows;
+  renderRows = function (a, b, rows, note) {
+    const before = new Map();
+    if (!reduced()) {
+      document.querySelectorAll('#results .result').forEach((el) => {
+        before.set(el.dataset.key, el.getBoundingClientRect().top);
+      });
+    }
+    originalRenderRows(a, b, rows, note);
+    if (!before.size) return;
+    document.querySelectorAll('#results .result').forEach((el) => {
+      const oldTop = before.get(el.dataset.key);
+      if (oldTop === undefined) return;
+      const dy = oldTop - el.getBoundingClientRect().top;
+      if (!dy) return;
+      el.animate(
+        [{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+        { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' }
+      );
+    });
+  };
+
+  /* Sliding tab highlight + slide direction: nav order decides whether
+     the page content nudges in from the right (forward) or left (back).
+     The active link carries the highlight; it transitions between tabs. */
+  const navLinks = [...document.querySelectorAll('header nav a, .bottomnav a')];
+  const order = ['#plan', '#guide', '#prices', '#phrases'];
+  let current = 0;
+  function setActive(hash, animate) {
+    const next = order.indexOf(hash);
+    if (next === -1) return;
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === hash));
+    if (animate && !reduced() && next !== current) {
+      const main = document.querySelector('main');
+      main.animate(
+        [
+          { transform: `translateX(${next > current ? 18 : -18}px)`, opacity: 0.6 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' }
+      );
+    }
+    current = next;
+  }
+  navLinks.forEach((a) =>
+    a.addEventListener('click', () => setActive(a.getAttribute('href'), true))
+  );
+  setActive('#plan', false);
+
+  /* Number counters: hero stats count up once, fast, landing exactly on
+     the real value. Prices are never counted (misread risk). */
+  document.querySelectorAll('.stats b').forEach((el) => {
+    const match = el.textContent.match(/^(\d+)(.*)$/);
+    if (!match || reduced()) return;
+    const target = Number(match[1]);
+    const suffix = match[2];
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / 600);
+      el.textContent = Math.round(target * p) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+})();
