@@ -68,9 +68,10 @@ export default function ResultsScreen() {
         <EmptyState title={t('resultsEmpty')} hint={t('resultsEmptyHint')} />
       ) : (
         <View style={{ gap: spacing.md }}>
-          {journeys.map((journey) => (
+          {journeys.map((journey, index) => (
             <JourneyCard
               key={journey.id}
+              index={index}
               journey={journey}
               originName={origin.names[locale]}
               destinationName={destination.names[locale]}

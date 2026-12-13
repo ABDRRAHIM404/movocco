@@ -75,7 +75,16 @@ export default function RootLayout() {
     <I18nProvider>
       <SettingsProvider>
         <StatusBar style="auto" />
-        <Stack screenOptions={{ headerShown: false }}>
+        {/* Slide direction: forward screens slide in from the right,
+            back navigation slides them out to the left. Reduced motion
+            turns the transition off. */}
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: reduceMotion ? 'none' : 'slide_from_right',
+            gestureEnabled: true,
+          }}
+        >
           <Stack.Screen name="index" />
           <Stack.Screen name="welcome" />
           <Stack.Screen name="(tabs)" />

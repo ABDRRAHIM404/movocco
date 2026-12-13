@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { GrowIn, PressableScale } from './motion';
 import { fontSize, scaled, spacing } from '../theme';
 import { useAppTheme } from '../hooks/useAppTheme';
 import { useI18n } from '../i18n/I18nContext';
@@ -11,11 +12,13 @@ interface JourneyCardProps {
   originName: string;
   destinationName: string;
   badges: { cheapest?: boolean; fastest?: boolean; fewest?: boolean };
+  /** Position in the results list, for the staggered grow-in. */
+  index?: number;
   onPress: () => void;
 }
 
 /** One journey option. Unknown fares/durations are shown as unknown. */
-export function JourneyCard({ journey, originName, destinationName, badges, onPress }: JourneyCardProps) {
+export function JourneyCard({ journey, originName, destinationName, badges, index = 0, onPress }: JourneyCardProps) {
   const { palette, textScale } = useAppTheme();
   const { t, locale } = useI18n();
 
@@ -39,7 +42,8 @@ export function JourneyCard({ journey, originName, destinationName, badges, onPr
   if (badges.fewest === true) rankBadges.push(t('fewestTransfers'));
 
   return (
-    <Pressable
+    <GrowIn index={index}>
+    <PressableScale
       accessibilityRole="button"
       onPress={onPress}
       style={[styles.card, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -81,7 +85,8 @@ export function JourneyCard({ journey, originName, destinationName, badges, onPr
       <Text style={[styles.link, { color: palette.accentText, fontSize: scaled(fontSize.md, textScale) }]}>
         {t('viewDetails')} ›
       </Text>
-    </Pressable>
+    </PressableScale>
+    </GrowIn>
   );
 }
 

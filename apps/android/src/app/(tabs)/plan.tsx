@@ -4,6 +4,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen } from '../../components/Screen';
 import { BrandHeader } from '../../components/BrandHeader';
 import { DemoBadge } from '../../components/DemoBadge';
+import { PressableScale } from '../../components/motion';
 import { fontSize, scaled, spacing } from '../../theme';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useI18n } from '../../i18n/I18nContext';
@@ -137,7 +138,7 @@ export default function PlanScreen() {
         </Pressable>
       </View>
 
-      <Pressable
+      <PressableScale
         accessibilityRole="button"
         disabled={!canSearch}
         onPress={() => {
@@ -153,7 +154,7 @@ export default function PlanScreen() {
         <Text style={[styles.searchText, { color: palette.onAccent, fontSize: scaled(fontSize.md, textScale) }]}>
           {t('searchJourneys')}
         </Text>
-      </Pressable>
+      </PressableScale>
 
       <Pressable
         accessibilityRole="button"
