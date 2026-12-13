@@ -269,6 +269,10 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     && appSrc.includes('m.confirm[lang].map(c=>`<li>${esc(c)}</li>`)'), 'mode detail fields escaped');
   const cssSrc = require('fs').readFileSync(__dirname + '/style.css', 'utf8');
   assert(cssSrc.includes('.mdet') && cssSrc.includes('.conf') && cssSrc.includes('.mnotv'), 'mode detail css present');
+  // Tile-failure fallback (Instinct #review 596): error listener, EN/FR message, offline note suppressed.
+  assert(appSrc.includes("maperr:'The map could not load its tiles") && appSrc.includes('maperr:'), 'maperr strings present');
+  assert(appSrc.includes("_map.on('error'") && appSrc.includes("mapFallback(el,a,b,'tiles')"), 'tile error falls back to stop card');
+  assert(appSrc.includes('mapCard(a,b,reason===\'tiles\')'), 'offline note suppressed on tile failure');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
