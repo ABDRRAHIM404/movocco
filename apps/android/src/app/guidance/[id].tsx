@@ -61,15 +61,15 @@ export default function GuidanceScreen() {
     steps.push({
       title: `${TRANSPORT_MODE_LABELS[leg.mode][locale]}: ${from}`,
       lines: [
-        `${t('boardingPoint')}: ${leg.boardingPoint}`,
-        `${t('direction')}: ${leg.direction}`,
+        `${t('boardingPoint')}: ${leg.boardingPoint[locale]}`,
+        `${t('direction')}: ${leg.direction[locale]}`,
       ],
     });
     steps.push({
       title: `${t('getOffAt')}: ${to}`,
       lines: [
         `${legFare} · ${legDuration}`,
-        ...(leg.note !== null ? [leg.note] : []),
+        ...(leg.note !== null ? [leg.note[locale]] : []),
         ...(leg.walking ? [t('walkNote')] : []),
       ],
     });

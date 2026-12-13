@@ -105,7 +105,7 @@ export default function StopDetailScreen() {
 
       <SourceBadge
         source={{
-          label: 'Movocco demo dataset',
+          label: { en: 'Movocco demo dataset', fr: 'Données de démonstration Movocco' },
           url: null,
           evidence: 'demo',
           measurement: 'estimated',

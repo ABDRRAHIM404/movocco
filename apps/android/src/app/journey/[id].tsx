@@ -92,10 +92,10 @@ export default function JourneyDetailScreen() {
         : `${leg.durationMin}–${leg.durationMax} min`;
     return (
       `${index + 1}. ${TRANSPORT_MODE_LABELS[leg.mode][locale]}: ${from} → ${to}\n` +
-      `   ${t('boardingPoint')}: ${leg.boardingPoint}\n` +
-      `   ${t('direction')}: ${leg.direction}\n` +
+      `   ${t('boardingPoint')}: ${leg.boardingPoint[locale]}\n` +
+      `   ${t('direction')}: ${leg.direction[locale]}\n` +
       `   ${legFare} · ${legDuration}` +
-      (leg.note !== null ? `\n   ${leg.note}` : '')
+      (leg.note !== null ? `\n   ${leg.note?.[locale]}` : '')
     );
   });
 
@@ -203,10 +203,10 @@ export default function JourneyDetailScreen() {
                 {index + 1}. {TRANSPORT_MODE_LABELS[leg.mode][locale]}: {from} → {to}
               </Text>
               <Text style={[styles.stepText, { color: palette.muted, fontSize: scaled(fontSize.md, textScale) }]}>
-                {t('boardingPoint')}: {leg.boardingPoint}
+                {t('boardingPoint')}: {leg.boardingPoint[locale]}
               </Text>
               <Text style={[styles.stepText, { color: palette.muted, fontSize: scaled(fontSize.md, textScale) }]}>
-                {t('direction')}: {leg.direction}
+                {t('direction')}: {leg.direction[locale]}
               </Text>
               <Text style={[styles.stepText, { color: palette.muted, fontSize: scaled(fontSize.md, textScale) }]}>
                 {t('getOffAt')}: {to}
@@ -221,7 +221,7 @@ export default function JourneyDetailScreen() {
               )}
               {leg.note !== null && (
                 <Text style={[styles.stepText, { color: palette.muted, fontSize: scaled(fontSize.md, textScale) }]}>
-                  {leg.note}
+                  {leg.note?.[locale]}
                 </Text>
               )}
             </View>

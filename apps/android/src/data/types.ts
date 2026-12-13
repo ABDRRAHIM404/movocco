@@ -52,9 +52,11 @@ export type EvidenceLevel =
 /** How a value was measured. */
 export type MeasurementLevel = 'published' | 'observed' | 'estimated' | 'unknown';
 
+export interface LocalizedText { en: string; fr: string }
+
 export interface SourceInfo {
-  /** Human-readable source label, e.g. "Movocco demo dataset". */
-  label: string;
+  /** Human-readable source label, per locale. */
+  label: LocalizedText;
   /** Direct URL when one exists; null when there is none. */
   url: string | null;
   evidence: EvidenceLevel;
@@ -82,8 +84,8 @@ export interface Leg {
   fromPlaceId: string;
   toPlaceId: string;
   /** Exact boarding instruction when verified; demo text is labelled demo. */
-  boardingPoint: string;
-  direction: string;
+  boardingPoint: LocalizedText;
+  direction: LocalizedText;
   fareMinMad: number | null;
   fareMaxMad: number | null;
   fareBasis: 'per-person' | 'per-vehicle' | null;
@@ -91,7 +93,7 @@ export interface Leg {
   durationMax: number | null;
   /** True when this leg is walking (feasibility must be verified in real data). */
   walking: boolean;
-  note: string | null;
+  note: LocalizedText | null;
 }
 
 export interface Journey {

@@ -34,7 +34,8 @@
     "lint": "expo lint",
     "start": "expo start",
     "typecheck": "tsc --noEmit",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "version": "1.0.0",
   "expo": {

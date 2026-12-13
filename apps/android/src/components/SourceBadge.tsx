@@ -10,7 +10,7 @@ import type { SourceInfo } from '../data/types';
  */
 export function SourceBadge({ source }: { source: SourceInfo }) {
   const { palette, textScale } = useAppTheme();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const evidenceLabel =
     source.evidence === 'demo'
@@ -24,7 +24,7 @@ export function SourceBadge({ source }: { source: SourceInfo }) {
       style={[styles.box, { backgroundColor: palette.surface, borderColor: palette.border }]}
     >
       <Text style={[styles.line, { color: palette.text, fontSize: scaled(fontSize.sm, textScale) }]}>
-        {t('source')}: {source.label} · {evidenceLabel}
+        {t('source')}: {source.label[locale]} · {evidenceLabel}
       </Text>
       <Text style={[styles.line, { color: palette.muted, fontSize: scaled(fontSize.sm, textScale) }]}>
         {t('lastUpdated')}: {source.lastReviewedOn ?? '—'}

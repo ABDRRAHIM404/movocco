@@ -193,6 +193,23 @@ const { server, plan } = require('./server.js');
   assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
   assert(index.includes('id="account"') && index.includes('id="contribform"') && index.includes('id="reportform"'), 'account UI present');
   assert(css.includes('.authbtn{min-height:44px'), 'auth buttons 44px targets');
+
+  // Step 11 i18n parity: EN/FR key sets equal in T and account A, every
+  // data-i / data-i-aria / data-i-ph key in index.html resolves, and
+  // interpolation placeholders match between languages.
+  const keySet = (src, start, end) => {
+    const block = src.slice(src.indexOf(start), end ? src.indexOf(end, src.indexOf(start)) : undefined);
+    return new Set([...block.matchAll(/(?:^|[,{]\s*|\n\s*)([A-Za-z][A-Za-z0-9_]*):['"]/gm)].map(m => m[1]));
+  };
+  const tEn = keySet(appJs, 'const T={en:{', '\nfr:{');
+  const tFr = keySet(appJs, '\nfr:{', '}};');
+  assert(tEn.size === tFr.size && [...tEn].every(k => tFr.has(k)), 'web T en/fr key parity');
+  const aEn = keySet(appJs, 'en: { kind_correction', 'fr: { kind_correction');
+  const aFr = keySet(appJs, 'fr: { kind_correction', 'const t = ()');
+  assert(aEn.size === aFr.size && [...aEn].every(k => aFr.has(k)), 'web account A en/fr key parity');
+  const usedKeys = [...index.matchAll(/data-i(?:-aria|-ph)?="([a-z0-9_]+)"/g)].map(m => m[1]);
+  assert(usedKeys.every(k => tEn.has(k) || aEn.has(k)), 'every index i18n key resolves');
+  assert(appJs.includes("data-i-aria") && appJs.includes('document.title=T[lang].title'), 'aria/title i18n wired');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

@@ -562,7 +562,7 @@ export const STRINGS: Record<SupportedLocale, Record<StringKey, string>> = {
     themeSystem: 'Système',
     themeLight: 'Clair',
     themeDark: 'Sombre',
-    dataConfidence: 'Fiabilité des données',
+    dataConfidence: 'Confiance dans les données',
     dataReliability: 'Fiabilité des données',
     dataReliabilityText:
       'Toutes les informations de transport de ce pilote sont des données de démonstration. Rien n’est vérifié pour l’instant : tarifs, durées, itinéraires et points d’embarquement ne sont que des exemples. Movocco affiche « inconnu » plutôt que d’inventer un fait, et des données vérifiées remplaceront la démo lorsqu’elles auront été contrôlées.',
