@@ -8,16 +8,18 @@
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
 <h1 data-i="h1">Get around Agadir,<br><em>cheapest first.</em></h1>
 <p class="sub" data-i="sub">Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.</p>
-<div class="chips"><span>🚌 Transport</span><span>📍 Destinations</span><span>🗓 Trip Planner</span></div><div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span>Amalway stations</span></div><div><b>41</b><span>Alsa lines</span></div></div></div>
+<div class="chips"><span>🚌 Transport</span><span>📍 Destinations</span><span>🗓 Trip Planner</span></div><div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span>Amalway stations</span></div><div><b>41</b><span>Alsa lines</span></div></div><p class="photo-note" data-i="photonote">No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.</p></div>
 <div class="planner" id="plan"><h2 data-i="plan2">Plan your trip</h2>
-<label data-i="search">Search places</label><input id="search" type="search" placeholder="Souk, Marina, airport…" autocomplete="off">
-<label data-i="from">From</label><select id="from"></select>
+<label class="field field-wide"><span data-i="search">Search places</span><input id="search" type="search" placeholder="Souk, Marina, airport…" autocomplete="off"></label>
+<div class="pairs">
+<label class="field"><span data-i="from">From</span><select id="from"></select></label>
 <button id="swap" aria-label="Swap">⇅</button>
-<label data-i="to">To</label><select id="to"></select>
+<label class="field"><span data-i="to">To</span><select id="to"></select></label>
+</div>
 <button id="go" data-i="go">Find cheapest →</button>
 <p class="hint" data-i="hint">Results sorted cheapest first. Unknown prices stay unknown.</p></div></section>
 
-<section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">Google Maps · place-name pins · tap a result for directions</span></div>
+<section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">OpenStreetMap · pins are ALSA bus stops from the dataset</span></div>
 <div id="map" aria-live="polite"></div><div id="results" aria-live="polite"></div></section>
 
 <section id="guide"><h2 data-i="guide2">Guide — popular trips</h2><div id="trips" class="grid"></div>
@@ -28,6 +30,6 @@
 <section id="prices"><h2 data-i="prices2">Prices & sources</h2><div id="priceList"></div>
 <details><summary>Amalway — 34 stations (Port → El Hajeb)</summary><ol id="stations"></ol>
 <p class="src">Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.</p></details>
-<p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are Google Maps place names; distances are pack straight-line km, labelled.</p></section>
+<p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are the ALSA stops nearest each place, with their dataset coordinates — a stop is not a doorway. Distances are straight-line km from the pack, labelled.</p></section>
 </main><footer>Movocco · Agadir first · <span data-i="foot">Made with verified local data</span></footer>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
