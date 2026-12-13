@@ -118,10 +118,10 @@ function renderStations(){const el=$('stations'); if(!el) return; el.innerHTML=D
 function render(){renderChrome();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();if($('from')&&$('to'))results()}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}if($('results'))$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
-$('go').onclick=search;$('from').onchange=search;$('to').onchange=search;
-$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
+if($('go'))$('go').onclick=search;if($('from'))$('from').onchange=search;if($('to'))$('to').onchange=search;
+if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
 if($('search'))$('search').oninput=options;
-$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';render()};
+if($('lang'))$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';render()};
 render();
 // Motion: scroll reveal + header shadow (respect reduced motion via CSS)
 (function(){var els=document.querySelectorAll('.mapwrap,section,footer');els.forEach(function(e){e.classList.add('reveal')});
@@ -363,6 +363,6 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     const err = $('rerr'); err.className = 'formok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
     loadMine();
   });
-  $('lang').addEventListener('click', () => setTimeout(authBox, 0));
+  $('lang')?.addEventListener('click', () => setTimeout(authBox, 0));
   api('/api/auth/me').then(d => { user = d.user; authBox(); }).catch(() => authBox());
 })();
