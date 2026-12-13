@@ -92,20 +92,36 @@ if(!r.ok)throw new Error('plan api '+r.status);const d=await r.json();
 const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,fareLabel:o.fareLabel,note:o.note?o.note[lang]:'',time:o.time?o.time[lang]:T[lang].timenotpub,source:o.source,checked:o.checked}));
 renderRows(a,b,rows,d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'')}
 catch(e){const l=localRows(a,b);renderRows(a,b,l.rows,l.note)}}
-function render(){document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'FR':'EN';$('lang').setAttribute('aria-label',T[lang].langlabel);$('swap').setAttribute('aria-label',T[lang].swaplabel);
-document.querySelectorAll('[data-i]').forEach(e=>{if(T[lang][e.dataset.i])e.innerHTML=T[lang][e.dataset.i]});document.querySelectorAll('[data-i-aria]').forEach(e=>{if(T[lang][e.dataset.iAria])e.setAttribute('aria-label',T[lang][e.dataset.iAria])});document.querySelectorAll('[data-i-ph]').forEach(e=>{if(T[lang][e.dataset.iPh])e.placeholder=T[lang][e.dataset.iPh]});document.title=T[lang].title;document.querySelector('meta[name=description]').content=T[lang].metadesc;options();
-$('trips').innerHTML=D.trips.map(t=>`<article class="card trip" data-from="${esc(t.from)}" data-to="${esc(t.to)}" tabindex="0" role="button" aria-label="${esc(t[lang])} — ${T[lang].tripgo}"><h3>${esc(t[lang])}</h3><p>${esc(t.note[lang])}</p></article>`).join('');
-document.querySelectorAll('.trip').forEach(c=>{const go=()=>{$('from').value=c.dataset.from;$('to').value=c.dataset.to;results();$('plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-$('modes').innerHTML=D.modes.map(m=>`<article class="card"><div class="icon" aria-hidden="true">${m.icon}</div><h3>${esc(m[lang])}</h3><p><b>${esc(m.fareLabel[lang])}</b></p><p class="src">${esc(m.source)} ${T[lang].checked} ${fmtDate(m.checked)}.</p>${m.detail?`<p class="mdet">${esc(m.detail[lang])}</p>`:''}${m.confirm?`<ul class="conf">${m.confirm[lang].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}${m.notverified?`<p class="src mnotv">${esc(m.notverified[lang])}</p>`:''}</article>`).join('');
-$('priceList').innerHTML=D.prices.map(p=>`<div class="prow"><b>${esc(p[lang])}</b><br><span class="src">${esc(p.note[lang])}</span></div>`).join('');
-$('phraseList').innerHTML=D.phrases.map(p=>`<div class="prow"><b lang="fr">${esc(p.fr)}</b><br><span class="src">${esc(p.en)}</span></div>`).join('');
-$('stations').innerHTML=D.amalwayStations.map(s=>`<li>${esc(s)}</li>`).join('');results()}
+function renderChrome(){
+  document.documentElement.lang=lang;
+  const lb=$('lang'); if(lb){lb.textContent=lang==='en'?'FR':'EN';lb.setAttribute('aria-label',T[lang].langlabel)}
+  const sw=$('swap'); if(sw)sw.setAttribute('aria-label',T[lang].swaplabel);
+  document.querySelectorAll('[data-i]').forEach(e=>{if(T[lang][e.dataset.i])e.innerHTML=T[lang][e.dataset.i]});
+  document.querySelectorAll('[data-i-aria]').forEach(e=>{if(T[lang][e.dataset.iAria])e.setAttribute('aria-label',T[lang][e.dataset.iAria])});
+  document.querySelectorAll('[data-i-ph]').forEach(e=>{if(T[lang][e.dataset.iPh])e.placeholder=T[lang][e.dataset.iPh]});
+  document.title=T[lang].title;
+  const md=document.querySelector('meta[name=description]'); if(md)md.content=T[lang].metadesc;
+  if($('from')&&$('to')) options();
+}
+function renderTrips(){
+  const el=$('trips'); if(!el) return;
+  el.innerHTML=D.trips.map(t=>`<article class="card trip" data-from="${esc(t.from)}" data-to="${esc(t.to)}" tabindex="0" role="button" aria-label="${esc(t[lang])} — ${T[lang].tripgo}"><h3>${esc(t[lang])}</h3><p>${esc(t.note[lang])}</p></article>`).join('');
+  document.querySelectorAll('.trip').forEach(c=>{const go=()=>{if(!$('from')||!$('to'))return;$('from').value=c.dataset.from;$('to').value=c.dataset.to;results();$('plan')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+function renderModes(){
+  const el=$('modes'); if(!el) return;
+  el.innerHTML=D.modes.map(m=>`<article class="card"><div class="icon" aria-hidden="true">${m.icon}</div><h3>${esc(m[lang])}</h3><p><b>${esc(m.fareLabel[lang])}</b></p><p class="src">${esc(m.source)} ${T[lang].checked} ${fmtDate(m.checked)}.</p>${m.detail?`<p class="mdet">${esc(m.detail[lang])}</p>`:''}${m.confirm?`<ul class="conf">${m.confirm[lang].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}${m.notverified?`<p class="src mnotv">${esc(m.notverified[lang])}</p>`:''}</article>`).join('');
+}
+function renderPrices(){const el=$('priceList'); if(!el) return; el.innerHTML=D.prices.map(p=>`<div class="prow"><b>${esc(p[lang])}</b><br><span class="src">${esc(p.note[lang])}</span></div>`).join('')}
+function renderPhrases(){const el=$('phraseList'); if(!el) return; el.innerHTML=D.phrases.map(p=>`<div class="prow"><b lang="fr">${esc(p.fr)}</b><br><span class="src">${esc(p.en)}</span></div>`).join('')}
+function renderStations(){const el=$('stations'); if(!el) return; el.innerHTML=D.amalwayStations.map(s=>`<li>${esc(s)}</li>`).join('')}
+function render(){renderChrome();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();if($('from')&&$('to'))results()}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
-$('go').onclick=search;$('from').onchange=search;$('to').onchange=search;
-$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
+let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}if($('results'))$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
+if($('go'))$('go').onclick=search;if($('from'))$('from').onchange=search;if($('to'))$('to').onchange=search;
+if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
 if($('search'))$('search').oninput=options;
-$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';render()};
+if($('lang'))$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';render()};
 render();
 // Motion: scroll reveal + header shadow (respect reduced motion via CSS)
 (function(){var els=document.querySelectorAll('.mapwrap,section,footer');els.forEach(function(e){e.classList.add('reveal')});
@@ -347,6 +363,6 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     const err = $('rerr'); err.className = 'formok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
     loadMine();
   });
-  $('lang').addEventListener('click', () => setTimeout(authBox, 0));
+  $('lang')?.addEventListener('click', () => setTimeout(authBox, 0));
   api('/api/auth/me').then(d => { user = d.user; authBox(); }).catch(() => authBox());
 })();
