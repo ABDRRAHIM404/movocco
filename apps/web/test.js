@@ -130,6 +130,69 @@ const { server, plan } = require('./server.js');
   assert(appJs.includes("querySelectorAll('.stats b')"), 'hero number counters');
   assert(appJs.includes('clearTimeout(_searchTimer)'), 'interruptible search (latest wins)');
   assert(appJs.includes("matchMedia('(prefers-reduced-motion: reduce)')"), 'JS reduced-motion check');
+
+  // Step 10: auth + contributions/reports (stubbed Supabase, no real account).
+  const authMod = require('./auth.js');
+  assert(authMod.validateCredentials({ email: 'bad', password: 'longenough' }).error === 'invalid_email', 'bad email rejected');
+  assert(authMod.validateCredentials({ email: 'a@b.co', password: 'short' }).error === 'weak_password', 'short password rejected');
+  const vc = authMod.validateContribution({ kind: 'correction', message: 'Fare is 5 DH now', status: 'approved', user_id: 'x' });
+  assert(!vc.error && Object.keys(vc.row).sort().join(',') === 'kind,payload,record_id,record_table',
+    'contribution row = locked columns only, status/user_id stripped');
+  assert(authMod.validateContribution({ kind: 'nope', message: 'hello there' }).error, 'bad kind rejected');
+  assert(authMod.validateContribution({ kind: 'tip', message: 'x' }).error, 'tiny message rejected');
+  const vr = authMod.validateReport({ recordTable: 'stops', recordId: '123e4567-e89b-12d3-a456-426614174000', reason: 'Wrong name', status: 'resolved' });
+  assert(!vr.error && Object.keys(vr.row).sort().join(',') === 'reason,record_id,record_table',
+    'report row = locked columns only');
+  assert(authMod.validateReport({ recordTable: 'profiles', recordId: '123e4567-e89b-12d3-a456-426614174000', reason: 'x y z' }).error, 'non-reportable table rejected');
+  assert(authMod.validateReport({ recordTable: 'stops', recordId: 'not-a-uuid', reason: 'x y z' }).error, 'bad uuid rejected');
+  // Full flow against a stub: signin -> cookie session -> submit -> list.
+  const calls = [];
+  const authFetch = async (url, opts = {}) => {
+    calls.push({ url, method: opts.method || 'GET', body: opts.body ? JSON.parse(opts.body) : null,
+      auth: opts.headers && opts.headers.Authorization });
+    const reply = (status, data) => ({ ok: status < 300, status, json: async () => data });
+    if (url.includes('/auth/v1/token')) return reply(200, { access_token: 'at-1', refresh_token: 'rt-1', expires_in: 3600, user: { id: 'u-1', email: 'a@b.co' } });
+    if (url.includes('/rest/v1/profiles') && opts.method === 'POST') return reply(201, []);
+    if (url.includes('/rest/v1/profiles')) return reply(200, [{ display_name: 'Test', role: 'traveller' }]);
+    if (url.includes('/rest/v1/contributions') && opts.method === 'POST') return reply(201, [{ status: 'pending' }]);
+    if (url.includes('/rest/v1/contributions')) return reply(200, [{ id: 'c1', kind: 'tip', payload: { message: '<script>x</script>' }, status: 'pending', created_at: '2026-12-13' }]);
+    if (url.includes('/rest/v1/reports') && opts.method === 'POST') return reply(201, [{ status: 'open' }]);
+    if (url.includes('/rest/v1/reports')) return reply(200, []);
+    if (url.includes('/auth/v1/logout')) return reply(204, null);
+    return reply(404, {});
+  };
+  const auth = authMod.createAuth({ fetchImpl: authFetch, env: { SUPABASE_ANON_KEY: 'test-anon' }, log: { error() {} } });
+  const fakeReq = (cookie) => ({ headers: cookie ? { cookie } : {} });
+  let out = await auth.submitContribution({ kind: 'tip', message: 'hello world' }, fakeReq());
+  assert(out.status === 401 && out.error === 'sign_in_required', 'signed-out cannot submit contribution');
+  out = await auth.signin({ email: 'a@b.co', password: 'wrong-pass' }, fakeReq());
+  assert(out.status === 200 && out.body.user.displayName === 'Test', 'signin returns profile');
+  assert(out.setCookie.includes('HttpOnly') && out.setCookie.includes('SameSite=Lax'), 'session cookie httpOnly + SameSite');
+  assert(!out.setCookie.includes('at-1') && !out.setCookie.includes('rt-1'), 'tokens never in cookie');
+  const cookie = out.setCookie.split(';')[0];
+  out = await auth.me(fakeReq(cookie));
+  assert(out.body.user.email === 'a@b.co', 'me resolves session');
+  out = await auth.submitContribution({ kind: 'correction', message: 'Fare changed', status: 'approved' }, fakeReq(cookie));
+  assert(out.status === 201 && out.body.status === 'pending', 'contribution pending, not self-approved');
+  const insert = calls.find(c => c.url.includes('/rest/v1/contributions') && c.method === 'POST');
+  assert(insert.auth === 'Bearer at-1', 'user JWT forwarded so RLS applies');
+  assert(!('status' in insert.body) && !('user_id' in insert.body), 'insert body has no privileged columns');
+  out = await auth.submitReport({ recordTable: 'stops', recordId: '123e4567-e89b-12d3-a456-426614174000', reason: 'Wrong' }, fakeReq(cookie));
+  assert(out.status === 201 && out.body.status === 'open', 'report open');
+  out = await auth.signout(fakeReq(cookie));
+  assert(out.setCookie.includes('Max-Age=0'), 'signout clears cookie');
+  out = await auth.me(fakeReq(cookie));
+  assert(out.body.user === null, 'session gone after signout');
+  // HTTP layer: CSRF header required, auth module not served, no web storage.
+  r = await get('/auth.js'); assert(r.s === 404, 'server auth module not served');
+  const noCsrf = await fetch(base + '/api/auth/signin', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  assert([403, 503].includes(noCsrf.status), 'POST without CSRF header rejected (or auth unconfigured)');
+  assert(!/localStorage|sessionStorage/.test(appJs), 'no token in web storage code');
+  assert(appJs.includes('X-Movocco-Auth') && appJs.includes('/api/auth/me'), 'UI uses cookie session endpoints');
+  assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
+  assert(index.includes('id="account"') && index.includes('id="contribform"') && index.includes('id="reportform"'), 'account UI present');
+  assert(css.includes('.authbtn{min-height:44px'), 'auth buttons 44px targets');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

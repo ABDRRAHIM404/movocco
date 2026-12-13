@@ -338,3 +338,23 @@ header nav a.active:after{width:100%}
   *,*:before,*:after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Step 10: account + community forms. Same tokens, 44px targets, AA text. */
+#account .card{margin-top:16px}
+.authform{display:grid;gap:12px;max-width:640px}
+.authform .field{display:grid;gap:6px;font-weight:700}
+.authform input,.authform select,.authform textarea{
+  width:100%;min-height:44px;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:var(--r-s);font:inherit;background:var(--surface);color:var(--ink)}
+.authform textarea{min-height:96px;resize:vertical}
+.authbtn{min-height:44px;padding:12px 22px;border:0;border-radius:var(--r-pill);
+  background:var(--orange);color:#fff;font-weight:800;cursor:pointer;justify-self:start}
+.authbtn[disabled]{opacity:.55;cursor:wait}
+.authbtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.formerr{color:#B3261E;font-weight:700;margin:0}
+@media(prefers-color-scheme:dark){.formerr{color:#FFB4AB}}
+.formok{color:#0E7C86;font-weight:700;margin:0}
+.authrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mylist{display:grid;gap:10px;margin:10px 0 18px}
+.myitem{border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.myitem p{margin:4px 0;overflow-wrap:anywhere}

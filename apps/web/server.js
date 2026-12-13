@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 const { createDb } = require('./supabase.js');
+const { createAuth } = require('./auth.js');
 
 global.window = {};
 require('./data.js');
@@ -17,6 +18,7 @@ const D = global.window.MOVOCCO;
 const ROOT = __dirname;
 const PORT = process.env.PORT || 4173;
 const db = createDb();
+const auth = createAuth();
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
@@ -38,7 +40,70 @@ function headers(res, type) {
     "connect-src 'self' https://tile.openstreetmap.org; worker-src blob:; child-src blob:; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 }
-function json(res, code, obj) { headers(res, 'application/json'); res.writeHead(code); res.end(res.req.method === 'HEAD' ? undefined : JSON.stringify(obj)); }
+function json(res, code, obj, setCookie) {
+  headers(res, 'application/json');
+  if (setCookie) res.setHeader('Set-Cookie', setCookie);
+  res.writeHead(code);
+  res.end(res.req.method === 'HEAD' ? undefined : JSON.stringify(obj));
+}
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > 16384) { reject(new Error('too large')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => {
+      if (!chunks.length) return resolve({});
+      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
+      catch { reject(new Error('bad json')); }
+    });
+    req.on('error', reject);
+  });
+}
+// Step 10 auth/community endpoints. POST requires a custom header (CSRF:
+// cross-site forms cannot set it) and a same-host Origin when present.
+const AUTH_POST = {
+  '/api/auth/signup': (b, req) => auth.signup(b, req),
+  '/api/auth/signin': (b, req) => auth.signin(b, req),
+  '/api/auth/signout': (b, req) => auth.signout(req),
+  '/api/auth/profile': (b, req) => auth.updateProfile(b, req),
+  '/api/contributions': (b, req) => auth.submitContribution(b, req),
+  '/api/reports': (b, req) => auth.submitReport(b, req),
+};
+const AUTH_GET = {
+  '/api/auth/me': req => auth.me(req),
+  '/api/contributions': req => auth.listContributions(req),
+  '/api/reports': req => auth.listReports(req),
+};
+async function handleAuth(req, res, p) {
+  if (!auth.configured) return json(res, 503, { error: 'auth_not_configured' });
+  try {
+    if (req.method === 'POST' && AUTH_POST[p]) {
+      if (req.headers['x-movocco-auth'] !== '1') return json(res, 403, { error: 'csrf_check_failed' });
+      const origin = req.headers.origin;
+      if (origin) {
+        let host = null;
+        try { host = new URL(origin).host; } catch { /* invalid origin rejected below */ }
+        if (host !== req.headers.host) return json(res, 403, { error: 'csrf_check_failed' });
+      }
+      if ((p === '/api/auth/signup' || p === '/api/auth/signin') &&
+          auth.rateLimited(req.socket.remoteAddress || 'unknown')) {
+        return json(res, 429, { error: 'rate_limited' });
+      }
+      let body;
+      try { body = await readBody(req); }
+      catch (e) { return json(res, e.message === 'too large' ? 413 : 400, { error: 'bad_body' }); }
+      const out = await AUTH_POST[p](body, req);
+      return json(res, out.status, out.error ? { error: out.error } : out.body, out.setCookie);
+    }
+    if ((req.method === 'GET' || req.method === 'HEAD') && AUTH_GET[p]) {
+      const out = await AUTH_GET[p](req);
+      return json(res, out.status, out.error ? { error: out.error } : out.body, out.setCookie);
+    }
+    return json(res, 405, { error: 'method not allowed' });
+  } catch (e) {
+    console.error('[movocco] auth endpoint failed:', e.message);
+    return json(res, 502, { error: 'auth_unavailable' });
+  }
+}
 
 // Live fare wins over bundled when the DB answered; unknown (null) bundled
 // fares stay unknown — a zone/stale fare is never replaced by the city fare.
@@ -76,10 +141,13 @@ function plan(fromId, toId, live) {
 }
 
 const server = http.createServer(async (req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method not allowed' });
   let url;
   try { url = new URL(req.url, 'http://127.0.0.1'); } catch { return json(res, 400, { error: 'bad url' }); }
   const p = url.pathname;
+  if (p.startsWith('/api/auth/') || p === '/api/contributions' || p === '/api/reports') {
+    return handleAuth(req, res, p);
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method not allowed' });
   if (p.startsWith('/api/')) {
     const live = await db.live();   // null = bundled fallback, still answers
     if (p === '/api/health') return json(res, 200, { ok: true, app: 'movocco', checked: D.checked,

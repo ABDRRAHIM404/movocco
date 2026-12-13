@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#plan">Skip to trip planner</a>
 <header><a class="brand" href="#"><img src="logo-dark.png" alt="Movocco — Travel Plan Explore Morocco"></a>
-<nav aria-label="Primary"><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a></nav>
+<nav aria-label="Primary"><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a><a href="#account" data-i="account">Account</a></nav>
 <button id="lang" aria-label="Switch to French">FR</button></header>
 <main>
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
@@ -33,6 +33,38 @@
 <details><summary>Amalway — 34 stations (Port → El Hajeb)</summary><ol id="stations"></ol>
 <p class="src">Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.</p></details>
 <p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are the ALSA stops nearest each place, with their dataset coordinates — a stop is not a doorway. Distances are straight-line km from the pack, labelled.</p></section>
+<section id="account"><h2 data-i="account2">Account &amp; community</h2>
+<p class="src" data-i="accountnote">Planning needs no account. Sign in only to suggest corrections or report wrong data. Suggestions are reviewed by a person — nothing is published automatically.</p>
+<div id="authbox" class="card" aria-live="polite"></div>
+<div id="community" hidden>
+<form id="contribform" class="card authform" novalidate>
+<h3 data-i="contribtitle">Suggest a correction or new info</h3>
+<label class="field"><span data-i="contribkind">Type</span><select id="ckind">
+<option value="correction">Correction</option><option value="fare-change">Fare change</option>
+<option value="stop">Stop</option><option value="station">Station</option>
+<option value="service">Service</option><option value="route">Route</option>
+<option value="tip">Tip</option><option value="disruption">Disruption</option></select></label>
+<label class="field"><span data-i="contribmsg">What should change? Include what you saw and where.</span>
+<textarea id="cmsg" rows="4" maxlength="2000" required></textarea></label>
+<p class="formerr" id="cerr" role="alert" hidden></p>
+<button type="submit" class="authbtn" data-i="contribsend">Send for review</button>
+<p class="src" data-i="contribnote">Status starts as pending. A moderator decides; sending does not publish anything.</p>
+</form>
+<form id="reportform" class="card authform" novalidate>
+<h3 data-i="reporttitle">Report a wrong record</h3>
+<label class="field"><span data-i="reporttable">Record type</span><select id="rtable">
+<option value="stops">Stop</option><option value="service_patterns">Line</option>
+<option value="operators">Operator</option><option value="places">Place</option>
+<option value="fare_rules">Fare</option></select></label>
+<label class="field"><span data-i="reportid">Record ID</span><input id="rid" inputmode="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
+<label class="field"><span data-i="reportreason">What is wrong?</span>
+<textarea id="rreason" rows="3" maxlength="1000" required></textarea></label>
+<p class="formerr" id="rerr" role="alert" hidden></p>
+<button type="submit" class="authbtn" data-i="reportsend">Send report</button>
+</form>
+<div class="card"><h3 data-i="mycontribs">My suggestions</h3><div id="mycontribs"></div>
+<h3 data-i="myreports">My reports</h3><div id="myreports"></div></div>
+</div></section>
 </main>
 <nav class="bottomnav" aria-label="Mobile"><a href="#plan"><span class="bi" aria-hidden="true">🧭</span><span data-i="plan">Plan</span></a><a href="#guide"><span class="bi" aria-hidden="true">🗺️</span><span data-i="guide">Guide</span></a><a href="#prices"><span class="bi" aria-hidden="true">🏷️</span><span data-i="prices">Prices</span></a><a href="#phrases"><span class="bi" aria-hidden="true">💬</span><span data-i="phrases">French phrases</span></a></nav><footer>Movocco · Agadir first · <span data-i="foot">Made with verified local data</span></footer>
 <script src="vendor/maplibre-gl/maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

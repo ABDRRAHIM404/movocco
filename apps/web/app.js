@@ -173,3 +173,163 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     requestAnimationFrame(tick);
   });
 })();
+
+/* =====================================================================
+   Step 10: account + contributions/reports.
+   Session cookie is httpOnly and set by the server; no token ever
+   touches JS or web storage. All user text rendered through esc().
+   ===================================================================== */
+(function account() {
+  const A = {
+    en: { account:'Account', account2:'Account & community',
+      accountnote:'Planning needs no account. Sign in only to suggest corrections or report wrong data. Suggestions are reviewed by a person — nothing is published automatically.',
+      contribtitle:'Suggest a correction or new info', contribkind:'Type',
+      contribmsg:'What should change? Include what you saw and where.',
+      contribsend:'Send for review',
+      contribnote:'Status starts as pending. A moderator decides; sending does not publish anything.',
+      reporttitle:'Report a wrong record', reporttable:'Record type', reportid:'Record ID',
+      reportreason:'What is wrong?', reportsend:'Send report',
+      mycontribs:'My suggestions', myreports:'My reports',
+      email:'Email', password:'Password (8+ characters)', displayname:'Display name (optional)',
+      signin:'Sign in', signup:'Create account', signout:'Sign out', save:'Save name',
+      signedinas:'Signed in as', guest:'You are browsing as a guest.',
+      needconfirm:'Account created. Confirm your email, then sign in.',
+      sent:'Sent — status:', none:'Nothing yet.', loading:'Working…',
+      errors:{ invalid_email:'Enter a valid email address.', weak_password:'Password needs at least 8 characters.',
+        invalid_credentials:'Email or password is wrong.', email_taken:'That email already has an account. Sign in instead.',
+        email_not_confirmed:'Confirm your email first, then sign in.', rate_limited:'Too many tries. Wait a few minutes.',
+        sign_in_required:'Sign in first.', invalid_message:'Write a little more (3–2000 characters).',
+        invalid_reason:'Write what is wrong (3–1000 characters).', invalid_record:'That record ID does not look right.',
+        invalid_display_name:'Display name is too long.', auth_not_configured:'Accounts are not configured on this server yet.',
+        default:'Something went wrong. Try again.' } },
+    fr: { account:'Compte', account2:'Compte et communauté',
+      accountnote:'Planifier ne nécessite aucun compte. Connectez-vous seulement pour proposer des corrections ou signaler des données fausses. Les suggestions sont relues par une personne — rien n’est publié automatiquement.',
+      contribtitle:'Proposer une correction ou une info', contribkind:'Type',
+      contribmsg:'Que faut-il changer ? Dites ce que vous avez vu et où.',
+      contribsend:'Envoyer pour relecture',
+      contribnote:'Le statut commence à « en attente ». Un modérateur décide ; envoyer ne publie rien.',
+      reporttitle:'Signaler un enregistrement faux', reporttable:'Type d’enregistrement', reportid:'ID de l’enregistrement',
+      reportreason:'Qu’est-ce qui est faux ?', reportsend:'Envoyer le signalement',
+      mycontribs:'Mes suggestions', myreports:'Mes signalements',
+      email:'Email', password:'Mot de passe (8 caractères min.)', displayname:'Nom affiché (optionnel)',
+      signin:'Se connecter', signup:'Créer un compte', signout:'Se déconnecter', save:'Enregistrer le nom',
+      signedinas:'Connecté en tant que', guest:'Vous naviguez en invité.',
+      needconfirm:'Compte créé. Confirmez votre email, puis connectez-vous.',
+      sent:'Envoyé — statut :', none:'Rien pour le moment.', loading:'En cours…',
+      errors:{ invalid_email:'Entrez un email valide.', weak_password:'Le mot de passe doit faire au moins 8 caractères.',
+        invalid_credentials:'Email ou mot de passe incorrect.', email_taken:'Cet email a déjà un compte. Connectez-vous.',
+        email_not_confirmed:'Confirmez d’abord votre email, puis connectez-vous.', rate_limited:'Trop d’essais. Attendez quelques minutes.',
+        sign_in_required:'Connectez-vous d’abord.', invalid_message:'Écrivez un peu plus (3 à 2000 caractères).',
+        invalid_reason:'Dites ce qui est faux (3 à 1000 caractères).', invalid_record:'Cet ID ne semble pas correct.',
+        invalid_display_name:'Nom affiché trop long.', auth_not_configured:'Les comptes ne sont pas encore configurés sur ce serveur.',
+        default:'Quelque chose a échoué. Réessayez.' } },
+  };
+  const t = () => A[lang];
+  const errText = code => t().errors[code] || t().errors.default;
+  let user = null;
+
+  async function api(path, body) {
+    const r = await fetch(path, body === undefined ? {} : {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Movocco-Auth': '1' },
+      body: JSON.stringify(body),
+    });
+    let data = {};
+    try { data = await r.json(); } catch (e) { /* keep empty */ }
+    if (!r.ok) throw new Error(data.error || 'default');
+    return data;
+  }
+  function labels() {
+    document.querySelectorAll('#account [data-i], header [data-i="account"]').forEach(el => {
+      const v = t()[el.dataset.i];
+      if (v) el.textContent = v;
+    });
+  }
+  function authBox() {
+    labels();
+    const box = $('authbox');
+    if (!box) return;
+    if (user) {
+      box.innerHTML = `<p><b>${esc(t().signedinas)}</b> ${esc(user.displayName || user.email)}</p>
+        <form id="profileform" class="authform">
+          <label class="field"><span>${esc(t().displayname)}</span>
+          <input id="dname" maxlength="60" value="${esc(user.displayName || '')}" autocomplete="nickname"></label>
+          <p class="formerr" id="perr" role="alert" hidden></p>
+          <div class="authrow"><button type="submit" class="authbtn">${esc(t().save)}</button>
+          <button type="button" class="authbtn ghost" id="signout">${esc(t().signout)}</button></div>
+        </form>`;
+      $('community').hidden = false;
+      $('signout').onclick = async () => { await api('/api/auth/signout', {}).catch(() => {}); user = null; authBox(); };
+      $('profileform').onsubmit = ev => submit(ev, 'perr', async () => {
+        const d = await api('/api/auth/profile', { displayName: $('dname').value });
+        user = d.user; authBox();
+      });
+      loadMine();
+    } else {
+      box.innerHTML = `<p>${esc(t().guest)}</p>
+        <form id="authform" class="authform">
+          <label class="field"><span>${esc(t().email)}</span>
+          <input id="aemail" type="email" required autocomplete="email"></label>
+          <label class="field"><span>${esc(t().password)}</span>
+          <input id="apass" type="password" required minlength="8" autocomplete="current-password"></label>
+          <label class="field"><span>${esc(t().displayname)}</span>
+          <input id="adname" maxlength="60" autocomplete="nickname"></label>
+          <p class="formerr" id="aerr" role="alert" hidden></p>
+          <p class="formok" id="aok" role="status" hidden></p>
+          <div class="authrow"><button type="submit" class="authbtn" data-mode="signin">${esc(t().signin)}</button>
+          <button type="submit" class="authbtn ghost" data-mode="signup">${esc(t().signup)}</button></div>
+        </form>`;
+      $('community').hidden = true;
+      let mode = 'signin';
+      box.querySelectorAll('button[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; });
+      $('authform').onsubmit = ev => submit(ev, 'aerr', async () => {
+        const d = await api('/api/auth/' + mode,
+          { email: $('aemail').value, password: $('apass').value, displayName: $('adname').value });
+        if (d.needsConfirmation) { const ok = $('aok'); ok.textContent = t().needconfirm; ok.hidden = false; return; }
+        user = d.user; authBox();
+      });
+    }
+  }
+  // Shared submit: disable while sending, human inline error, interruptible
+  // (a new submit replaces the old state; nothing locks the page).
+  async function submit(ev, errId, fn) {
+    ev.preventDefault();
+    const form = ev.target, btn = form.querySelector('button[type="submit"]');
+    const err = $(errId);
+    if (err) err.hidden = true;
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = t().loading; }
+    try { await fn(); }
+    catch (e) { if (err) { err.textContent = errText(e.message); err.hidden = false; } }
+    finally { if (btn && document.contains(btn)) { btn.disabled = false; btn.textContent = btn.dataset.label; } }
+  }
+  async function loadMine() {
+    try {
+      const [c, r] = await Promise.all([api('/api/contributions'), api('/api/reports')]);
+      $('mycontribs').innerHTML = c.items.length ? '<div class="mylist">' + c.items.map(i =>
+        `<div class="myitem"><p><b>${esc(i.kind)}</b> · <span class="badge">${esc(i.status)}</span></p>
+         <p>${esc(i.payload && i.payload.message)}</p>
+         <p class="src">${esc(String(i.created_at).slice(0, 10))}</p></div>`).join('') + '</div>'
+        : `<p class="src">${esc(t().none)}</p>`;
+      $('myreports').innerHTML = r.items.length ? '<div class="mylist">' + r.items.map(i =>
+        `<div class="myitem"><p><b>${esc(i.record_table)}</b> · <span class="badge">${esc(i.status)}</span></p>
+         <p>${esc(i.reason)}</p><p class="src">${esc(String(i.created_at).slice(0, 10))}</p></div>`).join('') + '</div>'
+        : `<p class="src">${esc(t().none)}</p>`;
+    } catch (e) { /* lists stay as-is; forms still work */ }
+  }
+  const cf = $('contribform'), rf = $('reportform');
+  if (cf) cf.onsubmit = ev => submit(ev, 'cerr', async () => {
+    const d = await api('/api/contributions', { kind: $('ckind').value, message: $('cmsg').value });
+    $('cmsg').value = '';
+    const err = $('cerr'); err.className = 'formok'; err.textContent = `${t().sent} ${d.status}`; err.hidden = false;
+    loadMine();
+  });
+  if (rf) rf.onsubmit = ev => submit(ev, 'rerr', async () => {
+    const d = await api('/api/reports',
+      { recordTable: $('rtable').value, recordId: $('rid').value.trim(), reason: $('rreason').value });
+    $('rreason').value = '';
+    const err = $('rerr'); err.className = 'formok'; err.textContent = `${t().sent} ${d.status}`; err.hidden = false;
+    loadMine();
+  });
+  $('lang').addEventListener('click', () => setTimeout(authBox, 0));
+  api('/api/auth/me').then(d => { user = d.user; authBox(); }).catch(() => authBox());
+})();

@@ -125,6 +125,29 @@ export type StringKey =
   | 'signIn'
   | 'signInUnavailable'
   | 'signInUnavailableHint'
+  | 'email'
+  | 'password'
+  | 'displayName'
+  | 'createAccount'
+  | 'signOut'
+  | 'signedInAs'
+  | 'saveName'
+  | 'needConfirmEmail'
+  | 'authNote'
+  | 'contribTitle'
+  | 'contribHint'
+  | 'contribPlaceholder'
+  | 'contribSend'
+  | 'contribSent'
+  | 'reportTitle'
+  | 'reportIdPlaceholder'
+  | 'reportReasonPlaceholder'
+  | 'reportSend'
+  | 'mySuggestions'
+  | 'myReports'
+  | 'nothingYet'
+  | 'authError'
+  | 'working'
   | 'settings'
   | 'language'
   | 'accessibility'
@@ -287,6 +310,29 @@ export const STRINGS: Record<SupportedLocale, Record<StringKey, string>> = {
     signInUnavailable: 'Sign-in is not available in this pilot',
     signInUnavailableHint:
       'No backend is configured yet, so accounts, saved journeys sync and contributions are unavailable.',
+    email: 'Email',
+    password: 'Password (8+ characters)',
+    displayName: 'Display name (optional)',
+    createAccount: 'Create account',
+    signOut: 'Sign out',
+    signedInAs: 'Signed in as',
+    saveName: 'Save name',
+    needConfirmEmail: 'Account created. Confirm your email, then sign in.',
+    authNote: 'Planning needs no account. Sign in only to suggest corrections or report wrong data. Suggestions are reviewed by a person — nothing is published automatically.',
+    contribTitle: 'Suggest a correction or new info',
+    contribHint: 'What should change? Include what you saw and where. Status starts as pending; a moderator decides.',
+    contribPlaceholder: 'Example: the fare on this line is now 5 DH…',
+    contribSend: 'Send for review',
+    contribSent: 'Sent — status:',
+    reportTitle: 'Report a wrong record',
+    reportIdPlaceholder: 'Record ID (UUID)',
+    reportReasonPlaceholder: 'What is wrong?',
+    reportSend: 'Send report',
+    mySuggestions: 'My suggestions',
+    myReports: 'My reports',
+    nothingYet: 'Nothing yet.',
+    authError: 'Something went wrong. Check the fields and try again.',
+    working: 'Working…',
     settings: 'Settings',
     language: 'Language',
     accessibility: 'Accessibility',
@@ -454,6 +500,29 @@ export const STRINGS: Record<SupportedLocale, Record<StringKey, string>> = {
     signInUnavailable: 'Connexion indisponible dans ce pilote',
     signInUnavailableHint:
       'Aucun backend n’est configuré pour l’instant, les comptes, la synchronisation des trajets enregistrés et les contributions sont donc indisponibles.',
+    email: 'Email',
+    password: 'Mot de passe (8 caractères min.)',
+    displayName: 'Nom affiché (optionnel)',
+    createAccount: 'Créer un compte',
+    signOut: 'Se déconnecter',
+    signedInAs: 'Connecté en tant que',
+    saveName: 'Enregistrer le nom',
+    needConfirmEmail: 'Compte créé. Confirmez votre email, puis connectez-vous.',
+    authNote: 'Planifier ne nécessite aucun compte. Connectez-vous seulement pour proposer des corrections ou signaler des données fausses. Les suggestions sont relues par une personne — rien n’est publié automatiquement.',
+    contribTitle: 'Proposer une correction ou une info',
+    contribHint: 'Que faut-il changer ? Dites ce que vous avez vu et où. Le statut commence à « en attente » ; un modérateur décide.',
+    contribPlaceholder: 'Exemple : le tarif de cette ligne est maintenant de 5 DH…',
+    contribSend: 'Envoyer pour relecture',
+    contribSent: 'Envoyé — statut :',
+    reportTitle: 'Signaler un enregistrement faux',
+    reportIdPlaceholder: 'ID de l’enregistrement (UUID)',
+    reportReasonPlaceholder: 'Qu’est-ce qui est faux ?',
+    reportSend: 'Envoyer le signalement',
+    mySuggestions: 'Mes suggestions',
+    myReports: 'Mes signalements',
+    nothingYet: 'Rien pour le moment.',
+    authError: 'Quelque chose a échoué. Vérifiez les champs et réessayez.',
+    working: 'En cours…',
     settings: 'Réglages',
     language: 'Langue',
     accessibility: 'Accessibilité',

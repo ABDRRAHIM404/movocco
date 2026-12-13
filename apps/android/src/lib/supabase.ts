@@ -15,7 +15,7 @@
  * EXPO_PUBLIC_SUPABASE_ANON_KEY).
  */
 import 'react-native-url-polyfill/auto';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { secureStorage } from './secureStorage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 export type SupabaseStatus = 'not-configured' | 'ready' | 'error';
@@ -37,7 +37,8 @@ if (env !== null) {
     // A service-role key must NEVER be used here.
     client = createClient(env.url, env.anonKey, {
       auth: {
-        storage: AsyncStorage,
+        // Tokens only in SecureStore (Keystore/Keychain), never AsyncStorage.
+        storage: secureStorage,
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,
