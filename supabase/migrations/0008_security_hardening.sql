@@ -1,9 +1,11 @@
 -- Movocco — 0008_security_hardening.sql
 --
--- DO NOT APPLY until Abderrahim says otherwise. Apply after 0007.
+-- Applied to Supabase project movocco on 13 Dec 2026 (reset-from-scratch,
+-- full set 0001 -> 0009, approved by Abderrahim).
+-- Apply after 0007.
 -- (Instinct drafted this as 0007_security_hardening.sql in DevSquad
 -- #building msg 375, tested on a PGlite reproduction of the three
--- objects; renumbered here because 0007_rls_transport_modes.sql exists.
+-- objects.
 -- Adapted by Astro against the full 0004/0005 schema, 13 Dec 2026.)
 --
 -- Fixes three findings from the Task #17 security pass (906ae1a):

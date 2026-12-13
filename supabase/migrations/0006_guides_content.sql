@@ -1,6 +1,7 @@
 -- Movocco — 0006_guides_content.sql
 --
--- DO NOT APPLY: no Supabase project exists yet. See 0001 header.
+-- Applied to Supabase project movocco on 13 Dec 2026 (reset-from-scratch,
+-- full set 0001 -> 0009, approved by Abderrahim).
 --
 -- Editorial content: transport guides, destinations, localised content,
 -- translation reviews and audit events. Only published, human-reviewed

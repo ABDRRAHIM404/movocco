@@ -1,6 +1,7 @@
 -- Movocco — 0002_transport.sql
 --
--- DO NOT APPLY: no Supabase project exists yet. See 0001 header.
+-- Applied to Supabase project movocco on 13 Dec 2026 (reset-from-scratch,
+-- full set 0001 -> 0009, approved by Abderrahim).
 --
 -- Transport network: modes, operators, directional service patterns with
 -- ordered stops, hubs, stops, entrances, boarding points and walking

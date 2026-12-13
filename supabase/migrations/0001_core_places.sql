@@ -1,9 +1,7 @@
 -- Movocco — 0001_core_places.sql
 --
--- DO NOT APPLY: no Supabase project exists yet. These migration files are
--- design artefacts only, written from the product spec (§17). They must be
--- reviewed and applied to a real Supabase project only after explicit
--- approval, with Row Level Security reviewed again before any public use.
+-- Applied to Supabase project movocco on 13 Dec 2026 (reset-from-scratch,
+-- full set 0001 -> 0009, approved by Abderrahim).
 --
 -- Core geography: regions, places, multilingual place names, points of
 -- interest. Coordinates are PostGIS geography (WGS84). "Unknown" is a valid

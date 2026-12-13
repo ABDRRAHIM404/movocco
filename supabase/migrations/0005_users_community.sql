@@ -1,6 +1,7 @@
 -- Movocco — 0005_users_community.sql
 --
--- DO NOT APPLY: no Supabase project exists yet. See 0001 header.
+-- Applied to Supabase project movocco on 13 Dec 2026 (reset-from-scratch,
+-- full set 0001 -> 0009, approved by Abderrahim).
 --
 -- Users, roles, saved journeys, favourites, recent searches, contributions,
 -- reports, votes, ratings and moderation. Roles are enforced here, in the
