@@ -1,6 +1,6 @@
 // Function tests: node test.js
 const assert = require('assert');
-const { server, plan } = require('./server.js');
+const { server, plan, handler, STATIC_FILES } = require('./server.js');
 
 (async () => {
   // plan logic
@@ -210,6 +210,47 @@ const { server, plan } = require('./server.js');
   const usedKeys = [...index.matchAll(/data-i(?:-aria|-ph)?="([a-z0-9_]+)"/g)].map(m => m[1]);
   assert(usedKeys.every(k => tEn.has(k) || aEn.has(k)), 'every index i18n key resolves');
   assert(appJs.includes("data-i-aria") && appJs.includes('document.title=T[lang].title'), 'aria/title i18n wired');
+
+  // Step 12 Vercel prep: handler export, config, whitelist build, no secrets.
+  assert(typeof handler === 'function', 'handler exported for Vercel');
+  assert(typeof require('./api/index.js') === 'function', 'api/index.js exports handler');
+  const vcfg = JSON.parse(require('fs').readFileSync(__dirname + '/vercel.json', 'utf8'));
+  assert(vcfg.outputDirectory === 'public' && vcfg.buildCommand.includes('vercel-build'), 'vercel build/output config');
+  assert(vcfg.rewrites.some(x => x.source === '/api/(.*)' && x.destination === '/api/index.js'), 'api rewrite to function');
+  const vcsp = vcfg.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
+  r = await get('/'); assert(vcsp === r.h.get('content-security-policy'), 'vercel.json CSP mirrors handler CSP');
+  for (const f of ['server.js', 'auth.js', 'supabase.js', 'test.js']) {
+    assert(!STATIC_FILES.includes(f), f + ' not in static whitelist');
+  }
+  const os = require('os'), path = require('path'), fsx = require('fs');
+  const tmpOut = fsx.mkdtempSync(path.join(os.tmpdir(), 'movocco-public-'));
+  require('./vercel-build.js').build(tmpOut);
+  const built = [];
+  (function walk(d, rel) { for (const e of fsx.readdirSync(d, { withFileTypes: true })) {
+    const p = rel ? rel + '/' + e.name : e.name;
+    e.isDirectory() ? walk(path.join(d, e.name), p) : built.push(p); } })(tmpOut, '');
+  assert(JSON.stringify(built.sort()) === JSON.stringify([...STATIC_FILES].sort()), 'public build = whitelist exactly');
+  fsx.rmSync(tmpOut, { recursive: true, force: true });
+  const vercelFiles = ['vercel.json', 'api/index.js', 'vercel-build.js', 'package.json']
+    .map(f => fsx.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  assert(!/eyJ[A-Za-z0-9_-]{20,}|service_role/.test(vercelFiles), 'no secret material in Vercel files');
+  // Simulate a Vercel invocation: call handler with mock req/res.
+  const mock = async (url, method = 'GET') => {
+    const req = { url, method, headers: { host: 'movocco.example' }, socket: {} };
+    const res = { req, status: null, headers: {}, body: '',
+      setHeader(k, v) { this.headers[k.toLowerCase()] = v; },
+      writeHead(code) { this.status = code; },
+      end(b) { this.body = b ? b.toString() : ''; } };
+    await handler(req, res);
+    await new Promise(r2 => setTimeout(r2, 30)); // static fs callback
+    return res;
+  };
+  let m = await mock('/'); assert(m.status === 200 && m.body.includes('Movocco'), 'handler / 200');
+  m = await mock('/api/health'); assert(m.status === 200 && JSON.parse(m.body).ok, 'handler health');
+  m = await mock('/style.css'); assert(m.status === 200 && m.body.length > 100, 'handler static css');
+  m = await mock('/vendor/maplibre-gl/maplibre-gl.js'); assert(m.status === 200, 'handler vendor js');
+  m = await mock('/auth.js'); assert(m.status === 404, 'handler auth.js 404');
+  m = await mock('/../server.js'); assert(m.status === 404, 'handler traversal 404');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

@@ -1,0 +1,12 @@
+{
+  "name": "movocco-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Movocco web — Node stdlib only, no dependencies. Travel · Plan · Explore Morocco.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "build": "node vercel-build.js"
+  }
+}

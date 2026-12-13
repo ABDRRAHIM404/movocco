@@ -5,6 +5,8 @@
 // because the DB holds no per-line stop order. Any DB failure falls back to
 // bundled data and the response says source: 'bundled-fallback'.
 // Run: node server.js  ->  http://127.0.0.1:4173
+// Step 12 Vercel: api/index.js re-exports `handler` as a serverless
+// function; local run is identical (same handler, plain http server).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -140,7 +142,7 @@ function plan(fromId, toId, live) {
     source: live ? 'supabase' : 'bundled-fallback' };
 }
 
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   let url;
   try { url = new URL(req.url, 'http://127.0.0.1'); } catch { return json(res, 400, { error: 'bad url' }); }
   const p = url.pathname;
@@ -178,7 +180,8 @@ const server = http.createServer(async (req, res) => {
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');
     res.writeHead(200); res.end(req.method === 'HEAD' ? undefined : buf);
   });
-});
+}
+const server = http.createServer(handler);
 
 if (require.main === module) server.listen(PORT, '127.0.0.1', () => console.log(`Movocco http://127.0.0.1:${PORT}`));
-module.exports = { server, plan };
+module.exports = { server, plan, handler, STATIC_FILES: [...STATIC] };
