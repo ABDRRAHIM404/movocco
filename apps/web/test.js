@@ -188,7 +188,8 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const noCsrf = await fetch(base + '/api/auth/signin', { method: 'POST',
     headers: { 'Content-Type': 'application/json' }, body: '{}' });
   assert([403, 503].includes(noCsrf.status), 'POST without CSRF header rejected (or auth unconfigured)');
-  assert(!/localStorage|sessionStorage/.test(appJs), 'no token in web storage code');
+  assert(!/sessionStorage/.test(appJs) && (appJs.match(/localStorage\.\w+\('([^']+)'/g)||[]).every(k=>k.includes('movocco-lang')), 'web storage holds language preference only, never tokens');
+  assert(appJs.includes("localStorage.getItem('movocco-lang')"), 'language persists across reload');
   assert(appJs.includes('X-Movocco-Auth') && appJs.includes('/api/auth/me'), 'UI uses cookie session endpoints');
   assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
   assert(index.includes('id="account"') && index.includes('id="contribform"') && index.includes('id="reportform"'), 'account UI present');
