@@ -57,7 +57,7 @@ function createDb({ fetchImpl = fetch, env = process.env, ttlMs = TTL_MS, log = 
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     try {
       const r = await fetchImpl(`${url}/rest/v1${path}`, {
-        headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, Prefer: 'count=exact' },
+        headers: { apikey: anonKey, ...(anonKey.startsWith('eyJ') ? { Authorization: `Bearer ${anonKey}` } : {}), Prefer: 'count=exact' }, // sb_publishable_ keys go in apikey only, not Bearer
         signal: ctrl.signal,
       });
       if (!r.ok) throw new Error(`supabase ${path} HTTP ${r.status}`);

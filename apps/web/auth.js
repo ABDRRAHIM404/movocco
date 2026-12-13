@@ -80,7 +80,7 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
         method, signal: ctrl.signal,
         headers: {
           apikey: anonKey,
-          Authorization: `Bearer ${token || anonKey}`,
+          ...((token || anonKey.startsWith('eyJ')) ? { Authorization: `Bearer ${token || anonKey}` } : {}), // sb_publishable_ = apikey only
           'Content-Type': 'application/json',
           ...(prefer ? { Prefer: prefer } : {}),
         },
