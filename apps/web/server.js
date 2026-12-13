@@ -13,15 +13,20 @@ const ROOT = __dirname;
 const PORT = process.env.PORT || 4173;
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown' };
-const STATIC = new Set(['index.html', 'style.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg']);
+const STATIC = new Set(['index.html', 'style.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+  'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
 function headers(res, type) {
   res.setHeader('Content-Type', type);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  // MapLibre is vendored locally (vendor/maplibre-gl) — no CDN. Only external
+  // origin left is OpenStreetMap raster tiles. style-src-attr 'unsafe-inline'
+  // is required because MapLibre positions markers/popups via style attributes;
+  // style elements stay 'self' only.
   res.setHeader('Content-Security-Policy',
-    "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: blob: https://tile.openstreetmap.org; " +
+    "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; " +
     "connect-src 'self' https://tile.openstreetmap.org; worker-src blob:; child-src blob:; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 }

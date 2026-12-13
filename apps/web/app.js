@@ -11,7 +11,7 @@ return `https://www.google.com/maps/dir/?api=1&origin=${pin(a)}&destination=${pi
 function mapCard(a,b){const row=(p,cls)=>`<li class="stoprow"><span class="stoppin ${cls}" aria-hidden="true"></span><span class="stoptext"><span class="stopname">${esc(p[lang])}</span><span class="stopmeta">${T[lang].stoplabel}: ${esc(p.stop)} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span></span></li>`;
 return `<div class="mapcard"><ul class="stoplist">${row(a,'a')}${row(b,'b')}</ul><p class="mapcard-note">${T[lang].cardnote}</p><a class="mapcard-link" href="${gmap(a,b,'alsa')}" target="_blank" rel="noopener">${T[lang].openin}</a></div>`}
 
-let _map,_markers=[];
+let _map,_markers=[],_stopPins=[];
 function webglOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
 function mapFallback(el,a,b,reason){el.classList.add('nogl');el.innerHTML=mapCard(a,b)+(reason?`<p class="mapoff">${esc(T[lang].mapoff)}</p>`:'');$('glink')?.remove()}
 function drawMap(a,b){
@@ -25,6 +25,18 @@ function drawMap(a,b){
       _map.addControl(new maplibregl.NavigationControl(),'top-right');
       _map.on('load',()=>drawMap(a,b));
     }catch(e){_map=null;mapFallback(el,a,b,true);return}
+  }
+  // All 10 verified ALSA stop pins from the dataset (data.js places).
+  // Small cyan dots; tap/click shows the stop name. No invented coordinates.
+  _stopPins.forEach(m=>m.remove());_stopPins=[];
+  for(const p of D.places){
+    const dot=document.createElement('button');dot.type='button';dot.className='stopdot';
+    dot.setAttribute('aria-label',`${T[lang].stoplabel}: ${p.stop}`);
+    const pop=document.createElement('div');pop.className='stoppop';
+    const strong=document.createElement('strong');strong.textContent=p.stop;pop.appendChild(strong);
+    const near=document.createElement('span');near.textContent=`${p[lang]} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`;pop.appendChild(near);
+    _stopPins.push(new maplibregl.Marker({element:dot}).setLngLat([p.lon,p.lat])
+      .setPopup(new maplibregl.Popup({offset:14,closeButton:false}).setDOMContent(pop)).addTo(_map));
   }
   _markers.forEach(m=>m.remove());_markers=[];
   for(const [pt,cls] of [[a,'a'],[b,'b']]){

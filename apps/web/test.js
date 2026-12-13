@@ -29,6 +29,26 @@ const { server, plan } = require('./server.js');
   r = await get('/server.js'); assert(r.s === 404, 'server source not served');
   r = await get('/'); assert(r.s === 200 && r.b.includes('Movocco'), 'index');
   assert(r.h.get('content-security-policy').includes("default-src 'self'"), 'CSP');
+  // Step 7: MapLibre vendored locally, no CDN anywhere, CSP has no unpkg.
+  assert(!/unpkg|cdn\./i.test(r.b), 'no CDN in index');
+  assert(r.b.includes('vendor/maplibre-gl/maplibre-gl.js'), 'vendored maplibre js referenced');
+  assert(r.b.includes('vendor/maplibre-gl/maplibre-gl.css'), 'vendored maplibre css referenced');
+  assert(!r.h.get('content-security-policy').includes('unpkg'), 'CSP no unpkg');
+  assert(r.h.get('content-security-policy').includes("script-src 'self';"), 'CSP script self only');
+  assert(r.h.get('content-security-policy').includes('tile.openstreetmap.org'), 'CSP allows OSM tiles');
+  r = await get('/vendor/maplibre-gl/maplibre-gl.js');
+  assert(r.s === 200 && r.b.length > 500000 && r.b.includes('MapLibre'), 'vendored js served');
+  r = await get('/vendor/maplibre-gl/maplibre-gl.css');
+  assert(r.s === 200 && r.b.includes('maplibregl'), 'vendored css served');
+  r = await get('/vendor/../server.js'); assert(r.s === 404, 'vendor traversal blocked');
+  // Exactly the 10 verified ALSA stop pins, all with real coordinates.
+  r = await get('/api/places');
+  const places = JSON.parse(r.b);
+  assert(places.length === 10, '10 places/pins');
+  assert(places.every(p => p.stop && Number.isFinite(p.lat) && Number.isFinite(p.lon)), 'every pin has stop + coords');
+  const appJs = require('fs').readFileSync(__dirname + '/app.js', 'utf8');
+  assert(appJs.includes('tile.openstreetmap.org') && appJs.includes('© OpenStreetMap contributors'), 'OSM tiles + attribution');
+  assert(!/unpkg|google\.com\/maps\/embed/i.test(appJs), 'no CDN / no google embed in app.js');
   assert(r.h.get('x-content-type-options') === 'nosniff', 'nosniff');
   const post = await fetch(base + '/api/health', { method: 'POST' }); assert(post.status === 405, 'POST 405');
   server.close();

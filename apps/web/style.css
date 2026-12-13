@@ -177,3 +177,11 @@ footer{background:linear-gradient(90deg,var(--navy),#0d2f52);color:#cfe0ef;borde
   .mapwrap,section{margin-left:4vw;margin-right:4vw}
   .hero{padding:36px 5vw 96px}
 }
+
+/* Step 7: ALSA stop pins on the embedded MapLibre map */
+.stopdot{width:16px;height:16px;border-radius:50%;background:#0D99B5;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(8,28,51,.4);cursor:pointer;padding:0}
+.stopdot:hover,.stopdot:focus-visible{background:#F36D3C;outline:none}
+.stoppop{display:flex;flex-direction:column;gap:2px;font-family:Inter,system-ui,sans-serif;color:#102B46}
+.stoppop strong{font-size:14px}
+.stoppop span{font-size:12px;color:#607181}
+.maplibregl-popup-content{border-radius:14px;padding:10px 14px;box-shadow:0 10px 28px rgba(8,28,51,.25)}
