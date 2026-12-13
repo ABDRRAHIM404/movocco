@@ -251,6 +251,24 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   m = await mock('/vendor/maplibre-gl/maplibre-gl.js'); assert(m.status === 200, 'handler vendor js');
   m = await mock('/auth.js'); assert(m.status === 404, 'handler auth.js 404');
   m = await mock('/../server.js'); assert(m.status === 404, 'handler traversal 404');
+
+  // Modes detail patch (Instinct): detail/confirm/notverified EN+FR, no invented fares.
+  global.window = {}; delete require.cache[require.resolve('./data.js')]; require('./data.js');
+  const modesById = Object.fromEntries(window.MOVOCCO.modes.map(m => [m.id, m]));
+  for (const id of ['petit', 'grand', 'rental', 'scooter']) {
+    const m = modesById[id];
+    assert(m && m.fare === null, id + ' fare stays unknown');
+    for (const f of ['detail', 'notverified']) assert(m[f].en && m[f].fr, id + ' ' + f + ' EN+FR');
+    assert(m.confirm.en.length === m.confirm.fr.length && m.confirm.en.length >= 3, id + ' confirm parity');
+    assert(!/\b\d+\s?DH\b/.test(m.detail.en + m.notverified.en), id + ' no invented fare figure');
+  }
+  for (const id of ['walk', 'alsa', 'amalway', 'airport', 'app'])
+    assert(!modesById[id].detail, id + ' unchanged, no detail block');
+  const appSrc = require('fs').readFileSync(__dirname + '/app.js', 'utf8');
+  assert(appSrc.includes('esc(m.detail[lang])') && appSrc.includes('esc(m.notverified[lang])')
+    && appSrc.includes('m.confirm[lang].map(c=>`<li>${esc(c)}</li>`)'), 'mode detail fields escaped');
+  const cssSrc = require('fs').readFileSync(__dirname + '/style.css', 'utf8');
+  assert(cssSrc.includes('.mdet') && cssSrc.includes('.conf') && cssSrc.includes('.mnotv'), 'mode detail css present');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
