@@ -273,6 +273,16 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes("maperr:'The map could not load its tiles") && appSrc.includes('maperr:'), 'maperr strings present');
   assert(appSrc.includes("_map.on('error'") && appSrc.includes("mapFallback(el,a,b,'tiles')"), 'tile error falls back to stop card');
   assert(appSrc.includes('mapCard(a,b,reason===\'tiles\')'), 'offline note suppressed on tile failure');
+  // Every local asset index.html references must be in the STATIC whitelist (#review 629).
+  const idxHtml = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+  const served = new Set(STATIC_FILES);
+  const localRefs = [...idxHtml.matchAll(/(?:src|href)="([^"#][^"]*)"/g)]
+    .map(m => m[1]).filter(u => !/^(https?:|mailto:|data:|\/\/)/.test(u))
+    .map(u => u.replace(/^\.\//, '').split('?')[0]);
+  for (const r of localRefs) assert(served.has(r), 'index.html asset is served: ' + r);
+  // No inline style/script element or onload handler in the page: production CSP is style-src 'self'.
+  assert(!/<style[\s>]/.test(idxHtml), 'no inline <style> in index.html (CSP style-src self)');
+  assert(!/\son(load|error)=/i.test(idxHtml), 'no inline on* handlers in index.html (CSP script-src self)');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

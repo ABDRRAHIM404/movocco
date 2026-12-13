@@ -22,9 +22,12 @@ const PORT = process.env.PORT || 4173;
 const db = createDb();
 const auth = createAuth();
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
-const STATIC = new Set(['index.html', 'style.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+const STATIC = new Set(['index.html', 'style.css', 'site.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+  'agadir-hero.jpg',
+  'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
+  'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
 function headers(res, type) {
