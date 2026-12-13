@@ -68,6 +68,56 @@ const { server, plan } = require('./server.js');
   assert(appJs.includes('sameplace') && appJs.includes('class=\"empty\"'), 'designed empty state');
   assert(appJs.includes('class=\"skel\"') && appJs.includes('prefers-reduced-motion'), 'skeleton feedback + reduced motion in JS');
   assert(appJs.includes('role=\"button\"'), 'trip cards button semantics');
+
+  // Step 9: live Supabase read path (stubbed fetch, no network, no real key).
+  const { createDb, mapFares } = require('./supabase.js');
+  const fareRows = [
+    { amount_min: '5.00', measurement: 'observed', conditions: 'city', operators: { slug: 'alsa' }, service_patterns: null },
+    { amount_min: '80.00', measurement: 'published', conditions: 'return', operators: { slug: 'alsa' }, service_patterns: { slug: 'alsa-l-ae' } },
+    { amount_min: '50.00', measurement: 'published', conditions: 'single', operators: { slug: 'alsa' }, service_patterns: { slug: 'alsa-l-ae' } },
+    { amount_min: '5.00', measurement: 'published', conditions: 'single', operators: { slug: 'amalway' }, service_patterns: { slug: 'amalway-port-el-hajeb' } },
+  ];
+  const mf = mapFares(fareRows);
+  assert(mf.alsa.fare === 5 && mf.alsa.measurement === 'observed', 'alsa city fare observed, not confused with amalway');
+  assert(mf.amalway.fare === 5 && mf.amalway.measurement === 'published', 'amalway fare published');
+  assert(mf.airport.fare === 50 && mf.airportReturn.fare === 80, 'L-AE single/return normalised by amount');
+  const stubFetch = async (url) => {
+    const body = url.includes('fare_rules') ? fareRows
+      : url.includes('service_patterns') ? [
+          { slug: 'alsa-l1', name_en: 'L1', name_fr: 'L1', mode_id: 'city-bus', status: 'published' },
+          { slug: 'alsa-l95', name_en: 'L95', name_fr: 'L95', mode_id: 'city-bus', status: 'draft' }]
+      : url.includes('amalway') ? [{ slug: 'amalway-01-port', name_en: 'Port' }, { slug: 'amalway-34-el-hajeb', name_en: 'El Hajeb' }]
+      : [{ slug: 'alsa-1' }];
+    return { ok: true, status: 200, headers: { get: () => '0-0/1260' }, json: async () => body };
+  };
+  const liveDb = createDb({ fetchImpl: stubFetch, env: { SUPABASE_ANON_KEY: 'test-anon' }, log: { error() {} } });
+  const live = await liveDb.live();
+  assert(live && live.source === 'supabase', 'live source labelled supabase');
+  assert(live.lines.length === 1 && !live.lines.some(l => l.slug.includes('95')), 'draft L95 excluded from lines');
+  assert(live.amalwayStations.join(',') === 'Port,El Hajeb', 'amalway stations from DB in order');
+  assert(live.stopsTotal === 1260, 'stops total from content-range');
+  const pLive = plan('talborjt', 'souk', live);
+  assert(pLive.source === 'supabase' && pLive.options.find(o => o.mode === 'alsa').fare === 5, 'plan fare from DB');
+  assert(pLive.options[0].fare <= pLive.options[pLive.options.length - 1].fare, 'cheapest first preserved live');
+  const pZone = plan('talborjt', 'taghazout', live);
+  assert(pZone.options.find(o => o.mode === 'alsa').fare === null, 'stale zone fare stays unknown, city fare not substituted');
+  const downDb = createDb({ fetchImpl: async () => { throw new Error('down'); }, env: { SUPABASE_ANON_KEY: 'x' }, log: { error() {} } });
+  assert(await downDb.live() === null, 'DB down -> null -> bundled fallback');
+  const noKeyDb = createDb({ fetchImpl: stubFetch, env: {}, log: { error() {} } });
+  assert(await noKeyDb.live() === null, 'no anon key -> bundled fallback');
+  assert(plan('talborjt', 'souk', null).source === 'bundled-fallback', 'fallback source labelled');
+  // CSP: browser never talks to Supabase; connect-src exact.
+  r = await get('/');
+  const csp = r.h.get('content-security-policy');
+  assert(csp.includes("connect-src 'self' https://tile.openstreetmap.org;"), 'CSP connect-src exact, no supabase origin');
+  assert(!csp.includes('supabase'), 'CSP has no supabase');
+  r = await get('/supabase.js'); assert(r.s === 404, 'server supabase module not served');
+  for (const f of ['app.js', 'index.html', 'data.js']) {
+    const t = require('fs').readFileSync(__dirname + '/' + f, 'utf8');
+    assert(!/SUPABASE_ANON_KEY|service_role|eyJ[A-Za-z0-9_-]{20,}/.test(t), 'no key material in client file ' + f);
+  }
+  assert(appJs.includes('/api/plan') && appJs.includes('localRows'), 'UI planner uses API with local fallback');
+  assert(index.includes('Explore Morocco'), 'owner slogan in index');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

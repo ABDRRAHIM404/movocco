@@ -55,18 +55,26 @@ function drawMap(a,b){
 }
 function options(){const q=($('search')?.value||'').toLowerCase();const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||p.kind.toLowerCase().includes(q));for(const sel of [$('from'),$('to')]){const v=sel.value;sel.innerHTML=list.length?list.map(p=>`<option value="${esc(p.id)}">${esc(p[lang])} · ${esc(p.kind)}</option>`).join(''):`<option value="" disabled selected>${T[lang].nomatch}</option>`;if(v)sel.value=v}
 if(!$('from').value)$('from').value='talborjt';if(!$('to').value||$('to').value===$('from').value)$('to').value='souk'}
-function results(){const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){$('results').innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
-drawMap(a,b);
-const route=D.routes[[a.id,b.id].sort().join('|')];let rows=[];
-if(route&&route.walkKm){const m=mode('walk');rows.push({...m,fare:0,note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`,time:route.walkKm?`~${Math.round(route.walkKm/4.5*60)} min (est.)`:''})}
+// Step 9: planner reads live fares from /api/plan (Supabase via server).
+// If the API is unreachable (offline/file), fall back to bundled data.js rows.
+function localRows(a,b){const route=D.routes[[a.id,b.id].sort().join('|')];let rows=[];
+if(route&&route.walkKm){const m=mode('walk');rows.push({...m,fare:0,note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`,time:`~${Math.round(route.walkKm/4.5*60)} min (est.)`})}
 if(route)for(const o of route.options){const m=mode(o.mode);rows.push({...m,fare:o.fare,fareLabel:o.fareLabel||m.fareLabel,note:o.note[lang],time:o.time?o.time[lang]:''})}
 for(const id of ['petit','grand','app']){const m=mode(id);rows.push({...m,note:'',time:lang==='en'?'Time not published':'Temps non publié'})}
 rows.sort((x,y)=>(x.fare??999)-(y.fare??999));
-$('results').innerHTML=`<h3>${esc(a[lang])} → ${esc(b[lang])}</h3>`+(route&&route.note?`<p class="src">${route.note[lang]}</p>`:route?'':`<p class="src">${T[lang].nodirect}</p>`)+rows.map((r,i)=>`
+return{rows,note:route&&route.note?route.note[lang]:route?'':T[lang].nodirect}}
+function renderRows(a,b,rows,note){$('results').innerHTML=`<h3>${esc(a[lang])} → ${esc(b[lang])}</h3>`+(note?`<p class="src">${esc(note)}</p>`:'')+rows.map((r,i)=>`
 <article class="result${i===0&&r.fare!==null?' best':''}" style="--i:${i}"><div class="icon" aria-hidden="true">${r.icon}</div><div><h3>${esc(r[lang])} ${i===0&&r.fare!==null?`<span class="badge">${T[lang].cheapest}</span>`:''} ${r.fare===null?`<span class="badge warn">${T[lang].unknown}</span>`:''}</h3>
 <p><b>${esc(r.fareLabel[lang])}</b>${r.note?' · '+esc(r.note):''}</p><p class="src">${T[lang].time}: ${esc(r.time||'—')} · ${esc(r.source)} ${T[lang].checked} ${r.checked}.</p>
-<a class="dirlink" href="${gmap(a,b,r.id)}" target="_blank" rel="noopener">${T[lang].dirs}</a></div>
+<a class="dirlink" href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${T[lang].dirs}</a></div>
 <div class="price">${r.fare===null?'—':r.fare+' DH'}</div></article>`).join('')}
+async function results(){const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){$('results').innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
+drawMap(a,b);
+try{const r=await fetch(`/api/plan?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`);
+if(!r.ok)throw new Error('plan api '+r.status);const d=await r.json();
+const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,fareLabel:o.fareLabel,note:o.note?o.note[lang]:'',time:o.time?o.time[lang]:(lang==='en'?'Time not published':'Temps non publié'),source:o.source,checked:o.checked}));
+renderRows(a,b,rows,d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'')}
+catch(e){const l=localRows(a,b);renderRows(a,b,l.rows,l.note)}}
 function render(){document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'FR':'EN';$('lang').setAttribute('aria-label',T[lang].langlabel);$('swap').setAttribute('aria-label',T[lang].swaplabel);
 document.querySelectorAll('[data-i]').forEach(e=>{if(T[lang][e.dataset.i])e.innerHTML=T[lang][e.dataset.i]});options();
 $('trips').innerHTML=D.trips.map(t=>`<article class="card trip" data-from="${esc(t.from)}" data-to="${esc(t.to)}" tabindex="0" role="button" aria-label="${esc(t[lang])} — ${T[lang].tripgo}"><h3>${esc(t[lang])}</h3><p>${esc(t.note[lang])}</p></article>`).join('');
