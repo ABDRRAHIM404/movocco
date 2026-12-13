@@ -20,7 +20,7 @@ function headers(res, type) {
   res.setHeader('Content-Type', type);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   // MapLibre is vendored locally (vendor/maplibre-gl) — no CDN. Only external
   // origin left is OpenStreetMap raster tiles. style-src-attr 'unsafe-inline'
   // is required because MapLibre positions markers/popups via style attributes;
