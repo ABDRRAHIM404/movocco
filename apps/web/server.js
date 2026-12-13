@@ -12,8 +12,8 @@ const D = global.window.MOVOCCO;
 const ROOT = __dirname;
 const PORT = process.env.PORT || 4173;
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.md': 'text/markdown' };
-const STATIC = new Set(['index.html', 'style.css', 'app.js', 'data.js', 'logo.png']);
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown' };
+const STATIC = new Set(['index.html', 'style.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg']);
 
 function headers(res, type) {
   res.setHeader('Content-Type', type);
@@ -21,8 +21,8 @@ function headers(res, type) {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Content-Security-Policy',
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
-    "frame-src https://maps.google.com https://www.google.com; connect-src 'self'; " +
+    "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: blob: https://tile.openstreetmap.org; " +
+    "connect-src 'self' https://tile.openstreetmap.org; worker-src blob:; child-src blob:; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 }
 function json(res, code, obj) { headers(res, 'application/json'); res.writeHead(code); res.end(res.req.method === 'HEAD' ? undefined : JSON.stringify(obj)); }

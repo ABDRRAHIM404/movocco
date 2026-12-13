@@ -1,6 +1,6 @@
 const D=window.MOVOCCO;let lang='en';
-const T={en:{plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Get around Agadir,<br><em>cheapest first.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'Google Maps · ALSA stop pins · tap a result for directions',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time'},
-fr:{plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Bougez à Agadir,<br><em>le moins cher d\'abord.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'Google Maps · arrêts ALSA · touchez un résultat pour l\'itinéraire',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps'}};
+const T={en:{plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Get around Agadir,<br><em>cheapest first.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'OpenStreetMap · ALSA stop pins · directions open in Google Maps',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',openin:'Open this trip in Google Maps ↗',cardnote:'Map unavailable offline. These are the ALSA bus stops nearest each end of the trip, with their coordinates from the dataset — a stop is not a doorway, so allow a short walk at each end.',stoplabel:'Stop',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time'},
+fr:{plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Bougez à Agadir,<br><em>le moins cher d\'abord.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'OpenStreetMap · arrêts ALSA · itinéraire dans Google Maps',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',openin:'Ouvrir ce trajet dans Google Maps ↗',cardnote:'Carte indisponible hors ligne. Voici les arrêts ALSA les plus proches de chaque extrémité, avec leurs coordonnées issues des données — un arrêt n\'est pas une porte, prévoyez une courte marche à chaque bout.',stoplabel:'Arrêt',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps'}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const place=id=>D.places.find(p=>p.id===id);
@@ -8,12 +8,36 @@ const mode=id=>D.modes.find(m=>m.id===id);
 const pin=p=>`${p.lat},${p.lon}`;
 function gmap(a,b,m){const tm={walk:'walking',alsa:'transit',amalway:'transit',airport:'transit'}[m]||'driving';
 return `https://www.google.com/maps/dir/?api=1&origin=${pin(a)}&destination=${pin(b)}&travelmode=${tm}`}
-function embed(a,b){const q=b?`saddr=${pin(a)}&daddr=${pin(b)}`:`q=${pin(a)}&z=13`;
-return `https://maps.google.com/maps?${q}&output=embed`}
+function mapCard(a,b){const row=(p,cls)=>`<li class="stoprow"><span class="stoppin ${cls}" aria-hidden="true"></span><span class="stoptext"><span class="stopname">${esc(p[lang])}</span><span class="stopmeta">${T[lang].stoplabel}: ${esc(p.stop)} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span></span></li>`;
+return `<div class="mapcard"><ul class="stoplist">${row(a,'a')}${row(b,'b')}</ul><p class="mapcard-note">${T[lang].cardnote}</p><a class="mapcard-link" href="${gmap(a,b,'alsa')}" target="_blank" rel="noopener">${T[lang].openin}</a></div>`}
+
+let _map,_markers=[];
+function drawMap(a,b){
+  const el=$('map');
+  if(!window.maplibregl){el.innerHTML=mapCard(a,b);return}
+  if(!_map){
+    el.innerHTML='';
+    _map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]},center:[(a.lon+b.lon)/2,(a.lat+b.lat)/2],zoom:12});
+    _map.addControl(new maplibregl.NavigationControl(),'top-right');
+    _map.on('load',()=>drawMap(a,b));
+  }
+  _markers.forEach(m=>m.remove());_markers=[];
+  for(const [pt,cls] of [[a,'a'],[b,'b']]){
+    const d=document.createElement('div');d.className='mpin '+cls;d.textContent=pt[lang];
+    _markers.push(new maplibregl.Marker({element:d}).setLngLat([pt.lon,pt.lat]).addTo(_map));
+  }
+  const bounds=new maplibregl.LngLatBounds();bounds.extend([a.lon,a.lat]);bounds.extend([b.lon,b.lat]);
+  _map.fitBounds(bounds,{padding:60,maxZoom:14});
+  const line={type:'Feature',geometry:{type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]}};
+  if(_map.getSource('route'))_map.getSource('route').setData(line);
+  else if(_map.loaded()){_map.addSource('route',{type:'geojson',data:line});_map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#F36D3C','line-width':4,'line-dasharray':[2,1.5]}})}
+  let gl=$('glink');if(!gl){gl=document.createElement('p');gl.id='glink';el.insertAdjacentElement('afterend',gl)}
+  gl.innerHTML=`<a class="mapcard-link" href="${gmap(a,b,'alsa')}" target="_blank" rel="noopener">${T[lang].openin}</a>`;
+}
 function options(){const q=($('search')?.value||'').toLowerCase();const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||p.kind.toLowerCase().includes(q));for(const sel of [$('from'),$('to')]){const v=sel.value;sel.innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p[lang])} · ${esc(p.kind)}</option>`).join('');if(v)sel.value=v}
 if(!$('from').value)$('from').value='talborjt';if(!$('to').value||$('to').value===$('from').value)$('to').value='souk'}
 function results(){const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){$('results').innerHTML='';return}
-$('map').innerHTML=`<iframe title="Google Maps Agadir" src="${embed(a,b)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+drawMap(a,b);
 const route=D.routes[[a.id,b.id].sort().join('|')];let rows=[];
 if(route&&route.walkKm){const m=mode('walk');rows.push({...m,fare:0,note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`,time:route.walkKm?`~${Math.round(route.walkKm/4.5*60)} min (est.)`:''})}
 if(route)for(const o of route.options){const m=mode(o.mode);rows.push({...m,fare:o.fare,fareLabel:o.fareLabel||m.fareLabel,note:o.note[lang],time:o.time?o.time[lang]:''})}
