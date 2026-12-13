@@ -365,3 +365,11 @@ header nav a.active:after{width:100%}
 .conf li{margin:4px 0}
 .mnotv{margin-top:2px;border-left:3px solid var(--warn,#d97706);padding-left:8px}
 @media (prefers-color-scheme:dark){.mnotv{border-left-color:#f5b04c}}
+
+/* Step 13: multi-page split. Structural only: cards as links, a standalone search field.
+   No new visual language; same tokens, radii and colours as the rest of the sheet. */
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{text-decoration:none}
+a.card .src{display:block;margin-top:6px}
+input[type=search].fieldsearch{width:100%;padding:15px;border:1px solid #e5eaf2;border-radius:14px;font-size:16px;margin:6px 0 10px;background:#fff;color:#14213d}
+@media(prefers-color-scheme:dark){input[type=search].fieldsearch{background:#0B1B2E;border-color:rgba(255,255,255,.12);color:#E8EEF5}}

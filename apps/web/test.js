@@ -273,6 +273,22 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes("maperr:'The map could not load its tiles") && appSrc.includes('maperr:'), 'maperr strings present');
   assert(appSrc.includes("_map.on('error'") && appSrc.includes("mapFallback(el,a,b,'tiles')"), 'tile error falls back to stop card');
   assert(appSrc.includes('mapCard(a,b,reason===\'tiles\')'), 'offline note suppressed on tile failure');
+  // Every page and every local asset it references must be in the STATIC whitelist,
+  // and no page may rely on inline style or inline handlers (production CSP is strict).
+  const served = new Set(STATIC_FILES);
+  const pages = require('fs').readdirSync(__dirname).filter(f => f.endsWith('.html'));
+  assert(pages.length >= 4, 'page set present: ' + pages.join(', '));
+  for (const page of pages) {
+    assert(served.has(page), 'page is served: ' + page);
+    const html = require('fs').readFileSync(__dirname + '/' + page, 'utf8');
+    const localRefs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)]
+      .map(m => m[1]).filter(u => !/^(https?:|mailto:|data:|\/\/)/.test(u))
+      .map(u => u.replace(/^\.\//, '').split('#')[0].split('?')[0])
+      .filter(Boolean);
+    for (const r of localRefs) assert(served.has(r), page + ' asset is served: ' + r);
+    assert(!/<style[\s>]/.test(html), 'no inline <style> in ' + page);
+    assert(!/\son(load|error)=/i.test(html), 'no inline on* handler in ' + page);
+  }
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
