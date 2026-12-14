@@ -1138,8 +1138,9 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 @media(max-width:640px){.trust6{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.trust6-card{transition:none}.trust6-card:hover{transform:none}}
 
-/* Contact block split: Report a wrong price | Contact */
-body[data-page="home"] .contact-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
-body[data-page="home"] .contact-col h3{margin:0 0 14px;font-size:1.15rem;letter-spacing:-.02em}
-body[data-page="home"] .contact-col .field{display:block;margin-bottom:14px}
-@media(max-width:900px){body[data-page="home"] .contact-cols{grid-template-columns:1fr}}
+
+/* Contact/report dropdown: match the form inputs (same height, border, radius) */
+body[data-page="home"] #contact-report .road-controls select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 40px 10px 12px;font:inherit;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23f36d3c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;color:var(--ink);cursor:pointer}
+body[data-page="home"] #contact-report .road-controls select:hover{border-color:rgba(8,29,59,.35)}
+body[data-page="home"] #contact-report .road-controls select:focus{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--orange)}
+body[data-page="home"] #contact-report .road-controls input{min-height:48px}
