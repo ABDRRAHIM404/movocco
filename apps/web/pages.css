@@ -1106,8 +1106,6 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 .dest5-scripts{color:#5b6b82;font-size:.95rem;white-space:nowrap}
 .dest5-tf{margin-left:8px}
 .dest5-by{margin:6px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#5b6b82}
-.dest5-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:24px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6b82}
-.dest5-city{color:#8a97ab}
 @media(max-width:767px){
  .dest5{padding:32px 0 28px}
  .dest5-head{flex-direction:column;align-items:flex-start;gap:14px}
