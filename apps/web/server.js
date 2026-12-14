@@ -131,7 +131,7 @@ function plan(fromId, toId, live) {
   const push = (mode, fare, fareLabel, note, time) => {
     const m = D.modes.find(x => x.id === mode);
     rows.push({ mode, icon: m.icon, en: m.en, fr: m.fr, fare: liveFare(live, mode, fare),
-      fareLabel: fareLabel || m.fareLabel, source: m.source, checked: m.checked,
+      fareLabel: fareLabel || m.fareLabel, source: m.source, checked: m.checked, showLabel: !!m.showLabel,
       measurement: live && live.fares[mode] ? live.fares[mode].measurement : null,
       note: note || null, time: time || null });
   };
