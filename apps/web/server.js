@@ -184,6 +184,10 @@ async function handler(req, res) {
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');
+    // Assets revalidate instead of sitting in a browser for a day; vercel.json
+    // carries the same rule for production (vendor/ and fonts/ stay immutable).
+    res.setHeader('Cache-Control', file.startsWith('vendor/') || file.startsWith('fonts/')
+      ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate');
     res.writeHead(200); res.end(req.method === 'HEAD' ? undefined : buf);
   });
 }

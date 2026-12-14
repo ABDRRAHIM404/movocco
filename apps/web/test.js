@@ -236,6 +236,12 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(vcfg.rewrites.some(x => x.source === '/api/(.*)' && x.destination === '/api/index.js'), 'api rewrite to function');
   const vcsp = vcfg.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
   r = await get('/'); assert(vcsp === r.h.get('content-security-policy'), 'vercel.json CSP mirrors handler CSP');
+  // A deploy must reach a browser that already has yesterday's copy: js/css may not
+  // be held for a day, and every page versions the assets that carry the site chrome.
+  const cc = (rule) => rule && rule.headers.find(h => h.key === 'Cache-Control').value;
+  const assetRule = vcfg.headers.find(h => /css\|js/.test(h.source));
+  assert(/max-age=0/.test(cc(assetRule)), 'vercel.json: js/css revalidate instead of a day-long cache');
+  assert(/immutable/.test(cc(vcfg.headers.find(h => /vendor/.test(h.source)))), 'vercel.json: vendor stays long-cached');
   for (const f of ['server.js', 'auth.js', 'supabase.js', 'test.js']) {
     assert(!STATIC_FILES.includes(f), f + ' not in static whitelist');
   }
@@ -309,6 +315,10 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
       .map(u => u.replace(/^\.\//, '').split('#')[0].split('?')[0])
       .filter(Boolean);
     for (const r of localRefs) assert(served.has(r), page + ' asset is served: ' + r);
+    for (const asset of ['app.js', 'pages.css']) {
+      assert(new RegExp('(?:src|href)="' + asset.replace('.', '\\.') + '\\?v=').test(html),
+        page + ' versions ' + asset + ' so a stale cached copy cannot outlive a deploy');
+    }
     assert(!/<style[\s>]/.test(html), 'no inline <style> in ' + page);
     assert(!/\son(load|error)=/i.test(html), 'no inline on* handler in ' + page);
   }
