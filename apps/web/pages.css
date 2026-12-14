@@ -1144,3 +1144,36 @@ body[data-page="home"] #contact-report .road-controls select{appearance:none;-we
 body[data-page="home"] #contact-report .road-controls select:hover{border-color:rgba(8,29,59,.35)}
 body[data-page="home"] #contact-report .road-controls select:focus{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--orange)}
 body[data-page="home"] #contact-report .road-controls input{min-height:48px}
+
+/* Plan your trip rework (14 Dec): homepage editorial style, blue/white, tight. */
+body[data-page="destinations"]{background:#fff}
+.plan-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#071c39,#0a2f5c 60%,#0d3f73);color:#fff}
+.plan-map-lines{position:absolute;inset:0;width:100%;height:100%}
+.plan-hero-inner{position:relative;padding:44px 0 40px}
+.plan-label{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffb37a;margin:0 0 14px}
+.plan-label span:first-child{color:#ff761c}
+.plan-label.dark{color:#5b6b82}
+.plan-hero h1{margin:0;max-width:16ch;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.plan-hero h1 em{font-style:normal;color:#ff761c}
+.plan-lead{margin:14px 0 0;max-width:34rem;color:#d7e5f5;font-size:1.02rem;line-height:1.6}
+body[data-page="destinations"] .plan-search{padding:26px 0 0}
+body[data-page="destinations"] .plan-form{background:#fff;color:var(--ink);border:0;border-radius:22px;padding:16px;box-shadow:0 24px 55px rgba(0,0,0,.28)}
+body[data-page="destinations"] .geo-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:750;color:var(--navy);cursor:pointer}
+body[data-page="destinations"] .geo-btn:hover{border-color:var(--orange);color:var(--orange-deep)}
+.plan-results-sec{background:#fff}
+body[data-page="destinations"] .plan-results-wrap{padding:36px 0 8px;margin-top:0}
+body[data-page="destinations"] .sort-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body[data-page="destinations"] .plan-results{display:grid;gap:14px;margin-top:16px}
+body[data-page="destinations"] .result-card{border-radius:20px}
+body[data-page="destinations"] .result-card:hover{border-color:rgba(255,118,28,.55)}
+.plan-places{background:#f6f1e9;padding:40px 0 52px;margin-top:36px}
+.plan-places-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.plan-places-head h2{margin:0;max-width:26ch;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em;color:#0a2547}
+body[data-page="destinations"] .filter-search{border-radius:999px;min-width:min(320px,100%)}
+body[data-page="destinations"] .destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+body[data-page="destinations"] .destination-card{border-top:3px solid var(--orange)}
+body[data-page="destinations"] .destination-card-body{display:flex;flex-direction:column;gap:4px}
+body[data-page="destinations"] .destination-card-body small{color:var(--orange-deep);font-weight:850;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+body[data-page="destinations"] .dest-detail-link{margin-top:auto;padding-top:10px;font-weight:850;color:var(--orange-deep);font-size:.88rem}
+@media(max-width:900px){body[data-page="destinations"] .destination-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.plan-hero-inner{padding:34px 0 30px}.plan-places{padding:32px 0 40px}body[data-page="destinations"] .destination-grid{grid-template-columns:1fr}}
