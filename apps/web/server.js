@@ -29,7 +29,7 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
-  'assets/agadir.jpg', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
+  'assets/agadir.jpg', 'assets/agadir-hero.jpg', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 

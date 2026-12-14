@@ -63,8 +63,9 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(css.includes('.bottomnav'), 'mobile bottom nav (Jakob)');
   assert(css.includes('animation-delay:calc(var(--i,0)*50ms)'), 'result stagger');
   assert(!/https?:\/\/(?!tile\.openstreetmap\.org)/.test(css), 'no external CSS origins');
-  assert(index.includes('aria-label="Primary"') && index.includes('aria-label="Mobile"'), 'nav aria labels');
-  assert(index.includes('class="skip"'), 'skip link');
+  // The home page is now the demo's markup: header and footer come from app.js.
+  assert(appJs.includes('aria-label="Main navigation"'), 'nav aria label');
+  assert(index.includes('id="home-search"') && index.includes('action="results.html"'), 'demo search panel submits to results');
   assert(appJs.includes('sameplace') && appJs.includes('class=\"empty\"'), 'designed empty state');
   assert(appJs.includes('class=\"skel\"') && appJs.includes('prefers-reduced-motion'), 'skeleton feedback + reduced motion in JS');
   assert(appJs.includes('role=\"button\"'), 'trip cards button semantics');
@@ -117,7 +118,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     assert(!/SUPABASE_ANON_KEY|service_role|eyJ[A-Za-z0-9_-]{20,}/.test(t), 'no key material in client file ' + f);
   }
   assert(appJs.includes('/api/plan') && appJs.includes('localRows'), 'UI planner uses API with local fallback');
-  assert(index.includes('Explore Morocco'), 'owner slogan in index');
+  assert(appJs.includes('Explore <em>Morocco</em>'), 'owner slogan on the home hero');
   // Microinteractions v5: press spring, growing cards, sliding tab
   // highlight, FLIP animated sorting, counters, reduced-motion guards.
   const cssMicro = require('fs').readFileSync(__dirname + '/style.css', 'utf8');

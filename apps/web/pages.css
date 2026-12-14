@@ -27,3 +27,18 @@
 .guide-card{min-width:0}
 .guide-card>div{min-width:0}
 .guide-card p,.guide-card h2{overflow-wrap:anywhere}
+
+/* The demo hero and map blocks: demo.css points the hero at assets/agadir-hero.jpg
+   (restored: the demo is the design) and has no height for a live map container. */
+#map{height:380px;padding:0;overflow:hidden;border-radius:18px}
+#map .maplibregl-map{border-radius:18px}
+/* Home search panel on narrow screens: the demo's tab row and control row are
+   single-line flex rows that overflow a 390 viewport. Wrapping only. */
+.search-tabs{flex-wrap:wrap}
+@media (max-width:640px){
+  .search-controls{flex-wrap:wrap}
+  .search-controls .field{flex:1 1 100%}
+  .search-controls .swap-btn{order:3;margin-inline:auto}
+  .search-controls .search-submit{flex:1 1 100%;order:4}
+  .transport-strip{grid-template-columns:repeat(2,1fr)}
+}
