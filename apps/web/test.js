@@ -31,8 +31,9 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(r.h.get('content-security-policy').includes("default-src 'self'"), 'CSP');
   // Step 7: MapLibre vendored locally, no CDN anywhere, CSP has no unpkg.
   assert(!/unpkg|cdn\./i.test(r.b), 'no CDN in index');
-  assert(r.b.includes('vendor/maplibre-gl/maplibre-gl.js'), 'vendored maplibre js referenced');
-  assert(r.b.includes('vendor/maplibre-gl/maplibre-gl.css'), 'vendored maplibre css referenced');
+  assert(!r.b.includes('vendor/maplibre-gl'), 'home roadmap: no maplibre on homepage');
+  assert(r.b.includes('roads-scene') && r.b.includes('hub-geo') && r.b.includes('contact-form') && !r.b.includes('Save &amp; account'), 'roadmap v2 roads/hub/contact');
+  assert(!r.b.includes('Agadir map') && r.b.includes('road-line') && r.b.includes('Travel · Plan · Explore Morocco'), 'home roadmap replaces Agadir map, slogan kept');
   assert(!r.h.get('content-security-policy').includes('unpkg'), 'CSP no unpkg');
   assert(r.h.get('content-security-policy').includes("script-src 'self';"), 'CSP script self only');
   assert(r.h.get('content-security-policy').includes('tile.openstreetmap.org'), 'CSP allows OSM tiles');
