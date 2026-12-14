@@ -102,9 +102,12 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
     });
     return id;
   }
-  function cookie(id, req) {
+  // remember=true keeps the cookie across browser restarts; false makes it a session
+  // cookie. The server-side session TTL is the same either way.
+  function cookie(id, req, remember) {
     const secure = (req && req.headers['x-forwarded-proto'] === 'https') || env.COOKIE_SECURE === '1';
-    return `${SESSION_COOKIE}=${id}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure ? '; Secure' : ''}`;
+    const age = remember === false ? '' : `; Max-Age=${SESSION_TTL_MS / 1000}`;
+    return `${SESSION_COOKIE}=${id}; HttpOnly; SameSite=Lax; Path=/${age}${secure ? '; Secure' : ''}`;
   }
   function clearCookie(req) {
     const secure = (req && req.headers['x-forwarded-proto'] === 'https') || env.COOKIE_SECURE === '1';
@@ -172,7 +175,7 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
     const id = startSession(r.data);
     const s = sessions.get(id);
     await ensureProfile(s, dn.displayName);
-    return { status: 200, body: { ok: true, user: await profile(s) }, setCookie: cookie(id, req) };
+    return { status: 200, body: { ok: true, user: await profile(s) }, setCookie: cookie(id, req, body.remember) };
   }
   async function signin(body, req) {
     const v = validateCredentials(body); if (v.error) return { status: 400, error: v.error };
@@ -182,7 +185,7 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
     const id = startSession(r.data);
     const s = sessions.get(id);
     await ensureProfile(s, null);
-    return { status: 200, body: { ok: true, user: await profile(s) }, setCookie: cookie(id, req) };
+    return { status: 200, body: { ok: true, user: await profile(s) }, setCookie: cookie(id, req, body.remember) };
   }
   async function signout(req) {
     const s = await session(req);

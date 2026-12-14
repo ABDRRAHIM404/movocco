@@ -1,7 +1,7 @@
 const D=window.MOVOCCO;let lang='en';
 try{const savedLang=localStorage.getItem('movocco-lang');if(savedLang==='fr'||savedLang==='en')lang=savedLang}catch(e){} // language preference only, never tokens
-const T={en:{skip:'Skip to trip planner',navprimary:'Primary',navmobile:'Mobile',maplabel:'Map of Agadir with ALSA bus stop pins',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Trip Planner',statStations:'Amalway stations',statLines:'Alsa lines',searchph:'Souk, Marina, airport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.',agadirfirst:'Agadir first',timenotpub:'Time not published',title:'Movocco — Travel · Plan · Explore Morocco',metadesc:'Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.',kindCentre:'Centre',kindBeach:'Beach',kindMarket:'Market',kindMarina:'Marina',kindLandmark:'Landmark',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Airport',destKnow:'Know before you go',destAbout:'About this place',destGettingThere:'Getting there',destReady:'Ready to go?',destReadyBody:'Plan the trip from the city centre and compare every verified option.',destBrowse:'Browse other places',destNotFound:'That place is not in our dataset.',destH1:'Find your next <em>destination.</em>',destTitle:'Destinations',destIntro:'Every place in our dataset, with the stop that serves it. Pick one to see how to get there.',destSearchPh:'Search places',destEmpty:'No place matches that search',destOpen:'See how to get there →',destFromCentre:'From Talborjt (city centre)',destDetailStop:'Nearest ALSA stop',destDetailCoords:'Coordinates',pricesH2:'Every fare we hold, in one list',destAll:'All destinations',phrasesNote:'French on the left, English meaning underneath. Nothing here is invented: these are the eight phrases in our data.',phrasesH2:'Phrases worth having',destHeroAlt:'Agadir hillside with the national motto painted on the slope, the Oufella kasbah walls above and the beachfront below',hubsKicker:'Where you change',hubsH1:'Hubs and interchanges.',hubsIntro:'The places in Agadir where one mode ends and another begins: what leaves from each, and what we hold about the price.',hubsNote:'Every station here carries the source and the date it came from, and coordinates only where a source gives them. Every service and fare is read from the same data as the rest of the site: where we hold no price, the card says so instead of showing a guess.',hubLeaves:'What leaves from here',hubCoords:'Coordinates',hubCoordOwner:'coordinates from the owner, 14 Dec 2026',hubCoordNone:'coordinates not held',hubSources:'Sources',hubDests:'Documented departures',kindGrandTaxiStation:'Grand taxi station',kindPetitTaxiStation:'Petit taxi station',kindTaxiRank:'Petit and grand taxi rank',hubStop:'Nearest ALSA stop',hubPlan:'Plan a trip from here',kindBusStation:'Bus station',kindTramEnd:'Trambus terminus',kindTaxiStand:'Taxi stand',homeKicker:'Your Morocco, your journey',homeH1:'Explore <em>Morocco</em><br>Your Way.',homeIntro:'Find your way between places, discover how locals travel, and explore more with confidence.',homeTag1:'◈ All transport',homeTag2:'⌖ Real boarding points',homeTag3:'✦ Local travel tips',homeTabRoute:'↗ Plan a route',homeTabPlaces:'⌖ Explore places',homeTabTransport:'▣ Find transport',homeSearch:'⌕ Search routes →',homePlacesKicker:'Places worth the journey',homePlacesH2:'Discover Agadir',homePromise1:'Clear route options',homePromise1b:'Compare how to travel',homePromise2:'Know where to go',homePromise2b:'Find starting points',homePromise3:'Travel with context',homePromise3b:'See source and data notes',accounttitle:'Help keep the data honest',homeNoMatch:'Pick two places from the list to see how to get there.',savedKicker:'Your travel shortlist',savedH1:'Saved journeys',savedIntro:'Kept on this device only. No account needed.',savedEmptyTitle:'Your adventure list is empty',savedEmptyBody:'When you find a route you like, save it and it will appear here.',savedFind:'Find a journey →',saveBtn:'♡ Save',savedBtn:'♥ Saved',removeBtn:'Remove',savedGone:'This option is not in our data any more.',transKicker:'Understand the journey',transH1:'How Agadir moves.',transIntro:'Agadir only for now: every fare below carries its own source and date, including the ones we could not verify.',transLink:'Compare a trip →',transNote:'Where we have no verified price, the card says so instead of showing a guess.',navHome:'Home',navDestinations:'Destinations',navTransport:'Transport guide',navHubs:'Hubs',navSaved:'Saved journeys',myTrips:'My trips',plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Travel · Plan ·<br><em>Explore Morocco.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'OpenStreetMap · ALSA stop pins · directions open in Google Maps',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',openin:'Open this trip in Google Maps ↗',cardnote:'Map unavailable offline. These are the ALSA bus stops nearest each end of the trip, with their coordinates from the dataset — a stop is not a doorway, so allow a short walk at each end.',stoplabel:'Stop',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time',photonote:'No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.',sameplace:'Same start and destination',sameplace2:'Pick two different places and we compare every verified way to get there, cheapest first.',nomatch:'No places match your search',searching:'Finding the cheapest way…',swaplabel:'Swap start and destination',langlabel:'Switch to French',tripgo:'Plan this trip',mapoff:'The interactive map needs WebGL, which this browser does not offer. The two stops, their coordinates and the Google Maps link are below.',maperr:'The map could not load its tiles. The stop list below is complete: both ALSA stops, their coordinates and the Google Maps link.'},
-fr:{skip:'Aller au planificateur de trajet',navprimary:'Navigation principale',navmobile:'Navigation mobile',maplabel:'Carte d\'Agadir avec les arrêts de bus ALSA',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Planificateur de trajet',statStations:'stations Amalway',statLines:'lignes Alsa',searchph:'Souk, Marina, aéroport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Noms de source tierce (tableau Wikipédia) ; l\'opérateur publie le nombre, le tarif et la fréquence, pas les noms ni les coordonnées. Vérifié le 13/12/2026.',agadirfirst:'Agadir d\'abord',timenotpub:'Temps non publié',title:'Movocco — Voyager · Planifier · Explorer le Maroc',metadesc:'Planifiez vos trajets à Agadir : bus, Trambus Amalway, taxi, marche et applis. Prix vérifiés avec sources.',kindCentre:'Centre',kindBeach:'Plage',kindMarket:'Marché',kindMarina:'Marina',kindLandmark:'Repère',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Aéroport',destKnow:'À savoir avant de partir',destAbout:'À propos de ce lieu',destGettingThere:'Comment y aller',destReady:'Prêt à partir ?',destReadyBody:'Planifiez le trajet depuis le centre-ville et comparez chaque option vérifiée.',destBrowse:'Voir d\'autres lieux',destNotFound:'Ce lieu n\'est pas dans nos données.',destH1:'Trouvez votre prochaine <em>destination.</em>',destTitle:'Destinations',destIntro:'Tous les lieux de nos données, avec l\'arrêt qui les dessert. Choisissez-en un pour voir comment y aller.',destSearchPh:'Rechercher un lieu',destEmpty:'Aucun lieu ne correspond',destOpen:'Voir comment y aller →',destFromCentre:'Depuis Talborjt (centre-ville)',destDetailStop:'Arrêt ALSA le plus proche',destDetailCoords:'Coordonnées',pricesH2:'Chaque tarif que nous avons, en une liste',destAll:'Toutes les destinations',phrasesNote:'Le français à gauche, le sens en anglais dessous. Rien n\'est inventé : ce sont les huit phrases de nos données.',phrasesH2:'Des phrases utiles',destHeroAlt:'La colline d\'Agadir avec la devise nationale peinte sur le versant, les murs de la kasbah Oufella au-dessus et le front de mer en contrebas',hubsKicker:'Où l\'on change',hubsH1:'Pôles et correspondances.',hubsIntro:'Les lieux d\'Agadir où un mode s\'arrête et un autre commence : ce qui part de chacun, et ce que nous savons du prix.',hubsNote:'Chaque station ici indique la source et la date d\'où elle vient, et des coordonnées seulement si une source les donne. Chaque service et chaque tarif viennent des mêmes données que le reste du site : quand nous n\'avons pas de prix, la carte le dit au lieu d\'afficher une estimation.',hubLeaves:'Ce qui part d\'ici',hubCoords:'Coordonnées',hubCoordOwner:'coordonnées du propriétaire, 14 déc. 2026',hubCoordNone:'coordonnées non détenues',hubSources:'Sources',hubDests:'Départs documentés',kindGrandTaxiStation:'Station de grands taxis',kindPetitTaxiStation:'Station de petits taxis',kindTaxiRank:'Station de petits et grands taxis',hubStop:'Arrêt ALSA le plus proche',hubPlan:'Planifier un trajet depuis ici',kindBusStation:'Gare routière',kindTramEnd:'Terminus Trambus',kindTaxiStand:'Station de taxis',homeKicker:'Votre Maroc, votre trajet',homeH1:'Explorez le <em>Maroc</em><br>à votre façon.',homeIntro:'Trouvez votre chemin entre les lieux, découvrez comment voyagent les habitants, et explorez avec assurance.',homeTag1:'◈ Tous les transports',homeTag2:'⌖ Vrais points de montée',homeTag3:'✦ Conseils locaux',homeTabRoute:'↗ Planifier un trajet',homeTabPlaces:'⌖ Explorer les lieux',homeTabTransport:'▣ Trouver un transport',homeSearch:'⌕ Chercher un trajet →',homePlacesKicker:'Des lieux qui valent le détour',homePlacesH2:'Découvrir Agadir',homePromise1:'Des options claires',homePromise1b:'Comparez les moyens',homePromise2:'Savoir où aller',homePromise2b:'Trouvez les points de départ',homePromise3:'Voyager avec le contexte',homePromise3b:'Source et date affichées',accounttitle:'Aidez à garder des données honnêtes',homeNoMatch:'Choisissez deux lieux de la liste pour voir comment y aller.',savedKicker:'Votre sélection de trajets',savedH1:'Trajets enregistrés',savedIntro:'Conservés sur cet appareil uniquement. Sans compte.',savedEmptyTitle:'Votre liste est vide',savedEmptyBody:'Quand un trajet vous plaît, enregistrez-le : il apparaîtra ici.',savedFind:'Trouver un trajet →',saveBtn:'♡ Enregistrer',savedBtn:'♥ Enregistré',removeBtn:'Retirer',savedGone:'Cette option n\'est plus dans nos données.',transKicker:'Comprendre le trajet',transH1:'Comment on se déplace à Agadir.',transIntro:'Agadir uniquement pour l\'instant : chaque tarif ci-dessous porte sa source et sa date, y compris ceux que nous n\'avons pas pu vérifier.',transLink:'Comparer un trajet →',transNote:'Quand nous n\'avons pas de prix vérifié, la carte le dit au lieu d\'afficher une estimation.',navHome:'Accueil',navDestinations:'Destinations',navTransport:'Guide transport',navHubs:'Pôles',navSaved:'Trajets enregistrés',myTrips:'Mes trajets',plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Voyager · Planifier ·<br><em>Explorer le Maroc.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'OpenStreetMap · arrêts ALSA · itinéraire dans Google Maps',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',openin:'Ouvrir ce trajet dans Google Maps ↗',cardnote:'Carte indisponible hors ligne. Voici les arrêts ALSA les plus proches de chaque extrémité, avec leurs coordonnées issues des données — un arrêt n\'est pas une porte, prévoyez une courte marche à chaque bout.',stoplabel:'Arrêt',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps',photonote:'Pas de photo ici, volontairement : l\'ancien fond était une maquette d\'un autre écran, pas une photo d\'Agadir ; elle a été retirée plutôt que remplacée par une image de stock.',sameplace:'Même départ et arrivée',sameplace2:'Choisissez deux lieux différents et nous comparons chaque moyen vérifié, du moins cher au plus cher.',nomatch:'Aucun lieu ne correspond',searching:'Recherche du moins cher…',swaplabel:'Inverser départ et arrivée',langlabel:'Switch to English',tripgo:'Planifier ce trajet',mapoff:'La carte interactive nécessite WebGL, que ce navigateur ne propose pas. Les deux arrêts, leurs coordonnées et le lien Google Maps sont ci-dessous.',maperr:'La carte n\'a pas pu charger ses tuiles. La liste ci-dessous est complète : les deux arrêts ALSA, leurs coordonnées et le lien Google Maps.'}};
+const T={en:{destHeroAlt:'Agadir hillside with the national motto painted on the slope, the Oufella kasbah walls above and the beachfront below',phrasesH2:'Phrases worth having',phrasesNote:'French on the left, English meaning underneath. Nothing here is invented: these are the eight phrases in our data.',skip:'Skip to trip planner',navprimary:'Primary',navmobile:'Mobile',maplabel:'Map of Agadir with ALSA bus stop pins',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Trip Planner',statStations:'Amalway stations',statLines:'Alsa lines',searchph:'Souk, Marina, airport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.',agadirfirst:'Agadir first',timenotpub:'Time not published',title:'Movocco — Travel · Plan · Explore Morocco',metadesc:'Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.',kindCentre:'Centre',kindBeach:'Beach',kindMarket:'Market',kindMarina:'Marina',kindLandmark:'Landmark',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Airport',destKnow:'Know before you go',destAbout:'About this place',destGettingThere:'Getting there',destReady:'Ready to go?',destReadyBody:'Plan the trip from the city centre and compare every verified option.',destBrowse:'Browse other places',destNotFound:'That place is not in our dataset.',destH1:'Find your next <em>destination.</em>',destTitle:'Destinations',destIntro:'Every place in our dataset, with the stop that serves it. Pick one to see how to get there.',destSearchPh:'Search places',destEmpty:'No place matches that search',destOpen:'See how to get there →',destFromCentre:'From Talborjt (city centre)',destDetailStop:'Nearest ALSA stop',destDetailCoords:'Coordinates',pricesH2:'Every fare we hold, in one list',destAll:'All destinations',hubsKicker:'Where you change',hubsH1:'Hubs and interchanges.',hubsIntro:'The places in Agadir where one mode ends and another begins: what leaves from each, and what we hold about the price.',hubsNote:'Every station here carries the source and the date it came from, and coordinates only where a source gives them. Every service and fare is read from the same data as the rest of the site: where we hold no price, the card says so instead of showing a guess.',hubLeaves:'What leaves from here',hubCoords:'Coordinates',hubCoordOwner:'coordinates from the owner, 14 Dec 2026',hubCoordNone:'coordinates not held',hubSources:'Sources',hubDests:'Documented departures',kindGrandTaxiStation:'Grand taxi station',kindPetitTaxiStation:'Petit taxi station',kindTaxiRank:'Petit and grand taxi rank',hubStop:'Nearest ALSA stop',hubPlan:'Plan a trip from here',kindBusStation:'Bus station',kindTramEnd:'Trambus terminus',kindTaxiStand:'Taxi stand',homeKicker:'Your Morocco, your journey',homeH1:'Explore <em>Morocco</em><br>Your Way.',homeIntro:'Find your way between places, discover how locals travel, and explore more with confidence.',homeTag1:'◈ All transport',homeTag2:'⌖ Real boarding points',homeTag3:'✦ Local travel tips',homeTabRoute:'↗ Plan a route',homeTabPlaces:'⌖ Explore places',homeTabTransport:'▣ Find transport',homeSearch:'⌕ Search routes →',homePlacesKicker:'Places worth the journey',homePlacesH2:'Discover Agadir',homePromise1:'Clear route options',homePromise1b:'Compare how to travel',homePromise2:'Know where to go',homePromise2b:'Find starting points',homePromise3:'Travel with context',homePromise3b:'See source and data notes',accounttitle:'Help keep the data honest',homeNoMatch:'Pick two places from the list to see how to get there.',savedKicker:'Your travel shortlist',savedH1:'Saved journeys',savedIntro:'Kept on this device only. No account needed.',savedEmptyTitle:'Your adventure list is empty',savedEmptyBody:'When you find a route you like, save it and it will appear here.',savedFind:'Find a journey →',saveBtn:'♡ Save',savedBtn:'♥ Saved',removeBtn:'Remove',savedGone:'This option is not in our data any more.',transKicker:'Understand the journey',transH1:'How Agadir moves.',transIntro:'Agadir only for now: every fare below carries its own source and date, including the ones we could not verify.',transLink:'Compare a trip →',transNote:'Where we have no verified price, the card says so instead of showing a guess.',navHome:'Home',navDestinations:'Destinations',navTransport:'Transport guide',navHubs:'Hubs',navAccount:'Account',navSaved:'Saved journeys',myTrips:'My trips',plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Travel · Plan ·<br><em>Explore Morocco.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'OpenStreetMap · ALSA stop pins · directions open in Google Maps',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',openin:'Open this trip in Google Maps ↗',cardnote:'Map unavailable offline. These are the ALSA bus stops nearest each end of the trip, with their coordinates from the dataset — a stop is not a doorway, so allow a short walk at each end.',stoplabel:'Stop',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time',photonote:'No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.',sameplace:'Same start and destination',sameplace2:'Pick two different places and we compare every verified way to get there, cheapest first.',nomatch:'No places match your search',searching:'Finding the cheapest way…',swaplabel:'Swap start and destination',langlabel:'Switch to French',tripgo:'Plan this trip',mapoff:'The interactive map needs WebGL, which this browser does not offer. The two stops, their coordinates and the Google Maps link are below.',maperr:'The map could not load its tiles. The stop list below is complete: both ALSA stops, their coordinates and the Google Maps link.'},
+fr:{destHeroAlt:'La colline d\'Agadir avec la devise nationale peinte sur le versant, les murs de la kasbah Oufella au-dessus et le front de mer en contrebas',phrasesH2:'Des phrases utiles',phrasesNote:'Le français à gauche, le sens en anglais dessous. Rien n\'est inventé : ce sont les huit phrases de nos données.',skip:'Aller au planificateur de trajet',navprimary:'Navigation principale',navmobile:'Navigation mobile',maplabel:'Carte d\'Agadir avec les arrêts de bus ALSA',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Planificateur de trajet',statStations:'stations Amalway',statLines:'lignes Alsa',searchph:'Souk, Marina, aéroport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Noms de source tierce (tableau Wikipédia) ; l\'opérateur publie le nombre, le tarif et la fréquence, pas les noms ni les coordonnées. Vérifié le 13/12/2026.',agadirfirst:'Agadir d\'abord',timenotpub:'Temps non publié',title:'Movocco — Voyager · Planifier · Explorer le Maroc',metadesc:'Planifiez vos trajets à Agadir : bus, Trambus Amalway, taxi, marche et applis. Prix vérifiés avec sources.',kindCentre:'Centre',kindBeach:'Plage',kindMarket:'Marché',kindMarina:'Marina',kindLandmark:'Repère',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Aéroport',destKnow:'À savoir avant de partir',destAbout:'À propos de ce lieu',destGettingThere:'Comment y aller',destReady:'Prêt à partir ?',destReadyBody:'Planifiez le trajet depuis le centre-ville et comparez chaque option vérifiée.',destBrowse:'Voir d\'autres lieux',destNotFound:'Ce lieu n\'est pas dans nos données.',destH1:'Trouvez votre prochaine <em>destination.</em>',destTitle:'Destinations',destIntro:'Tous les lieux de nos données, avec l\'arrêt qui les dessert. Choisissez-en un pour voir comment y aller.',destSearchPh:'Rechercher un lieu',destEmpty:'Aucun lieu ne correspond',destOpen:'Voir comment y aller →',destFromCentre:'Depuis Talborjt (centre-ville)',destDetailStop:'Arrêt ALSA le plus proche',destDetailCoords:'Coordonnées',pricesH2:'Chaque tarif que nous avons, en une liste',destAll:'Toutes les destinations',hubsKicker:'Où l\'on change',hubsH1:'Pôles et correspondances.',hubsIntro:'Les lieux d\'Agadir où un mode s\'arrête et un autre commence : ce qui part de chacun, et ce que nous savons du prix.',hubsNote:'Chaque station ici indique la source et la date d\'où elle vient, et des coordonnées seulement si une source les donne. Chaque service et chaque tarif viennent des mêmes données que le reste du site : quand nous n\'avons pas de prix, la carte le dit au lieu d\'afficher une estimation.',hubLeaves:'Ce qui part d\'ici',hubCoords:'Coordonnées',hubCoordOwner:'coordonnées du propriétaire, 14 déc. 2026',hubCoordNone:'coordonnées non détenues',hubSources:'Sources',hubDests:'Départs documentés',kindGrandTaxiStation:'Station de grands taxis',kindPetitTaxiStation:'Station de petits taxis',kindTaxiRank:'Station de petits et grands taxis',hubStop:'Arrêt ALSA le plus proche',hubPlan:'Planifier un trajet depuis ici',kindBusStation:'Gare routière',kindTramEnd:'Terminus Trambus',kindTaxiStand:'Station de taxis',homeKicker:'Votre Maroc, votre trajet',homeH1:'Explorez le <em>Maroc</em><br>à votre façon.',homeIntro:'Trouvez votre chemin entre les lieux, découvrez comment voyagent les habitants, et explorez avec assurance.',homeTag1:'◈ Tous les transports',homeTag2:'⌖ Vrais points de montée',homeTag3:'✦ Conseils locaux',homeTabRoute:'↗ Planifier un trajet',homeTabPlaces:'⌖ Explorer les lieux',homeTabTransport:'▣ Trouver un transport',homeSearch:'⌕ Chercher un trajet →',homePlacesKicker:'Des lieux qui valent le détour',homePlacesH2:'Découvrir Agadir',homePromise1:'Des options claires',homePromise1b:'Comparez les moyens',homePromise2:'Savoir où aller',homePromise2b:'Trouvez les points de départ',homePromise3:'Voyager avec le contexte',homePromise3b:'Source et date affichées',accounttitle:'Aidez à garder des données honnêtes',homeNoMatch:'Choisissez deux lieux de la liste pour voir comment y aller.',savedKicker:'Votre sélection de trajets',savedH1:'Trajets enregistrés',savedIntro:'Conservés sur cet appareil uniquement. Sans compte.',savedEmptyTitle:'Votre liste est vide',savedEmptyBody:'Quand un trajet vous plaît, enregistrez-le : il apparaîtra ici.',savedFind:'Trouver un trajet →',saveBtn:'♡ Enregistrer',savedBtn:'♥ Enregistré',removeBtn:'Retirer',savedGone:'Cette option n\'est plus dans nos données.',transKicker:'Comprendre le trajet',transH1:'Comment on se déplace à Agadir.',transIntro:'Agadir uniquement pour l\'instant : chaque tarif ci-dessous porte sa source et sa date, y compris ceux que nous n\'avons pas pu vérifier.',transLink:'Comparer un trajet →',transNote:'Quand nous n\'avons pas de prix vérifié, la carte le dit au lieu d\'afficher une estimation.',navHome:'Accueil',navDestinations:'Destinations',navTransport:'Guide transport',navHubs:'Pôles',navAccount:'Compte',navSaved:'Trajets enregistrés',myTrips:'Mes trajets',plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Voyager · Planifier ·<br><em>Explorer le Maroc.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'OpenStreetMap · arrêts ALSA · itinéraire dans Google Maps',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',openin:'Ouvrir ce trajet dans Google Maps ↗',cardnote:'Carte indisponible hors ligne. Voici les arrêts ALSA les plus proches de chaque extrémité, avec leurs coordonnées issues des données — un arrêt n\'est pas une porte, prévoyez une courte marche à chaque bout.',stoplabel:'Arrêt',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps',photonote:'Pas de photo ici, volontairement : l\'ancien fond était une maquette d\'un autre écran, pas une photo d\'Agadir ; elle a été retirée plutôt que remplacée par une image de stock.',sameplace:'Même départ et arrivée',sameplace2:'Choisissez deux lieux différents et nous comparons chaque moyen vérifié, du moins cher au plus cher.',nomatch:'Aucun lieu ne correspond',searching:'Recherche du moins cher…',swaplabel:'Inverser départ et arrivée',langlabel:'Switch to English',tripgo:'Planifier ce trajet',mapoff:'La carte interactive nécessite WebGL, que ce navigateur ne propose pas. Les deux arrêts, leurs coordonnées et le lien Google Maps sont ci-dessous.',maperr:'La carte n\'a pas pu charger ses tuiles. La liste ci-dessous est complète : les deux arrêts ALSA, leurs coordonnées et le lien Google Maps.'}};
 const $=id=>document.getElementById(id);
 // Some sources are per-language; print whichever this page is in.
 const src=v=>typeof v==='string'?v:(v&&(v[lang]||v.en))||'';
@@ -164,7 +164,7 @@ function renderSiteChrome(){
   const head=$('site-header');
   if(head){
     const page=document.body.dataset.page||'home';
-    const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['transport.html','navTransport','transport'],['hubs.html','navHubs','hubs'],['saved.html','navSaved','saved']];
+    const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['transport.html','navTransport','transport'],['hubs.html','navHubs','hubs'],['account.html','navAccount','account'],['saved.html','navSaved','saved']];
     head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><a class="nav-icon" href="saved.html" aria-label="${esc(T[lang].navSaved)}">♡</a><a class="signin" href="saved.html" data-i="myTrips">${esc(T[lang].myTrips)}</a><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>`;
     const lb=$('lang');
     if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';render()};
@@ -441,7 +441,13 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
       contribnote:'Status starts as pending. A moderator decides; sending does not publish anything.',
       reporttitle:'Report a wrong record', reporttable:'Record type', reportid:'Record ID',
       reportreason:'What is wrong?', reportsend:'Send report',
-      mycontribs:'My suggestions', myreports:'My reports',
+      mycontribs:'My suggestions', myreports:'My reports', settings:'Settings', signouttitle:'Session',
+      signinTitle:'Welcome back', signinSub:'Planning never needs an account. Sign in only to suggest a correction or report wrong data, and a person reviews everything before it changes.',
+      signupTitle:'Create an account', signupSub:'An account is only for suggestions and reports. Planning a trip never needs one.',
+      keepme:'Keep me signed in', showpw:'Show password', orlabel:'or', switchSignup:'Create an account', switchSignin:'I already have an account',
+      legal:'We store your email and the suggestions you send. Nothing else, and nothing is published automatically.',
+      visSigninH2:'Help keep the data honest', visSigninP:'Tell us what is wrong and where. A person reviews every suggestion before anything changes.', visSigninBtn:'Create an account',
+      visSignupH2:'Already have an account?', visSignupP:'Sign in to send a correction or check what happened to the ones you sent.', visSignupBtn:'Sign in',
       email:'Email', password:'Password (8+ characters)', displayname:'Display name (optional)',
       signin:'Sign in', signup:'Create account', signout:'Sign out', save:'Save name',
       signedinas:'Signed in as', guest:'You are browsing as a guest.',
@@ -462,7 +468,13 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
       contribnote:'Le statut commence à « en attente ». Un modérateur décide ; envoyer ne publie rien.',
       reporttitle:'Signaler un enregistrement faux', reporttable:'Type d’enregistrement', reportid:'ID de l’enregistrement',
       reportreason:'Qu’est-ce qui est faux ?', reportsend:'Envoyer le signalement',
-      mycontribs:'Mes suggestions', myreports:'Mes signalements',
+      mycontribs:'Mes suggestions', myreports:'Mes signalements', settings:'Paramètres', signouttitle:'Session',
+      signinTitle:'Content de vous revoir', signinSub:'Planifier ne demande jamais de compte. Connectez-vous seulement pour proposer une correction ou signaler des données fausses, et une personne relit tout avant tout changement.',
+      signupTitle:'Créer un compte', signupSub:'Un compte sert uniquement aux suggestions et aux signalements. Planifier un trajet n’en a jamais besoin.',
+      keepme:'Rester connecté', showpw:'Afficher le mot de passe', orlabel:'ou', switchSignup:'Créer un compte', switchSignin:'J’ai déjà un compte',
+      legal:'Nous conservons votre email et les suggestions que vous envoyez. Rien d’autre, et rien n’est publié automatiquement.',
+      visSigninH2:'Aidez à garder des données honnêtes', visSigninP:'Dites-nous ce qui est faux et où. Une personne relit chaque suggestion avant tout changement.', visSigninBtn:'Créer un compte',
+      visSignupH2:'Vous avez déjà un compte ?', visSignupP:'Connectez-vous pour envoyer une correction ou voir ce que sont devenues celles que vous avez envoyées.', visSignupBtn:'Se connecter',
       email:'Email', password:'Mot de passe (8 caractères min.)', displayname:'Nom affiché (optionnel)',
       signin:'Se connecter', signup:'Créer un compte', signout:'Se déconnecter', save:'Enregistrer le nom',
       signedinas:'Connecté en tant que', guest:'Vous naviguez en invité.',
@@ -497,50 +509,136 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
       if (v) el.textContent = v;
     });
   }
+  function initials(u) {
+    const src = (u.displayName || u.email || '?').trim();
+    const parts = src.split(/[\s@._-]+/).filter(Boolean);
+    const two = (parts[0] || '?')[0] + (parts[1] ? parts[1][0] : (parts[0] || '?')[1] || '');
+    return two.toUpperCase();
+  }
+  // Signed-out view: one card, form panel left and a tinted panel right, after the
+  // owner's koulchi-dyalk login page. Two panels slide; on mobile they become a
+  // tab switch.
+  function loginCard(box) {
+    box.className = 'acc-login';
+    box.innerHTML = `<div class="acc-tabs" role="tablist">
+        <button type="button" class="acc-tab" id="tab-signin" aria-pressed="true">${esc(t().signin)}</button>
+        <button type="button" class="acc-tab" id="tab-signup" aria-pressed="false">${esc(t().signup)}</button>
+      </div>
+      <div class="acc-panel acc-panel-signin">
+        <form class="acc-form" id="authform" novalidate>
+          <h1>${esc(t().signinTitle)}</h1>
+          <p class="acc-sub">${esc(t().signinSub)}</p>
+          <label class="acc-label" for="aemail">${esc(t().email)}</label>
+          <input class="acc-field" id="aemail" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+          <label class="acc-label" for="apass">${esc(t().password)}</label>
+          <div class="acc-pw"><input class="acc-field" id="apass" type="password" autocomplete="current-password" required minlength="8">
+          <button type="button" class="acc-eye" data-eye="apass" aria-pressed="false" aria-label="${esc(t().showpw)}"></button></div>
+          <div class="acc-row"><label class="acc-case"><input type="checkbox" id="akeep"> ${esc(t().keepme)}</label>
+          <button type="button" class="acc-link" id="go-signup">${esc(t().switchSignup)}</button></div>
+          <p class="acc-msg acc-msg-err" id="aerr" role="alert" hidden></p>
+          <p class="acc-msg acc-msg-ok" id="aok" role="status" hidden></p>
+          <button type="submit" class="authbtn">${esc(t().signin)}</button>
+          <div class="acc-sep"><span>${esc(t().orlabel)}</span></div>
+          <div class="acc-secondary"><button type="button" id="pick-signin" aria-pressed="true">${esc(t().signin)}</button>
+          <button type="button" id="pick-signup" aria-pressed="false">${esc(t().signup)}</button></div>
+        </form>
+      </div>
+      <div class="acc-panel acc-panel-signup">
+        <form class="acc-form" id="signupform" novalidate>
+          <h1>${esc(t().signupTitle)}</h1>
+          <p class="acc-sub">${esc(t().signupSub)}</p>
+          <label class="acc-label" for="sname">${esc(t().displayname)}</label>
+          <input class="acc-field" id="sname" maxlength="60" autocomplete="nickname">
+          <label class="acc-label" for="semail">${esc(t().email)}</label>
+          <input class="acc-field" id="semail" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+          <label class="acc-label" for="spass">${esc(t().password)}</label>
+          <div class="acc-pw"><input class="acc-field" id="spass" type="password" autocomplete="new-password" required minlength="8">
+          <button type="button" class="acc-eye" data-eye="spass" aria-pressed="false" aria-label="${esc(t().showpw)}"></button></div>
+          <div class="acc-row"><label class="acc-case"><input type="checkbox" id="skeep"> ${esc(t().keepme)}</label>
+          <button type="button" class="acc-link" id="go-signin">${esc(t().switchSignin)}</button></div>
+          <p class="acc-msg acc-msg-err" id="serr" role="alert" hidden></p>
+          <p class="acc-msg acc-msg-ok" id="sok" role="status" hidden></p>
+          <button type="submit" class="authbtn">${esc(t().signup)}</button>
+          <p class="acc-legal">${esc(t().legal)}</p>
+        </form>
+      </div>
+      <div class="acc-visual">
+        <div class="acc-visual-track">
+          <div class="acc-visual-panel"><h2>${esc(t().visSigninH2)}</h2><p>${esc(t().visSigninP)}</p>
+          <button type="button" class="acc-ghostbtn" data-go="signup">${esc(t().visSigninBtn)}</button></div>
+          <div class="acc-visual-panel"><h2>${esc(t().visSignupH2)}</h2><p>${esc(t().visSignupP)}</p>
+          <button type="button" class="acc-ghostbtn" data-go="signin">${esc(t().visSignupBtn)}</button></div>
+        </div>
+      </div>`;
+    $('community').hidden = true;
+    const stale = $('profilesettings'); if (stale) stale.remove();
+    const card = box;
+    const setMode = m => {
+      card.classList.toggle('signup-active', m === 'signup');
+      $('tab-signin').setAttribute('aria-pressed', String(m === 'signin'));
+      $('tab-signup').setAttribute('aria-pressed', String(m === 'signup'));
+      $('pick-signin').setAttribute('aria-pressed', String(m === 'signin'));
+      $('pick-signup').setAttribute('aria-pressed', String(m === 'signup'));
+    };
+    ['tab-signin', 'pick-signin', 'go-signin'].forEach(id => $(id).onclick = () => setMode('signin'));
+    ['tab-signup', 'pick-signup', 'go-signup'].forEach(id => $(id).onclick = () => setMode('signup'));
+    card.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setMode(b.dataset.go));
+    card.querySelectorAll('.acc-eye').forEach(b => b.onclick = () => {
+      const f = $(b.dataset.eye);
+      const shown = f.type === 'text';
+      f.type = shown ? 'password' : 'text';
+      b.setAttribute('aria-pressed', String(!shown));
+    });
+    $('authform').onsubmit = ev => submit(ev, 'aerr', async () => {
+      const d = await api('/api/auth/signin',
+        { email: $('aemail').value, password: $('apass').value, remember: $('akeep').checked });
+      user = d.user; authBox();
+    });
+    $('signupform').onsubmit = ev => submit(ev, 'serr', async () => {
+      const d = await api('/api/auth/signup',
+        { email: $('semail').value, password: $('spass').value, displayName: $('sname').value, remember: $('skeep').checked });
+      if (d.needsConfirmation) { const ok = $('sok'); ok.textContent = t().needconfirm; ok.hidden = false; return; }
+      user = d.user; authBox();
+    });
+  }
   function authBox() {
     labels();
     const box = $('authbox');
     if (!box) return;
-    if (user) {
-      box.innerHTML = `<p><b>${esc(t().signedinas)}</b> ${esc(user.displayName || user.email)}</p>
-        <form id="profileform" class="authform">
-          <label class="field"><span>${esc(t().displayname)}</span>
-          <input id="dname" maxlength="60" value="${esc(user.displayName || '')}" autocomplete="nickname"></label>
-          <p class="formerr" id="perr" role="alert" hidden></p>
-          <div class="authrow"><button type="submit" class="authbtn">${esc(t().save)}</button>
-          <button type="button" class="authbtn ghost" id="signout">${esc(t().signout)}</button></div>
-        </form>`;
-      $('community').hidden = false;
-      $('signout').onclick = async () => { await api('/api/auth/signout', {}).catch(() => {}); user = null; authBox(); };
-      $('profileform').onsubmit = ev => submit(ev, 'perr', async () => {
-        const d = await api('/api/auth/profile', { displayName: $('dname').value });
-        user = d.user; authBox();
-      });
-      loadMine();
-    } else {
-      box.innerHTML = `<p>${esc(t().guest)}</p>
-        <form id="authform" class="authform">
-          <label class="field"><span>${esc(t().email)}</span>
-          <input id="aemail" type="email" required autocomplete="email"></label>
-          <label class="field"><span>${esc(t().password)}</span>
-          <input id="apass" type="password" required minlength="8" autocomplete="current-password"></label>
-          <label class="field"><span>${esc(t().displayname)}</span>
-          <input id="adname" maxlength="60" autocomplete="nickname"></label>
-          <p class="formerr" id="aerr" role="alert" hidden></p>
-          <p class="formok" id="aok" role="status" hidden></p>
-          <div class="authrow"><button type="submit" class="authbtn" data-mode="signin">${esc(t().signin)}</button>
-          <button type="submit" class="authbtn ghost" data-mode="signup">${esc(t().signup)}</button></div>
-        </form>`;
-      $('community').hidden = true;
-      let mode = 'signin';
-      box.querySelectorAll('button[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; });
-      $('authform').onsubmit = ev => submit(ev, 'aerr', async () => {
-        const d = await api('/api/auth/' + mode,
-          { email: $('aemail').value, password: $('apass').value, displayName: $('adname').value });
-        if (d.needsConfirmation) { const ok = $('aok'); ok.textContent = t().needconfirm; ok.hidden = false; return; }
-        user = d.user; authBox();
-      });
+    if (!user) { loginCard(box); return; }
+    box.className = 'acc-card acc-profile';
+    box.innerHTML = `<div class="acc-avatar" aria-hidden="true">${esc(initials(user))}</div>
+      <div class="acc-profile-info"><h2>${esc(user.displayName || user.email)}</h2>
+      <p>${esc(user.email || '')}</p><p class="acc-statut">${esc(t().signedinas)}</p></div>
+      <div class="acc-actions"><a class="authbtn ghost" href="#reglages">${esc(t().settings)}</a></div>`;
+    $('community').hidden = false;
+    settingsCard();
+    loadMine();
+  }
+  // The settings card is a sibling of the profile card, so it is built here rather
+  // than inside the card the profile fills.
+  function settingsCard() {
+    let card = $('profilesettings');
+    if (!user) { if (card) card.remove(); return; }
+    if (!card) {
+      card = document.createElement('form');
+      card.id = 'profilesettings';
+      card.className = 'acc-card';
+      card.setAttribute('novalidate', '');
+      $('authbox').insertAdjacentElement('afterend', card);
     }
+    card.innerHTML = `<h2 id="reglages">${esc(t().settings)}</h2>
+      <label class="acc-label" for="dname">${esc(t().displayname)}</label>
+      <input class="acc-field" id="dname" maxlength="60" value="${esc(user.displayName || '')}" autocomplete="nickname">
+      <p class="acc-msg acc-msg-err" id="perr" role="alert" hidden></p>
+      <button type="submit" class="authbtn">${esc(t().save)}</button>
+      <div class="acc-session"><p>${esc(t().signouttitle)}</p>
+      <button type="button" class="authbtn ghost" id="signout">${esc(t().signout)}</button></div>`;
+    card.onsubmit = ev => submit(ev, 'perr', async () => {
+      const d = await api('/api/auth/profile', { displayName: $('dname').value });
+      user = d.user; authBox();
+    });
+    $('signout').onclick = async () => { await api('/api/auth/signout', {}).catch(() => {}); user = null; authBox(); };
   }
   // Shared submit: disable while sending, human inline error, interruptible
   // (a new submit replaces the old state; nothing locks the page).
@@ -548,7 +646,7 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     ev.preventDefault();
     const form = ev.target, btn = form.querySelector('button[type="submit"]');
     const err = $(errId);
-    if (err) err.hidden = true;
+    if (err) { err.hidden = true; }
     if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = t().loading; }
     try { await fn(); }
     catch (e) { if (err) { err.textContent = errText(e.message); err.hidden = false; } }
@@ -561,25 +659,25 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
         `<div class="myitem"><p><b>${esc(t()['kind_'+String(i.kind).replace('-','')]||i.kind)}</b> · <span class="badge">${esc(t()['status_'+i.status]||i.status)}</span></p>
          <p>${esc(i.payload && i.payload.message)}</p>
          <p class="src">${esc(String(i.created_at).slice(0, 10))}</p></div>`).join('') + '</div>'
-        : `<p class="src">${esc(t().none)}</p>`;
+        : `<p class="acc-empty">${esc(t().none)}</p>`;
       $('myreports').innerHTML = r.items.length ? '<div class="mylist">' + r.items.map(i =>
         `<div class="myitem"><p><b>${esc(t()['table_'+String(i.record_table).replace('_','')]||i.record_table)}</b> · <span class="badge">${esc(t()['status_'+i.status]||i.status)}</span></p>
          <p>${esc(i.reason)}</p><p class="src">${esc(String(i.created_at).slice(0, 10))}</p></div>`).join('') + '</div>'
-        : `<p class="src">${esc(t().none)}</p>`;
+        : `<p class="acc-empty">${esc(t().none)}</p>`;
     } catch (e) { /* lists stay as-is; forms still work */ }
   }
   const cf = $('contribform'), rf = $('reportform');
   if (cf) cf.onsubmit = ev => submit(ev, 'cerr', async () => {
     const d = await api('/api/contributions', { kind: $('ckind').value, message: $('cmsg').value });
     $('cmsg').value = '';
-    const err = $('cerr'); err.className = 'formok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
+    const err = $('cerr'); err.className = 'acc-msg acc-msg-ok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
     loadMine();
   });
   if (rf) rf.onsubmit = ev => submit(ev, 'rerr', async () => {
     const d = await api('/api/reports',
       { recordTable: $('rtable').value, recordId: $('rid').value.trim(), reason: $('rreason').value });
     $('rreason').value = '';
-    const err = $('rerr'); err.className = 'formok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
+    const err = $('rerr'); err.className = 'acc-msg acc-msg-ok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
     loadMine();
   });
   $('lang')?.addEventListener('click', () => setTimeout(authBox, 0));

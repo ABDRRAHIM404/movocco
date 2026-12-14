@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Sign in to suggest corrections or report wrong data. Every suggestion is reviewed by a person before anything changes."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="pages.css"><title>Account | Movocco</title></head><body data-page="account"><div id="site-header"></div>
+<main class="page-main"><section id="account" class="container acc-wrap">
+
+<div id="authbox" class="acc-card" aria-live="polite"></div>
+<div id="community" hidden>
+<form id="contribform" class="acc-card" novalidate><h2 data-i="contribtitle">Suggest a correction or new info</h2>
+<label class="acc-label" for="ckind" data-i="contribkind">Type</label>
+<select id="ckind" class="acc-field"><option value="correction" data-i="kind_correction">Correction</option><option value="fare-change" data-i="kind_farechange">Fare change</option><option value="stop" data-i="kind_stop">Stop</option><option value="station" data-i="kind_station">Station</option><option value="service" data-i="kind_service">Service</option><option value="route" data-i="kind_route">Route</option><option value="tip" data-i="kind_tip">Tip</option><option value="disruption" data-i="kind_disruption">Disruption</option></select>
+<label class="acc-label" for="cmsg" data-i="contribmsg">What should change? Include what you saw and where.</label>
+<textarea id="cmsg" class="acc-field" rows="4" maxlength="2000" required></textarea>
+<p class="acc-msg acc-msg-err" id="cerr" role="alert" hidden></p>
+<button type="submit" class="authbtn" data-i="contribsend">Send for review</button>
+<p class="acc-empty" data-i="contribnote">Status starts as pending. A moderator decides; sending does not publish anything.</p></form>
+<form id="reportform" class="acc-card" novalidate><h2 data-i="reporttitle">Report a wrong record</h2>
+<label class="acc-label" for="rtable" data-i="reporttable">Record type</label>
+<select id="rtable" class="acc-field"><option value="stops" data-i="table_stops">Stop</option><option value="service_patterns" data-i="table_servicepatterns">Line</option><option value="operators" data-i="table_operators">Operator</option><option value="places" data-i="table_places">Place</option><option value="fare_rules" data-i="table_farerules">Fare</option></select>
+<label class="acc-label" for="rid" data-i="reportid">Record ID</label>
+<input id="rid" class="acc-field" inputmode="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<label class="acc-label" for="rreason" data-i="reportreason">What is wrong?</label>
+<textarea id="rreason" class="acc-field" rows="3" maxlength="1000" required></textarea>
+<p class="acc-msg acc-msg-err" id="rerr" role="alert" hidden></p>
+<button type="submit" class="authbtn" data-i="reportsend">Send report</button></form>
+<div class="acc-card"><h2 data-i="mycontribs">My suggestions</h2><div id="mycontribs"></div></div>
+<div class="acc-card"><h2 data-i="myreports">My reports</h2><div id="myreports"></div></div>
+</div>
+</section></main><div id="site-footer"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
