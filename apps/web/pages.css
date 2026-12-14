@@ -371,3 +371,9 @@ body[data-page=home] .cta-secondary:hover{border-color:var(--orange);color:#ffac
 @media(max-width:900px){body[data-page=home] .why-grid,body[data-page=home] .feat-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body[data-page=home] .why-grid,body[data-page=home] .feat-grid{grid-template-columns:1fr}body[data-page=home] .cta-band{padding:28px 22px}body[data-page=home] .cta-actions .primary-btn,body[data-page=home] .cta-secondary{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){body[data-page=home] .feat-card{transition:none}body[data-page=home] .feat-card:hover{transform:none}}
+
+body[data-page=home] .sec-num{color:var(--navy);background:#fff0e5;border:1px solid #ffd9bd;border-radius:999px;padding:2px 9px;margin-right:6px;letter-spacing:.08em}
+body[data-page=home] .useful-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+body[data-page=home] .useful-links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.88rem}
+body[data-page=home] .useful-links a:hover{border-color:var(--orange);color:var(--orange-deep)}
+body[data-page=home] .below-hero .transport-strip{margin-bottom:18px}
