@@ -25,7 +25,7 @@ const auth = createAuth();
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html', 'saved.html', 'transport.html', 'hubs.html', 'account.html',
-  'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+  'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
@@ -182,7 +182,9 @@ async function handler(req, res) {
     return json(res, 404, { error: 'not found' });
   }
   const file = p === '/' ? 'index.html' : p.slice(1);
-  if (!STATIC.has(file)) return json(res, 404, { error: 'not found' });
+  // Vendored basemap tiles for the plan band: one folder, flat names, no traversal.
+  const isTile = /^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.png$/.test(file);
+  if (!STATIC.has(file) && !isTile) return json(res, 404, { error: 'not found' });
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');

@@ -13,6 +13,21 @@ function build(outDir = path.join(__dirname, 'public')) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(__dirname, file), dest);
   }
+  // Vendored basemap tiles for the plan band (server.js serves them by path shape,
+  // not by exact whitelist entry, so the build has to copy the folder itself).
+  const tileRoot = path.join(__dirname, 'tiles');
+  if (fs.existsSync(tileRoot)) {
+    for (const z of fs.readdirSync(tileRoot)) {
+      for (const x of fs.readdirSync(path.join(tileRoot, z))) {
+        const src = path.join(tileRoot, z, x);
+        for (const y of fs.readdirSync(src)) {
+          const dest = path.join(outDir, 'tiles', z, x, y);
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.copyFileSync(path.join(src, y), dest);
+        }
+      }
+    }
+  }
   return STATIC_FILES;
 }
 if (require.main === module) {
