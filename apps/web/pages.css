@@ -972,3 +972,33 @@ body[data-page="home"] .every-way .feat-card small{color:#cfe4ff}
 body[data-page="home"] .every-way .feat-card em{color:#ffb37a}
 body[data-page="home"] .every-way .feat-card span{color:#7fe3f2}
 @media(min-width:1024px){.every-way{padding:64px 0 160px}.every-inner{padding:0 40px}}
+
+/* How it works — sticky phone, light plaster */
+.how-sec{background:#f6f1e9;padding:64px 0 72px}
+.how-label{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#8a7f6d}
+.how-head h2{margin:28px 0 8px;font-size:clamp(2.25rem,5vw,3.75rem);font-weight:650;line-height:1.05;letter-spacing:-.03em;color:#0a2547}
+.how-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.how-steps{list-style:none;margin:0;padding:0;position:relative}
+.how-progress{position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(10,37,71,.12)}
+.how-progress i{display:block;width:100%;height:33.333%;background:#ff761c;transition:height .5s ease}
+.how-step{padding:56px 0 56px 40px;opacity:.28;transition:opacity .5s ease}
+.how-step.active{opacity:1}
+.how-stepnum{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.28em;color:#c2510a}
+.how-step h3{margin:14px 0 0;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:650;letter-spacing:-.025em;color:#0a2547}
+.how-step p{margin:16px 0 0;max-width:26rem;font-size:1.05rem;line-height:1.65;color:#4a4234;font-weight:500}
+.how-step a{display:inline-block;margin-top:18px;color:#c2510a;font-weight:850;text-decoration:none}
+.how-sticky{display:none}
+body[data-page="home"] .how-phone,body[data-page="home"] .how-phone-m{width:min(280px,78vw);margin:28px auto 0}
+body[data-page="home"] .how-phone .ph-screen,body[data-page="home"] .how-phone-m .ph-screen{animation:none;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+body[data-page="home"] .how-phone .ph-screen.on,body[data-page="home"] .how-phone-m .ph-screen.on{opacity:1;visibility:visible}
+body[data-page="home"] .how-phone .ph-row,body[data-page="home"] .how-phone-m .ph-row,body[data-page="home"] .how-phone .ph-land,body[data-page="home"] .how-phone-m .ph-land{animation:none}
+.how-sec .road-panel{margin-top:24px}
+@media(min-width:1024px){
+ .how-sec{padding:64px 0 96px}
+ .how-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+ .how-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 40px 48px}
+ .how-phone-m{display:none!important}
+ .how-sticky{display:flex;position:sticky;top:110px;height:calc(100vh - 140px);align-items:center;justify-content:center}
+ body[data-page="home"] .how-phone{margin:0;width:290px}
+}
+@media(prefers-reduced-motion:reduce){.how-step,.how-progress i{transition:none}.how-step{opacity:1}}
