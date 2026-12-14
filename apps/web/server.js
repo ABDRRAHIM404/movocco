@@ -190,7 +190,8 @@ async function handler(req, res) {
   }
   const file = p === '/' ? 'index.html' : p.slice(1);
   // Vendored basemap tiles for the plan band: one folder, flat names, no traversal.
-  const isTile = /^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.png$/.test(file);
+  // WebP keeps the full z13-15 box under 2 MB.
+  const isTile = /^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.webp$/.test(file);
   if (!STATIC.has(file) && !isTile) return json(res, 404, { error: 'not found' });
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });

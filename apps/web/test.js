@@ -268,9 +268,9 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   (function walk(d, rel) { for (const e of fsx.readdirSync(d, { withFileTypes: true })) {
     const p = rel ? rel + '/' + e.name : e.name;
     e.isDirectory() ? walk(path.join(d, e.name), p) : built.push(p); } })(tmpOut, '');
-  // The plan band ships a vendored basemap: tiles/<z>/<x>/<y>.png is allowed on top of
+  // The plan band ships a vendored basemap: tiles/<z>/<x>/<y>.webp is allowed on top of
   // the whitelist, and nothing else may appear in the build.
-  const builtNoTiles = built.filter(f => !/^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.png$/.test(f));
+  const builtNoTiles = built.filter(f => !/^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.webp$/.test(f));
   assert(built.length > builtNoTiles.length, 'public build carries the vendored tiles');
   assert(JSON.stringify(builtNoTiles.sort()) === JSON.stringify([...STATIC_FILES].sort()), 'public build = whitelist exactly');
   fsx.rmSync(tmpOut, { recursive: true, force: true });

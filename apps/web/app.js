@@ -1208,7 +1208,7 @@ function bandMapInit(a,b){
   if(!window.maplibregl||!webglOK()){BAND.still=true;return}
   try{
     BAND.map=new maplibregl.Map({container:'bandmap',attributionControl:{compact:true},
-      style:{version:8,sources:{osm:{type:'raster',tiles:['tiles/{z}/{x}/{y}.png'],tileSize:256,minzoom:13,maxzoom:15,attribution:'© OpenStreetMap contributors'}},
+      style:{version:8,sources:{osm:{type:'raster',tiles:['tiles/{z}/{x}/{y}.webp'],tileSize:256,minzoom:13,maxzoom:15,attribution:'© OpenStreetMap contributors'}},
         layers:[{id:'bg',type:'background',paint:{'background-color':'#0A1B29'}},
                 {id:'osm',type:'raster',source:'osm',paint:{'raster-saturation':-0.45,'raster-contrast':0.55,'raster-brightness-min':0.25,'raster-brightness-max':1,'raster-hue-rotate':205,'raster-opacity':1}},
                 {id:'veil',type:'background',paint:{'background-color':'#0A2C4A','background-opacity':0.78}}]},
