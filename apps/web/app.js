@@ -404,7 +404,7 @@ function renderRoads(){
       :T[lang].rsSnap.replace('{hub}',hub.label).replace('{km}',hub.km.toFixed(1))):'';
   const price=r=>r.fare===null?(r.priceText||T[lang].unknown):(r.fare===0?T[lang].free:r.fare+' DH');
   scene.innerHTML=`<div class="road-stage" id="road-stage">
-<div class="rs-origin"><span class="rs-dot" aria-hidden="true"></span><span class="rs-ring" aria-hidden="true"></span><b>${esc(a[lang])}</b><small>${esc(snap)}</small></div>
+<div class="rs-origin"><span class="rs-dot" id="rs-hub-dot" aria-hidden="true"></span><span class="rs-ring" aria-hidden="true"></span><b>${esc(a[lang])}</b><small>${esc(snap)}</small></div>
 <ul class="rs-roads">${rows.map((r,i)=>`<li class="rs-road" style="--i:${i}"><span class="rs-link" aria-hidden="true"></span><a class="rs-card" href="results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="rs-icon" aria-hidden="true">${r.icon}</span><span class="rs-body"><span class="rs-name">${esc(r.name)}</span><strong class="rs-price">${esc(price(r))}</strong><span class="rs-src">${esc(src(mode(r.id).source).split('. ')[0].slice(0,96))}</span></span></a></li>`).join('')}</ul>
 <p class="rs-dest">${esc(T[lang].rsTo)} <b>${esc(b[lang])}</b></p></div>`;
   const stage=$('road-stage');
