@@ -870,3 +870,18 @@ body[data-page="home"] .ph-row:nth-child(2){animation-delay:6.66s}
 body[data-page="home"] .ph-row:nth-child(3){animation-delay:8.33s}
 @keyframes phRow{0%,11.1%,100%{background:rgba(255,255,255,.65);border-color:#dbe4ef;box-shadow:none}1.5%,9.6%{background:#fff;border-color:var(--orange);box-shadow:0 10px 24px rgba(255,118,28,.18)}}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-screen,body[data-page="home"] .ph-dots span,body[data-page="home"] .ph-row{animation:none}body[data-page="home"] .ph-search{opacity:1;visibility:visible}}
+
+/* Hero phone Search: places switch, highlight + query cycle in 0-5s window */
+body[data-page="home"] .ph-land{animation:phLand 15s ease-in-out infinite}
+body[data-page="home"] .ph-search .ph-land:nth-of-type(2){animation-delay:0s}
+body[data-page="home"] .ph-search .ph-land:nth-of-type(3){animation-delay:1.25s}
+body[data-page="home"] .ph-search .ph-land:nth-of-type(4){animation-delay:2.5s}
+body[data-page="home"] .ph-search .ph-land:nth-of-type(5){animation-delay:3.75s}
+@keyframes phLand{0%,8.33%,100%{background:#fff;color:inherit}1%,7.3%{background:#0a2547;color:#fff}}
+body[data-page="home"] .ph-queries{position:relative;display:inline-block;min-width:150px;vertical-align:top}
+body[data-page="home"] .ph-q{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;animation:phQuery 15s ease-in-out infinite}
+body[data-page="home"] .ph-q:nth-child(2){animation-delay:1.25s}
+body[data-page="home"] .ph-q:nth-child(3){animation-delay:2.5s}
+body[data-page="home"] .ph-q:nth-child(4){animation-delay:3.75s}
+@keyframes phQuery{0%,8.33%,100%{opacity:0}1%,7.3%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-land,body[data-page="home"] .ph-q{animation:none}body[data-page="home"] .ph-q:last-child{position:static;opacity:1}}
