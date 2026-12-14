@@ -1,76 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAF9F6">
-<title>Movocco — Travel · Plan · Explore Morocco</title><meta name="description" content="Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
-</head><body>
-<a class="skip" href="#plan" data-i="skip">Skip to trip planner</a>
-<header><a class="brand" href="#"><img src="logo-dark.png" alt="Movocco — Travel Plan Explore Morocco" width="720" height="157" fetchpriority="high"></a>
-<nav aria-label="Primary" data-i-aria="navprimary"><a href="#plan" data-i="plan">Plan</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a><a href="#account" data-i="account">Account</a></nav>
-<button id="lang" aria-label="Switch to French">FR</button></header>
-<main>
-<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
-<h1 data-i="h1">Travel · Plan ·<br><em>Explore Morocco.</em></h1>
-<p class="sub" data-i="sub">Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.</p>
-<div class="chips"><span data-i="chipTransport">Transport</span><span data-i="chipDest">Destinations</span><span data-i="chipPlanner">Trip Planner</span></div><div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span data-i="statStations">Amalway stations</span></div><div><b>41</b><span data-i="statLines">Alsa lines</span></div></div><p class="photo-note" data-i="photonote">No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.</p></div>
-<div class="planner" id="plan"><h2 data-i="plan2">Plan your trip</h2>
-<label class="field field-wide"><span data-i="search">Search places</span><input id="search" type="search" placeholder="Souk, Marina, airport…" data-i-ph="searchph" autocomplete="off"></label>
-<div class="pairs">
-<label class="field"><span data-i="from">From</span><select id="from"></select></label>
-<button id="swap" aria-label="Swap start and destination">⇅</button>
-<label class="field"><span data-i="to">To</span><select id="to"></select></label>
-</div>
-<button id="go" data-i="go">Find cheapest →</button>
-<p class="hint" data-i="hint">Results sorted cheapest first. Unknown prices stay unknown.</p></div></section>
-
-<section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">OpenStreetMap · pins are ALSA bus stops from the dataset</span></div>
-<div id="map" role="region" aria-label="Map of Agadir with ALSA bus stop pins" data-i-aria="maplabel" aria-live="polite"></div><div id="results" aria-live="polite"></div></section>
-<figure class="band"><img src="agadir-hero.jpg" alt="" width="1748" height="634" loading="lazy" decoding="async"></figure>
-
-<section id="guide"><h2 data-i="guide2">Guide — popular trips</h2><div id="trips" class="grid"></div>
-<h2 data-i="modes">Ways to move</h2><div id="modes" class="grid"></div></section>
-
-
-<section id="phrases"><h2 data-i="phrases2">Spoken French phrases</h2><div id="phraseList"></div></section>
-<section id="prices"><h2 data-i="prices2">Prices & sources</h2><div id="priceList"></div>
-<details><summary data-i="amalwaySummary">Amalway — 34 stations (Port → El Hajeb)</summary><ol id="stations"></ol>
-<p class="src" data-i="amalwayNote">Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.</p></details>
-<p class="src" data-i="honest">Honest data rule: every price shows source + checked date. If we don't know, we say so. Map pins are the ALSA stops nearest each place, with their dataset coordinates — a stop is not a doorway. Distances are straight-line km from the pack, labelled.</p></section>
-<section id="account"><h2 data-i="account2">Account &amp; community</h2>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Plan trips in Agadir: bus, Trambus, taxi, walking and ride apps. Verified prices with sources."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css"><link rel="stylesheet" href="pages.css"><title>Plan journeys | Movocco</title></head><body data-page="home"><div id="site-header"></div>
+<main><section class="hero"><div class="hero-tint"></div><div class="container hero-inner"><div class="hero-copy"><span class="eyebrow light" data-i="homeKicker">Your Morocco, your journey</span><h1 data-i="homeH1">Explore <em>Morocco</em><br>Your Way.</h1><p data-i="homeIntro">Find your way between places, discover how locals travel, and explore more with confidence.</p><div class="hero-tags"><span data-i="homeTag1">◈ All transport</span><span data-i="homeTag2">⌖ Real boarding points</span><span data-i="homeTag3">✦ Local travel tips</span></div></div>
+<form id="home-search" class="search-panel" action="results.html"><div class="search-tabs"><button type="button" class="search-tab active" data-i="homeTabRoute">↗ Plan a route</button><a href="destinations.html" class="search-tab" data-i="homeTabPlaces">⌖ Explore places</a><a href="transport.html" class="search-tab" data-i="homeTabTransport">▣ Find transport</a></div>
+<div class="search-controls"><label class="field"><small data-i="from">From</small><input id="home-from" name="from" list="places" aria-label="Starting location" autocomplete="off" required></label><button id="home-swap" class="swap-btn" type="button" aria-label="Swap locations">⇄</button><label class="field"><small data-i="to">To</small><input id="home-to" name="to" list="places" aria-label="Destination" autocomplete="off" required></label><button class="primary-btn search-submit" type="submit" data-i="homeSearch">⌕ Search routes →</button></div>
+<datalist id="places"></datalist></form></div></section>
+<section class="container below-hero"><div class="transport-strip" id="home-strip"></div>
+<div class="section-heading"><div><span class="eyebrow" data-i="homePlacesKicker">Places worth the journey</span><h2 data-i="homePlacesH2">Discover Agadir</h2></div><a class="text-link" href="destinations.html" data-i="destAll">All destinations →</a></div>
+<div id="featured-destinations" class="destination-grid"></div>
+<div class="promise-bar"><div><span class="promise-icon">↗</span><strong data-i="homePromise1">Clear route options</strong><small data-i="homePromise1b">Compare how to travel</small></div><div><span class="promise-icon">⌖</span><strong data-i="homePromise2">Know where to go</strong><small data-i="homePromise2b">Find starting points</small></div><div><span class="promise-icon">✓</span><strong data-i="homePromise3">Travel with context</strong><small data-i="homePromise3b">See source and data notes</small></div></div>
+</section>
+<section class="container spacious"><div class="section-heading"><div><span class="eyebrow" data-i="map">Agadir map</span><h2 data-i="mapnote">OpenStreetMap · ALSA stop pins · directions open in Google Maps</h2></div></div><div id="map" class="detail-card" role="region" aria-label="Map of Agadir with ALSA bus stop pins" data-i-aria="maplabel" aria-live="polite"></div></section>
+<section id="account" class="container spacious"><div class="section-heading"><div><span class="eyebrow" data-i="account2">Account &amp; community</span><h2 data-i="accounttitle">Help keep the data honest</h2></div></div>
 <p class="src" data-i="accountnote">Planning needs no account. Sign in only to suggest corrections or report wrong data. Suggestions are reviewed by a person — nothing is published automatically.</p>
-<div id="authbox" class="card" aria-live="polite"></div>
-<div id="community" hidden>
-<form id="contribform" class="card authform" novalidate>
-<h3 data-i="contribtitle">Suggest a correction or new info</h3>
-<label class="field"><span data-i="contribkind">Type</span><select id="ckind">
-<option value="correction" data-i="kind_correction">Correction</option><option value="fare-change" data-i="kind_farechange">Fare change</option>
-<option value="stop" data-i="kind_stop">Stop</option><option value="station" data-i="kind_station">Station</option>
-<option value="service" data-i="kind_service">Service</option><option value="route" data-i="kind_route">Route</option>
-<option value="tip" data-i="kind_tip">Tip</option><option value="disruption" data-i="kind_disruption">Disruption</option></select></label>
-<label class="field"><span data-i="contribmsg">What should change? Include what you saw and where.</span>
-<textarea id="cmsg" rows="4" maxlength="2000" required></textarea></label>
-<p class="formerr" id="cerr" role="alert" hidden></p>
-<button type="submit" class="authbtn" data-i="contribsend">Send for review</button>
-<p class="src" data-i="contribnote">Status starts as pending. A moderator decides; sending does not publish anything.</p>
-</form>
-<form id="reportform" class="card authform" novalidate>
-<h3 data-i="reporttitle">Report a wrong record</h3>
-<label class="field"><span data-i="reporttable">Record type</span><select id="rtable">
-<option value="stops" data-i="table_stops">Stop</option><option value="service_patterns" data-i="table_servicepatterns">Line</option>
-<option value="operators" data-i="table_operators">Operator</option><option value="places" data-i="table_places">Place</option>
-<option value="fare_rules" data-i="table_farerules">Fare</option></select></label>
+<div id="authbox" class="detail-card" aria-live="polite"></div>
+<div id="community" hidden><form id="contribform" class="detail-card authform" novalidate><h3 data-i="contribtitle">Suggest a correction or new info</h3>
+<label class="field"><span data-i="contribkind">Type</span><select id="ckind"><option value="correction" data-i="kind_correction">Correction</option><option value="fare-change" data-i="kind_farechange">Fare change</option><option value="stop" data-i="kind_stop">Stop</option><option value="station" data-i="kind_station">Station</option><option value="service" data-i="kind_service">Service</option><option value="route" data-i="kind_route">Route</option><option value="tip" data-i="kind_tip">Tip</option><option value="disruption" data-i="kind_disruption">Disruption</option></select></label>
+<label class="field"><span data-i="contribmsg">What should change? Include what you saw and where.</span><textarea id="cmsg" rows="4" maxlength="2000" required></textarea></label><p class="formerr" id="cerr" role="alert" hidden></p><button type="submit" class="authbtn" data-i="contribsend">Send for review</button><p class="src" data-i="contribnote">Status starts as pending. A moderator decides; sending does not publish anything.</p></form>
+<form id="reportform" class="detail-card authform" novalidate><h3 data-i="reporttitle">Report a wrong record</h3>
+<label class="field"><span data-i="reporttable">Record type</span><select id="rtable"><option value="stops" data-i="table_stops">Stop</option><option value="service_patterns" data-i="table_servicepatterns">Line</option><option value="operators" data-i="table_operators">Operator</option><option value="places" data-i="table_places">Place</option><option value="fare_rules" data-i="table_farerules">Fare</option></select></label>
 <label class="field"><span data-i="reportid">Record ID</span><input id="rid" inputmode="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
-<label class="field"><span data-i="reportreason">What is wrong?</span>
-<textarea id="rreason" rows="3" maxlength="1000" required></textarea></label>
-<p class="formerr" id="rerr" role="alert" hidden></p>
-<button type="submit" class="authbtn" data-i="reportsend">Send report</button>
-</form>
-<div class="card"><h3 data-i="mycontribs">My suggestions</h3><div id="mycontribs"></div>
-<h3 data-i="myreports">My reports</h3><div id="myreports"></div></div>
-</div></section>
-</main>
-<nav class="bottomnav" aria-label="Mobile" data-i-aria="navmobile"><a href="#plan"><span class="bi" aria-hidden="true">🧭</span><span data-i="plan">Plan</span></a><a href="#guide"><span class="bi" aria-hidden="true">🗺️</span><span data-i="guide">Guide</span></a><a href="#prices"><span class="bi" aria-hidden="true">🏷️</span><span data-i="prices">Prices</span></a><a href="#phrases"><span class="bi" aria-hidden="true">💬</span><span data-i="phrases">French phrases</span></a></nav><footer>Movocco · <span data-i="agadirfirst">Agadir first</span> · <span data-i="foot">Made with verified local data</span></footer>
-<script src="vendor/maplibre-gl/maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
+<label class="field"><span data-i="reportreason">What is wrong?</span><textarea id="rreason" rows="3" maxlength="1000" required></textarea></label><p class="formerr" id="rerr" role="alert" hidden></p><button type="submit" class="authbtn" data-i="reportsend">Send report</button></form>
+<div class="detail-card"><h3 data-i="mycontribs">My suggestions</h3><div id="mycontribs"></div><h3 data-i="myreports">My reports</h3><div id="myreports"></div></div></div></section>
+</main><div id="site-footer"></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="vendor/maplibre-gl/maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

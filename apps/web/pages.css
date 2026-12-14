@@ -1,0 +1,48 @@
+/* Structural fixes for our own pages. The demo stylesheet stays untouched.
+   Only what our markup needs: native selects inside the demo's inline search
+   wrap instead of overflowing the viewport at 390. */
+.inline-search{flex-wrap:wrap}
+.inline-search label{min-width:0}
+.inline-search select{max-width:100%;width:100%}
+@media(max-width:640px){.inline-search{display:grid;grid-template-columns:1fr;gap:10px}.inline-search .swap-btn{justify-self:start}}
+
+/* Result cards on narrow screens: the demo's flex rows cannot shrink below their
+   content, so long place names pushed the page 200px wider than a 390 viewport.
+   Wrapping and min-width:0 only; no colours, sizes or spacing changed. */
+#results{min-width:0}
+.section-heading.mini{flex-wrap:wrap}
+.section-heading.mini h2{min-width:0;overflow-wrap:anywhere}
+.result-card,.result-top,.result-type,.result-type>div{min-width:0}
+.result-top{flex-wrap:wrap;gap:8px}
+.result-card h3,.result-meta span{overflow-wrap:anywhere}
+.result-price{min-width:0;white-space:normal}
+.result-price,.result-price *{overflow-wrap:anywhere}
+
+/* Save / remove control in a result card footer: a plain text button so it sits
+   in the demo's footer row without changing the card's look. */
+.save-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.save-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.result-footer{flex-wrap:wrap;gap:8px}
+/* Transport guide cards on narrow screens: the demo's emoji column stays, the text wraps. */
+.guide-card{min-width:0}
+.guide-card>div{min-width:0}
+.guide-card p,.guide-card h2{overflow-wrap:anywhere}
+
+/* The demo hero and map blocks: demo.css points the hero at assets/agadir-hero.jpg
+   (restored: the demo is the design) and has no height for a live map container. */
+#map{height:380px;padding:0;overflow:hidden;border-radius:18px}
+#map .maplibregl-map{border-radius:18px}
+/* Home search panel on narrow screens: the demo's tab row and control row are
+   single-line flex rows that overflow a 390 viewport. Wrapping only. */
+.search-tabs{flex-wrap:wrap}
+@media (max-width:640px){
+  .search-controls{flex-wrap:wrap}
+  .search-controls .field{flex:1 1 100%}
+  .search-controls .swap-btn{order:3;margin-inline:auto}
+  .search-controls .search-submit{flex:1 1 100%;order:4}
+  .transport-strip{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Home hero: demo.css points it at assets/agadir-hero.jpg; the same picture is
+   served as WebP at 1280 wide from here (demo.css stays byte-identical). */
+.hero{background-image:url('assets/agadir-hero.webp')}

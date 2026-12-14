@@ -63,8 +63,9 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(css.includes('.bottomnav'), 'mobile bottom nav (Jakob)');
   assert(css.includes('animation-delay:calc(var(--i,0)*50ms)'), 'result stagger');
   assert(!/https?:\/\/(?!tile\.openstreetmap\.org)/.test(css), 'no external CSS origins');
-  assert(index.includes('aria-label="Primary"') && index.includes('aria-label="Mobile"'), 'nav aria labels');
-  assert(index.includes('class="skip"'), 'skip link');
+  // The home page is now the demo's markup: header and footer come from app.js.
+  assert(appJs.includes('aria-label="Main navigation"'), 'nav aria label');
+  assert(index.includes('id="home-search"') && index.includes('action="results.html"'), 'demo search panel submits to results');
   assert(appJs.includes('sameplace') && appJs.includes('class=\"empty\"'), 'designed empty state');
   assert(appJs.includes('class=\"skel\"') && appJs.includes('prefers-reduced-motion'), 'skeleton feedback + reduced motion in JS');
   assert(appJs.includes('role=\"button\"'), 'trip cards button semantics');
@@ -117,7 +118,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     assert(!/SUPABASE_ANON_KEY|service_role|eyJ[A-Za-z0-9_-]{20,}/.test(t), 'no key material in client file ' + f);
   }
   assert(appJs.includes('/api/plan') && appJs.includes('localRows'), 'UI planner uses API with local fallback');
-  assert(index.includes('Explore Morocco'), 'owner slogan in index');
+  assert(appJs.includes('Explore <em>Morocco</em>'), 'owner slogan on the home hero');
   // Microinteractions v5: press spring, growing cards, sliding tab
   // highlight, FLIP animated sorting, counters, reduced-motion guards.
   const cssMicro = require('fs').readFileSync(__dirname + '/style.css', 'utf8');
@@ -188,7 +189,13 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const noCsrf = await fetch(base + '/api/auth/signin', { method: 'POST',
     headers: { 'Content-Type': 'application/json' }, body: '{}' });
   assert([403, 503].includes(noCsrf.status), 'POST without CSRF header rejected (or auth unconfigured)');
-  assert(!/sessionStorage/.test(appJs) && (appJs.match(/localStorage\.\w+\('([^']+)'/g)||[]).every(k=>k.includes('movocco-lang')), 'web storage holds language preference only, never tokens');
+  // Web storage may hold the saved-journeys list and the language preference, and
+  // nothing else: no token or session material can reach it.
+  const storageLines = appJs.split('\n').filter(l => /localStorage|sessionStorage/.test(l));
+  assert(storageLines.length > 0 && storageLines.every(l => /SAVED_KEY|movocco-lang/.test(l)), 'web storage only for the saved list and language');
+  assert(!/sessionStorage/.test(appJs), 'no sessionStorage');
+  const storageCode = storageLines.map(l => l.replace(/\/\/.*$/, '')).join(' ');
+  assert(!/token|session|auth|password/i.test(storageCode), 'no token or session material in web storage');
   assert(appJs.includes("localStorage.getItem('movocco-lang')"), 'language persists across reload');
   assert(appJs.includes('X-Movocco-Auth') && appJs.includes('/api/auth/me'), 'UI uses cookie session endpoints');
   assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
@@ -274,16 +281,22 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes("maperr:'The map could not load its tiles") && appSrc.includes('maperr:'), 'maperr strings present');
   assert(appSrc.includes("_map.on('error'") && appSrc.includes("mapFallback(el,a,b,'tiles')"), 'tile error falls back to stop card');
   assert(appSrc.includes('mapCard(a,b,reason===\'tiles\')'), 'offline note suppressed on tile failure');
-  // Every local asset index.html references must be in the STATIC whitelist (#review 629).
-  const idxHtml = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+  // Every page and every local asset it references must be in the STATIC whitelist,
+  // and no page may rely on inline style or inline handlers (production CSP is strict).
   const served = new Set(STATIC_FILES);
-  const localRefs = [...idxHtml.matchAll(/(?:src|href)="([^"#][^"]*)"/g)]
-    .map(m => m[1]).filter(u => !/^(https?:|mailto:|data:|\/\/)/.test(u))
-    .map(u => u.replace(/^\.\//, '').split('?')[0]);
-  for (const r of localRefs) assert(served.has(r), 'index.html asset is served: ' + r);
-  // No inline style/script element or onload handler in the page: production CSP is style-src 'self'.
-  assert(!/<style[\s>]/.test(idxHtml), 'no inline <style> in index.html (CSP style-src self)');
-  assert(!/\son(load|error)=/i.test(idxHtml), 'no inline on* handlers in index.html (CSP script-src self)');
+  const pages = require('fs').readdirSync(__dirname).filter(f => f.endsWith('.html'));
+  assert(pages.length >= 4, 'page set present: ' + pages.join(', '));
+  for (const page of pages) {
+    assert(served.has(page), 'page is served: ' + page);
+    const html = require('fs').readFileSync(__dirname + '/' + page, 'utf8');
+    const localRefs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)]
+      .map(m => m[1]).filter(u => !/^(https?:|mailto:|data:|\/\/)/.test(u))
+      .map(u => u.replace(/^\.\//, '').split('#')[0].split('?')[0])
+      .filter(Boolean);
+    for (const r of localRefs) assert(served.has(r), page + ' asset is served: ' + r);
+    assert(!/<style[\s>]/.test(html), 'no inline <style> in ' + page);
+    assert(!/\son(load|error)=/i.test(html), 'no inline on* handler in ' + page);
+  }
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

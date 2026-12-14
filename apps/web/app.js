@@ -1,6 +1,7 @@
-const D=window.MOVOCCO;let lang='en';try{const saved=localStorage.getItem('movocco-lang');if(saved==='fr'||saved==='en')lang=saved}catch(e){} // language preference only, never tokens
-const T={en:{skip:'Skip to trip planner',navprimary:'Primary',navmobile:'Mobile',maplabel:'Map of Agadir with ALSA bus stop pins',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Trip Planner',statStations:'Amalway stations',statLines:'Alsa lines',searchph:'Souk, Marina, airport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.',agadirfirst:'Agadir first',timenotpub:'Time not published',title:'Movocco — Travel · Plan · Explore Morocco',metadesc:'Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.',kindCentre:'Centre',kindBeach:'Beach',kindMarket:'Market',kindMarina:'Marina',kindLandmark:'Landmark',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Airport',plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Travel · Plan ·<br><em>Explore Morocco.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'OpenStreetMap · ALSA stop pins · directions open in Google Maps',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',openin:'Open this trip in Google Maps ↗',cardnote:'Map unavailable offline. These are the ALSA bus stops nearest each end of the trip, with their coordinates from the dataset — a stop is not a doorway, so allow a short walk at each end.',stoplabel:'Stop',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time',photonote:'No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.',sameplace:'Same start and destination',sameplace2:'Pick two different places and we compare every verified way to get there, cheapest first.',nomatch:'No places match your search',searching:'Finding the cheapest way…',swaplabel:'Swap start and destination',langlabel:'Switch to French',tripgo:'Plan this trip',mapoff:'The interactive map needs WebGL, which this browser does not offer. The two stops, their coordinates and the Google Maps link are below.',maperr:'The map could not load its tiles. The stop list below is complete: both ALSA stops, their coordinates and the Google Maps link.'},
-fr:{skip:'Aller au planificateur de trajet',navprimary:'Navigation principale',navmobile:'Navigation mobile',maplabel:'Carte d\'Agadir avec les arrêts de bus ALSA',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Planificateur de trajet',statStations:'stations Amalway',statLines:'lignes Alsa',searchph:'Souk, Marina, aéroport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Noms de source tierce (tableau Wikipédia) ; l\'opérateur publie le nombre, le tarif et la fréquence, pas les noms ni les coordonnées. Vérifié le 13/12/2026.',agadirfirst:'Agadir d\'abord',timenotpub:'Temps non publié',title:'Movocco — Voyager · Planifier · Explorer le Maroc',metadesc:'Planifiez vos trajets à Agadir : bus, Trambus Amalway, taxi, marche et applis. Prix vérifiés avec sources.',kindCentre:'Centre',kindBeach:'Plage',kindMarket:'Marché',kindMarina:'Marina',kindLandmark:'Repère',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Aéroport',plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Voyager · Planifier ·<br><em>Explorer le Maroc.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'OpenStreetMap · arrêts ALSA · itinéraire dans Google Maps',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',openin:'Ouvrir ce trajet dans Google Maps ↗',cardnote:'Carte indisponible hors ligne. Voici les arrêts ALSA les plus proches de chaque extrémité, avec leurs coordonnées issues des données — un arrêt n\'est pas une porte, prévoyez une courte marche à chaque bout.',stoplabel:'Arrêt',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps',photonote:'Pas de photo ici, volontairement : l\'ancien fond était une maquette d\'un autre écran, pas une photo d\'Agadir ; elle a été retirée plutôt que remplacée par une image de stock.',sameplace:'Même départ et arrivée',sameplace2:'Choisissez deux lieux différents et nous comparons chaque moyen vérifié, du moins cher au plus cher.',nomatch:'Aucun lieu ne correspond',searching:'Recherche du moins cher…',swaplabel:'Inverser départ et arrivée',langlabel:'Switch to English',tripgo:'Planifier ce trajet',mapoff:'La carte interactive nécessite WebGL, que ce navigateur ne propose pas. Les deux arrêts, leurs coordonnées et le lien Google Maps sont ci-dessous.',maperr:'La carte n\'a pas pu charger ses tuiles. La liste ci-dessous est complète : les deux arrêts ALSA, leurs coordonnées et le lien Google Maps.'}};
+const D=window.MOVOCCO;let lang='en';
+try{const savedLang=localStorage.getItem('movocco-lang');if(savedLang==='fr'||savedLang==='en')lang=savedLang}catch(e){} // language preference only, never tokens
+const T={en:{skip:'Skip to trip planner',navprimary:'Primary',navmobile:'Mobile',maplabel:'Map of Agadir with ALSA bus stop pins',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Trip Planner',statStations:'Amalway stations',statLines:'Alsa lines',searchph:'Souk, Marina, airport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Names third-party (Wikipedia table); operator publishes count/fare/frequency, not names or coordinates. Checked 2026-12-13.',agadirfirst:'Agadir first',timenotpub:'Time not published',title:'Movocco — Travel · Plan · Explore Morocco',metadesc:'Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.',kindCentre:'Centre',kindBeach:'Beach',kindMarket:'Market',kindMarina:'Marina',kindLandmark:'Landmark',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Airport',destKnow:'Know before you go',destAbout:'About this place',destGettingThere:'Getting there',destReady:'Ready to go?',destReadyBody:'Plan the trip from the city centre and compare every verified option.',destBrowse:'Browse other places',destNotFound:'That place is not in our dataset.',destH1:'Find your next <em>destination.</em>',destTitle:'Destinations',destIntro:'Every place in our dataset, with the stop that serves it. Pick one to see how to get there.',destSearchPh:'Search places',destEmpty:'No place matches that search',destOpen:'See how to get there →',destFromCentre:'From Talborjt (city centre)',destDetailStop:'Nearest ALSA stop',destDetailCoords:'Coordinates',pricesH2:'Every fare we hold, in one list',destAll:'All destinations',homeKicker:'Your Morocco, your journey',homeH1:'Explore <em>Morocco</em><br>Your Way.',homeIntro:'Find your way between places, discover how locals travel, and explore more with confidence.',homeTag1:'◈ All transport',homeTag2:'⌖ Real boarding points',homeTag3:'✦ Local travel tips',homeTabRoute:'↗ Plan a route',homeTabPlaces:'⌖ Explore places',homeTabTransport:'▣ Find transport',homeSearch:'⌕ Search routes →',homePlacesKicker:'Places worth the journey',homePlacesH2:'Discover Agadir',homePromise1:'Clear route options',homePromise1b:'Compare how to travel',homePromise2:'Know where to go',homePromise2b:'Find starting points',homePromise3:'Travel with context',homePromise3b:'See source and data notes',accounttitle:'Help keep the data honest',homeNoMatch:'Pick two places from the list to see how to get there.',savedKicker:'Your travel shortlist',savedH1:'Saved journeys',savedIntro:'Kept on this device only. No account needed.',savedEmptyTitle:'Your adventure list is empty',savedEmptyBody:'When you find a route you like, save it and it will appear here.',savedFind:'Find a journey →',saveBtn:'♡ Save',savedBtn:'♥ Saved',removeBtn:'Remove',savedGone:'This option is not in our data any more.',transKicker:'Understand the journey',transH1:'How Agadir moves.',transIntro:'Agadir only for now: every fare below comes from our own checked data, with its source and date.',transLink:'Compare a trip →',transNote:'Where we have no verified price, the card says so instead of showing a guess.',navHome:'Home',navDestinations:'Destinations',navTransport:'Transport guide',navSaved:'Saved journeys',myTrips:'My trips',plan:'Plan',guide:'Guide',prices:'Prices',phrases:'French phrases',h1:'Travel · Plan ·<br><em>Explore Morocco.</em>',sub:'Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.',s1:'city bus & Trambus',plan2:'Plan your trip',search:'Search places',from:'From',to:'To',go:'Find cheapest →',hint:'Results sorted cheapest first. Unknown prices stay unknown. Bus shown only where a named line supports the trip.',map:'Agadir map',mapnote:'OpenStreetMap · ALSA stop pins · directions open in Google Maps',guide2:'Guide — popular trips',modes:'Ways to move',prices2:'Prices & sources',phrases2:'Spoken French phrases',honest:"Honest data rule: every price shows source + checked date. Published alsa.ma fares predate January = stale, labelled. If we don't know, we say so.",foot:'Made with verified local data',cheapest:'Cheapest',unknown:'Price unknown',dirs:'Directions in Google Maps ↗',openin:'Open this trip in Google Maps ↗',cardnote:'Map unavailable offline. These are the ALSA bus stops nearest each end of the trip, with their coordinates from the dataset — a stop is not a doorway, so allow a short walk at each end.',stoplabel:'Stop',checked:'Checked',nodirect:'No verified direct bus/Trambus line for this pair in our dataset — options below only. Check Google Maps directions.',walkest:'straight-line · about {m} min at 4.5 km/h (estimate)',time:'Time',photonote:'No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.',sameplace:'Same start and destination',sameplace2:'Pick two different places and we compare every verified way to get there, cheapest first.',nomatch:'No places match your search',searching:'Finding the cheapest way…',swaplabel:'Swap start and destination',langlabel:'Switch to French',tripgo:'Plan this trip',mapoff:'The interactive map needs WebGL, which this browser does not offer. The two stops, their coordinates and the Google Maps link are below.',maperr:'The map could not load its tiles. The stop list below is complete: both ALSA stops, their coordinates and the Google Maps link.'},
+fr:{skip:'Aller au planificateur de trajet',navprimary:'Navigation principale',navmobile:'Navigation mobile',maplabel:'Carte d\'Agadir avec les arrêts de bus ALSA',chipTransport:'Transport',chipDest:'Destinations',chipPlanner:'Planificateur de trajet',statStations:'stations Amalway',statLines:'lignes Alsa',searchph:'Souk, Marina, aéroport…',amalwaySummary:'Amalway — 34 stations (Port → El Hajeb)',amalwayNote:'Noms de source tierce (tableau Wikipédia) ; l\'opérateur publie le nombre, le tarif et la fréquence, pas les noms ni les coordonnées. Vérifié le 13/12/2026.',agadirfirst:'Agadir d\'abord',timenotpub:'Temps non publié',title:'Movocco — Voyager · Planifier · Explorer le Maroc',metadesc:'Planifiez vos trajets à Agadir : bus, Trambus Amalway, taxi, marche et applis. Prix vérifiés avec sources.',kindCentre:'Centre',kindBeach:'Plage',kindMarket:'Marché',kindMarina:'Marina',kindLandmark:'Repère',kindStation:'Station',kindVillage:'Village',kindAttraction:'Attraction',kindAirport:'Aéroport',destKnow:'À savoir avant de partir',destAbout:'À propos de ce lieu',destGettingThere:'Comment y aller',destReady:'Prêt à partir ?',destReadyBody:'Planifiez le trajet depuis le centre-ville et comparez chaque option vérifiée.',destBrowse:'Voir d\'autres lieux',destNotFound:'Ce lieu n\'est pas dans nos données.',destH1:'Trouvez votre prochaine <em>destination.</em>',destTitle:'Destinations',destIntro:'Tous les lieux de nos données, avec l\'arrêt qui les dessert. Choisissez-en un pour voir comment y aller.',destSearchPh:'Rechercher un lieu',destEmpty:'Aucun lieu ne correspond',destOpen:'Voir comment y aller →',destFromCentre:'Depuis Talborjt (centre-ville)',destDetailStop:'Arrêt ALSA le plus proche',destDetailCoords:'Coordonnées',pricesH2:'Chaque tarif que nous avons, en une liste',destAll:'Toutes les destinations',homeKicker:'Votre Maroc, votre trajet',homeH1:'Explorez le <em>Maroc</em><br>à votre façon.',homeIntro:'Trouvez votre chemin entre les lieux, découvrez comment voyagent les habitants, et explorez avec assurance.',homeTag1:'◈ Tous les transports',homeTag2:'⌖ Vrais points de montée',homeTag3:'✦ Conseils locaux',homeTabRoute:'↗ Planifier un trajet',homeTabPlaces:'⌖ Explorer les lieux',homeTabTransport:'▣ Trouver un transport',homeSearch:'⌕ Chercher un trajet →',homePlacesKicker:'Des lieux qui valent le détour',homePlacesH2:'Découvrir Agadir',homePromise1:'Des options claires',homePromise1b:'Comparez les moyens',homePromise2:'Savoir où aller',homePromise2b:'Trouvez les points de départ',homePromise3:'Voyager avec le contexte',homePromise3b:'Source et date affichées',accounttitle:'Aidez à garder des données honnêtes',homeNoMatch:'Choisissez deux lieux de la liste pour voir comment y aller.',savedKicker:'Votre sélection de trajets',savedH1:'Trajets enregistrés',savedIntro:'Conservés sur cet appareil uniquement. Sans compte.',savedEmptyTitle:'Votre liste est vide',savedEmptyBody:'Quand un trajet vous plaît, enregistrez-le : il apparaîtra ici.',savedFind:'Trouver un trajet →',saveBtn:'♡ Enregistrer',savedBtn:'♥ Enregistré',removeBtn:'Retirer',savedGone:'Cette option n\'est plus dans nos données.',transKicker:'Comprendre le trajet',transH1:'Comment on se déplace à Agadir.',transIntro:'Agadir uniquement pour l\'instant : chaque tarif ci-dessous vient de nos données vérifiées, avec source et date.',transLink:'Comparer un trajet →',transNote:'Quand nous n\'avons pas de prix vérifié, la carte le dit au lieu d\'afficher une estimation.',navHome:'Accueil',navDestinations:'Destinations',navTransport:'Guide transport',navSaved:'Trajets enregistrés',myTrips:'Mes trajets',plan:'Planifier',guide:'Guide',prices:'Tarifs',phrases:'Phrases en français',h1:'Voyager · Planifier ·<br><em>Explorer le Maroc.</em>',sub:'Bus, Trambus, taxi, marche et applis — comparés avec des prix vérifiés, sources et dates. Aucun tarif inventé.',s1:'bus urbain & Trambus',plan2:'Planifiez votre trajet',search:'Rechercher un lieu',from:'Départ',to:'Arrivée',go:'Trouver le moins cher →',hint:'Trié du moins cher au plus cher. Prix inconnus = inconnus. Bus affiché seulement si une ligne nommée dessert le trajet.',map:'Carte d\'Agadir',mapnote:'OpenStreetMap · arrêts ALSA · itinéraire dans Google Maps',guide2:'Guide — trajets populaires',modes:'Moyens de transport',prices2:'Tarifs & sources',phrases2:'Phrases parlées en français',honest:'Règle honnête : chaque prix affiche source + date. Tarifs alsa.ma antérieurs à janvier = périmés, étiquetés. Si on ne sait pas, on le dit.',foot:'Données locales vérifiées',cheapest:'Le moins cher',unknown:'Prix inconnu',dirs:'Itinéraire Google Maps ↗',openin:'Ouvrir ce trajet dans Google Maps ↗',cardnote:'Carte indisponible hors ligne. Voici les arrêts ALSA les plus proches de chaque extrémité, avec leurs coordonnées issues des données — un arrêt n\'est pas une porte, prévoyez une courte marche à chaque bout.',stoplabel:'Arrêt',checked:'Vérifié le',nodirect:'Aucune ligne directe bus/Trambus vérifiée pour cette paire dans nos données — options ci-dessous seulement. Voir Google Maps.',walkest:'à vol d\'oiseau · environ {m} min à 4,5 km/h (estimation)',time:'Temps',photonote:'Pas de photo ici, volontairement : l\'ancien fond était une maquette d\'un autre écran, pas une photo d\'Agadir ; elle a été retirée plutôt que remplacée par une image de stock.',sameplace:'Même départ et arrivée',sameplace2:'Choisissez deux lieux différents et nous comparons chaque moyen vérifié, du moins cher au plus cher.',nomatch:'Aucun lieu ne correspond',searching:'Recherche du moins cher…',swaplabel:'Inverser départ et arrivée',langlabel:'Switch to English',tripgo:'Planifier ce trajet',mapoff:'La carte interactive nécessite WebGL, que ce navigateur ne propose pas. Les deux arrêts, leurs coordonnées et le lien Google Maps sont ci-dessous.',maperr:'La carte n\'a pas pu charger ses tuiles. La liste ci-dessous est complète : les deux arrêts ALSA, leurs coordonnées et le lien Google Maps.'}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return isNaN(d)?v:d.toLocaleDateString(lang==='fr'?'fr-MA':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
@@ -86,12 +87,21 @@ function renderRows(a,b,rows,note){$('results').innerHTML=`<h3>${esc(a[lang])} �
 <a class="dirlink" href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${T[lang].dirs}</a></div>
 <div class="price">${fmtFare(r.fare)}</div></article>`).join('')}
 async function results(){const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){$('results').innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
-drawMap(a,b);
+if($('map')&&window.maplibregl)drawMap(a,b);
 try{const r=await fetch(`/api/plan?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`);
 if(!r.ok)throw new Error('plan api '+r.status);const d=await r.json();
 const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,fareLabel:o.fareLabel,note:o.note?o.note[lang]:'',time:o.time?o.time[lang]:T[lang].timenotpub,source:o.source,checked:o.checked}));
-renderRows(a,b,rows,d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'')}
-catch(e){const l=localRows(a,b);renderRows(a,b,l.rows,l.note)}}
+const note=d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'';(document.body.dataset.page==='journey'||document.body.dataset.page==='results')?renderRowsDemo(a,b,rows,note):renderRows(a,b,rows,note)}
+catch(e){const l=localRows(a,b);const dn=document.body.dataset.page==='journey'||document.body.dataset.page==='results';dn?renderRowsDemo(a,b,l.rows,l.note):renderRows(a,b,l.rows,l.note)}}
+
+// Result rows in the demo's own .result-card markup, used on the demo-styled pages.
+function renderRowsDemo(a,b,rows,note){
+  const el=$('results'); if(!el) return;
+  const head=`<div class="section-heading mini"><h2>${esc(a[lang])} → ${esc(b[lang])}</h2><span class="tiny-tag">${esc(T[lang].cheapest)}</span></div>`;
+  const body=rows.map(r=>`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(r.icon||'')}</span><div><h3>${esc(r[lang])}</h3><span class="subtitle">${esc(r.source||'')}</span></div></div><div class="result-price">${esc(r.fare===null?T[lang].unknown:(r.fareLabel&&typeof r.fareLabel==='object'?(r.fareLabel[lang]||r.fareLabel.en):r.fareLabel))}</div></div><div class="result-meta"><span>◷ ${esc(r.time||T[lang].timenotpub)}</span>${r.note?`<span>⌖ ${esc(r.note)}</span>`:''}</div><div class="result-footer"><span class="tiny-tag">${esc(T[lang].checked)} ${esc(fmtDate(r.checked))}</span><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(r.id||r.mode)}">${esc(T[lang].saveBtn)}</button><a href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`).join('');
+  el.innerHTML=head+(note?`<p class="src">${esc(note)}</p>`:'')+body;
+  wireSaveButtons();
+}
 function renderChrome(){
   document.documentElement.lang=lang;
   const lb=$('lang'); if(lb){lb.textContent=lang==='en'?'FR':'EN';lb.setAttribute('aria-label',T[lang].langlabel)}
@@ -115,12 +125,179 @@ function renderModes(){
 function renderPrices(){const el=$('priceList'); if(!el) return; el.innerHTML=D.prices.map(p=>`<div class="prow"><b>${esc(p[lang])}</b><br><span class="src">${esc(p.note[lang])}</span></div>`).join('')}
 function renderPhrases(){const el=$('phraseList'); if(!el) return; el.innerHTML=D.phrases.map(p=>`<div class="prow"><b lang="fr">${esc(p.fr)}</b><br><span class="src">${esc(p.en)}</span></div>`).join('')}
 function renderStations(){const el=$('stations'); if(!el) return; el.innerHTML=D.amalwayStations.map(s=>`<li>${esc(s)}</li>`).join('')}
-function render(){renderChrome();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();if($('from')&&$('to'))results()}
+
+function renderDestinations(){
+  const el=$('destgrid'); if(!el) return;
+  const q=($('destsearch')?.value||'').toLowerCase();
+  const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||String(T[lang]['kind'+p.kind]||p.kind).toLowerCase().includes(q));
+  const empty=$('destempty'); if(empty) empty.hidden=list.length>0;
+  el.innerHTML=list.map(p=>`<a class="card trip" href="destination.html?id=${encodeURIComponent(p.id)}"><h3>${esc(p[lang])}</h3><p class="src">${esc(T[lang]['kind'+p.kind]||p.kind)} · ${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><span class="src">${esc(T[lang].destOpen)}</span></a>`).join('');
+}
+function renderDestination(){
+  const el=$('destcard'); if(!el) return;
+  const id=new URLSearchParams(location.search).get('id');
+  const p=place(id);
+  const nameEl=$('destname'), kindEl=$('destkind');
+  if(!p){ el.innerHTML=`<div class="empty" role="status"><b>${esc(T[lang].destEmpty)}</b></div>`; const l=$('destplanlink'); if(l) l.hidden=true; return; }
+  if(nameEl) nameEl.textContent=p[lang];
+  if(kindEl) kindEl.textContent=(T[lang]['kind'+p.kind]||p.kind).toUpperCase()+' · AGADIR · MOROCCO';
+  el.innerHTML=`<h3>${esc(p[lang])}</h3><p class="src">${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><p class="src">${esc(T[lang].destDetailCoords)}: ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</p>`;
+  const link=$('destplanlink');
+  if(link) link.href=`results.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
+}
+function applyQueryPair(){
+  const qs=new URLSearchParams(location.search);
+  const f=qs.get('from'), t=qs.get('to');
+  if(!f||!t||!$('from')||!$('to')) return false;
+  if(!place(f)||!place(t)) return false;
+  $('from').value=f; $('to').value=t; return true;
+}
+
+// Demo chrome: the demo's own header and footer markup, injected into #site-header / #site-footer.
+// Markup, classes and structure are the demo's; only data-i hooks are added so EN/FR keeps working.
+function renderSiteChrome(){
+  const head=$('site-header');
+  if(head){
+    const page=document.body.dataset.page||'home';
+    const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['transport.html','navTransport','transport'],['saved.html','navSaved','saved']];
+    head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><a class="nav-icon" href="saved.html" aria-label="${esc(T[lang].navSaved)}">♡</a><a class="signin" href="saved.html" data-i="myTrips">${esc(T[lang].myTrips)}</a><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>`;
+    const lb=$('lang');
+    if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';render()};
+    const mt=$('menu-toggle'), nav=$('main-nav');
+    if(mt&&nav) mt.onclick=()=>{const open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',String(open))};
+  }
+  const foot=$('site-footer');
+  if(foot){
+    foot.innerHTML=`<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco"></a><p data-i="foot">${esc(T[lang].foot)}</p></div><div><h4 data-i="destAll">${esc(T[lang].destAll)}</h4><a href="destinations.html" data-i="navDestinations">${esc(T[lang].navDestinations)}</a><a href="transport.html" data-i="navTransport">${esc(T[lang].navTransport)}</a><a href="results.html" data-i="plan">${esc(T[lang].plan)}</a></div><div><h4 data-i="navSaved">${esc(T[lang].navSaved)}</h4><a href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a><a href="results.html?from=talborjt&to=taghazout" data-i="tripgo">${esc(T[lang].tripgo)}</a></div></div><div class="footer-bottom"><span>Movocco · <span data-i="agadirfirst">${esc(T[lang].agadirfirst)}</span></span><span data-i="honest">${esc(T[lang].honest)}</span></div></div></footer>`;
+  }
+}
+
+// Destinations grid in the demo's own card markup. No photo or tagline is invented:
+// our dataset has names, kind, coordinates and the nearest stop, nothing else.
+function renderDemoDestinations(){
+  const el=$('all-destinations'); if(!el) return;
+  const q=($('destination-search')?.value||'').toLowerCase();
+  const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||String(p.stop).toLowerCase().includes(q));
+  const empty=$('empty-destinations'); if(empty) empty.hidden=list.length>0;
+  el.innerHTML=list.map(p=>`<a class="destination-card" href="destination.html?place=${encodeURIComponent(p.id)}"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3>${esc(p[lang])} ↗</h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p></div></a>`).join('');
+}
+
+// Single place, in the demo's own destination markup. Only facts we hold: name, kind,
+// nearest ALSA stop and the dataset coordinates. Nothing invented.
+function renderDemoDestination(){
+  const nameEl=$('destination-name'); if(!nameEl) return;
+  const p=place(new URLSearchParams(location.search).get('place')||new URLSearchParams(location.search).get('id'));
+  const kind=$('destination-kind'), tag=$('destination-tagline'), desc=$('destination-description'), hl=$('destination-highlights'), link=$('destination-route-link');
+  if(!p){
+    nameEl.textContent=T[lang].destNotFound;
+    if(tag) tag.textContent='';
+    if(desc) desc.textContent='';
+    if(hl) hl.innerHTML='';
+    if(link) link.href='destinations.html';
+    return;
+  }
+  nameEl.textContent=p[lang];
+  if(kind) kind.textContent=(T[lang]['kind'+p.kind]||p.kind).toUpperCase()+' · AGADIR · MOROCCO';
+  if(tag) tag.textContent=T[lang].destDetailStop+': '+p.stop;
+  if(desc) desc.textContent=T[lang].destDetailCoords+': '+p.lat.toFixed(4)+', '+p.lon.toFixed(4)+'.';
+  if(hl) hl.innerHTML=`<span class="highlight">${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</span>`;
+  if(link) link.href=`results.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
+}
+
+// Saved journeys live in this browser only; nothing leaves the device.
+const SAVED_KEY='movocco.saved';
+function getSaved(){try{const v=JSON.parse(localStorage.getItem(SAVED_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function setSaved(l){try{localStorage.setItem(SAVED_KEY,JSON.stringify(l))}catch(e){}}
+function savedIndex(f,t,m){return getSaved().findIndex(s=>s.from===f&&s.to===t&&s.mode===m)}
+function toggleSaved(f,t,m){const l=getSaved(),i=savedIndex(f,t,m);if(i>=0)l.splice(i,1);else l.push({from:f,to:t,mode:m});setSaved(l);return i<0}
+
+// Transport guide in the demo's own guide-card markup. Every card is one mode from
+// our dataset, so the fare text carries the source and checked date we hold.
+function renderDemoTransport(){
+  const pl=$('price-list');
+  if(pl) pl.innerHTML=D.prices.map(p=>{
+    const parts=String(p[lang]).split(' — ');
+    const name=parts[0], fare=parts.slice(1).join(' — ');
+    return `<article class="result-card"><div class="result-top"><div class="result-type"><div><h3>${esc(name)}</h3></div></div><div class="result-price">${esc(fare)}</div></div><div class="result-meta"><span>${esc(p.note[lang])}</span></div></article>`;
+  }).join('');
+  const el=$('transport-guides'); if(!el) return;
+  el.innerHTML=D.modes.map(m=>`<article class="guide-card" id="mode-${esc(m.id)}"><span class="guide-emoji" aria-hidden="true">${m.icon}</span><div><h2>${esc(m[lang])}</h2><p><b>${esc(m.fareLabel[lang])}</b></p><p class="src">${esc(m.source)} ${esc(T[lang].checked)} ${esc(fmtDate(m.checked))}.</p><a href="results.html">${esc(T[lang].transLink)}</a></div></article>`).join('');
+}
+
+// Saved page: each saved pair is re-planned so the price shown is today's, not a
+// snapshot taken when it was saved. A mode we no longer hold says so.
+async function renderSaved(){
+  const list=$('saved-list'), empty=$('saved-empty'); if(!list||!empty) return;
+  const items=getSaved().filter(s=>place(s.from)&&place(s.to));
+  if(!items.length){list.innerHTML='';empty.hidden=false;return}
+  empty.hidden=true;
+  const cards=[];
+  for(const s of items){
+    const a=place(s.from), b=place(s.to);
+    let row=null;
+    try{const r=await fetch(`/api/plan?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}`);if(r.ok){const d=await r.json();row=(d.options||[]).find(o=>o.mode===s.mode)}}
+    catch(e){const l=localRows(a,b);row=l.rows.find(o=>o.id===s.mode)}
+    const title=esc(a[lang])+' → '+esc(b[lang]);
+    const price=row?(row.fare===null?T[lang].unknown:(row.fareLabel&&typeof row.fareLabel==='object'?(row.fareLabel[lang]||row.fareLabel.en):row.fareLabel)):T[lang].savedGone;
+    const rt=row?(typeof row.time==='string'?row.time:(row.time&&row.time[lang])||T[lang].timenotpub):'';
+    const meta=row?`<span>◷ ${esc(rt)}</span>`:'';
+    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="results.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].openin)}</a></div></article>`);
+  }
+  list.innerHTML=cards.join('');
+  list.querySelectorAll('.save-btn').forEach(btn=>{btn.onclick=()=>{toggleSaved(btn.dataset.from,btn.dataset.to,btn.dataset.mode);renderSaved()}});
+}
+
+function wireSaveButtons(){
+  document.querySelectorAll('.result-list .save-btn').forEach(btn=>{
+    const {from,to,mode}=btn.dataset;
+    const on=savedIndex(from,to,mode)>=0;
+    btn.textContent=on?T[lang].savedBtn:T[lang].saveBtn;
+    btn.setAttribute('aria-pressed',String(on));
+    btn.onclick=()=>{const now=toggleSaved(from,to,mode);btn.textContent=now?T[lang].savedBtn:T[lang].saveBtn;btn.setAttribute('aria-pressed',String(now))};
+  });
+}
+
+// Home page in the demo's own markup: the search panel goes to results.html, the
+// strip to the transport guide, and the featured cards are our own places.
+function renderHome(){
+  const dl=$('places');
+  if(dl) dl.innerHTML=D.places.map(p=>`<option value="${esc(p[lang])}">`).join('');
+  const strip=$('home-strip');
+  if(strip){
+    const items=[['mode-alsa','🚌','alsa'],['mode-amalway','🚋','amalway'],['mode-petit','🚕','petit'],['mode-grand','🚕','grand'],['mode-airport','✈️','airport']];
+    strip.innerHTML=items.map(([id,emoji,key])=>{
+      const m=D.modes.find(x=>x.id===key);
+      return `<a href="transport.html#${id}"><span aria-hidden="true">${emoji}</span>${esc(m?m[lang]:key)}</a>`;
+    }).join('')+`<a href="transport.html"><span aria-hidden="true">＋</span>${esc(T[lang].navTransport)}</a>`;
+  }
+  const feat=$('featured-destinations');
+  if(feat){
+    const picks=['souk','marina','taghazout','oufella'].map(id=>place(id)).filter(Boolean);
+    feat.innerHTML=picks.map(p=>`<a class="destination-card" href="destination.html?place=${encodeURIComponent(p.id)}"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3>${esc(p[lang])} ↗</h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p></div></a>`).join('');
+  }
+  const form=$('home-search'), from=$('home-from'), to=$('home-to');
+  if(from&&!from.value){const start=place('talborjt');if(start)from.value=start[lang]}
+  const find=v=>{const q=String(v||'').trim().toLowerCase();if(!q)return null;return D.places.find(p=>p.id===q||String(p.en).toLowerCase()===q||String(p.fr).toLowerCase()===q||String(p[lang]).toLowerCase()===q)};
+  if(form&&from&&to){
+    form.onsubmit=ev=>{
+      ev.preventDefault();
+      const a=find(from.value), b=find(to.value);
+      if(!a||!b||a===b){const el=$('toast');if(el){el.textContent=T[lang].homeNoMatch;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200)}return}
+      location.href=`results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`;
+    };
+  }
+  if($('map')){const ma=place('talborjt'), mb=place('souk'); if(ma&&mb) drawMap(ma,mb)}
+  const sw=$('home-swap');
+  if(sw&&from&&to) sw.onclick=()=>{const v=from.value;from.value=to.value;to.value=v};
+}
+function render(){renderChrome();renderSiteChrome();renderHome();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();if($('from')&&$('to')&&$('results')){applyQueryPair();results()}}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}if($('results'))$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
 if($('go'))$('go').onclick=search;if($('from'))$('from').onchange=search;if($('to'))$('to').onchange=search;
 if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
 if($('search'))$('search').oninput=options;
+if($('destsearch'))$('destsearch').oninput=renderDestinations;
+if($('destination-search'))$('destination-search').oninput=renderDemoDestinations;
 if($('lang'))$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';try{localStorage.setItem('movocco-lang',lang)}catch(e){}render()};
 render();
 // Motion: scroll reveal + header shadow (respect reduced motion via CSS)
