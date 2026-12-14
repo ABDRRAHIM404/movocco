@@ -24,8 +24,8 @@ const auth = createAuth();
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
-const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'journey.html',
-  'style.css', 'demo.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html',
+  'style.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'assets/agadir.jpg', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);

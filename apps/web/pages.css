@@ -1,0 +1,19 @@
+/* Structural fixes for our own pages. The demo stylesheet stays untouched.
+   Only what our markup needs: native selects inside the demo's inline search
+   wrap instead of overflowing the viewport at 390. */
+.inline-search{flex-wrap:wrap}
+.inline-search label{min-width:0}
+.inline-search select{max-width:100%;width:100%}
+@media(max-width:640px){.inline-search{display:grid;grid-template-columns:1fr;gap:10px}.inline-search .swap-btn{justify-self:start}}
+
+/* Result cards on narrow screens: the demo's flex rows cannot shrink below their
+   content, so long place names pushed the page 200px wider than a 390 viewport.
+   Wrapping and min-width:0 only; no colours, sizes or spacing changed. */
+#results{min-width:0}
+.section-heading.mini{flex-wrap:wrap}
+.section-heading.mini h2{min-width:0;overflow-wrap:anywhere}
+.result-card,.result-top,.result-type,.result-type>div{min-width:0}
+.result-top{flex-wrap:wrap;gap:8px}
+.result-card h3,.result-meta span{overflow-wrap:anywhere}
+.result-price{min-width:0;white-space:normal}
+.result-price,.result-price *{overflow-wrap:anywhere}
