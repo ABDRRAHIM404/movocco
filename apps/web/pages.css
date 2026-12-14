@@ -647,7 +647,6 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .way-chk{grid-area:chk}
   .way-foot{grid-area:foot}
 }
->>>>>>> c0be6bb (Plan page: the map comes off, the five ways become tickets)
 
 /* Editorial homepage (owner direction 14 Dec 2026): reference design language,
    Movocco navy/orange, logo, slogan and copy kept. Home only. */
@@ -689,3 +688,73 @@ body[data-page="home"] .feat-card,body[data-page="home"] .why-card,body[data-pag
 body[data-page="home"] .cta-band{border-radius:32px}
 @media(max-width:900px){body[data-page="home"] .hero-inner{grid-template-columns:1fr;gap:40px;padding-top:128px}body[data-page="home"] .phone{justify-self:start;transform:none}}
 @media(max-width:750px){body[data-page="home"] .site-header{top:10px;width:calc(100% - 20px)}body[data-page="home"] .nav-container{padding:0 18px;height:62px}body[data-page="home"] .brand-logo{width:158px}body[data-page="home"] .nav-links{top:74px;border-radius:24px}body[data-page="home"] .hero-inner{width:calc(100% - 36px);padding-bottom:52px}body[data-page="home"] main>section.container{padding-top:64px}body[data-page="home"] .below-hero{padding-top:64px}}
+
+/* Editorial rest-of-page: same language as hero, whole homepage coherent. */
+body[data-page="home"] main{overflow-x:clip}
+body[data-page="home"] main>section.container{position:relative;padding-top:110px;padding-bottom:110px}
+body[data-page="home"] main>section.container::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1}
+body[data-page="home"] main>section.container:nth-of-type(2)::before{background:#f4f6fa}
+body[data-page="home"] main>section.container:nth-of-type(3)::before{background:#fff}
+body[data-page="home"] main>section.container:nth-of-type(4)::before{background:radial-gradient(760px 420px at 88% 8%,rgba(255,118,28,.28),transparent 60%),linear-gradient(160deg,#0c3156,#081d3b 70%)}
+body[data-page="home"] main>section.container:nth-of-type(5)::before{background:#f4f6fa}
+body[data-page="home"] main>section.container:nth-of-type(6)::before{background:#fff}
+body[data-page="home"] main>section.container:nth-of-type(7)::before{background:#f4f6fa}
+body[data-page="home"] .section-heading{align-items:end;border-top:1px solid rgba(16,33,62,.14);padding-top:34px;margin-bottom:48px}
+body[data-page="home"] .section-heading h2{font-weight:900}
+body[data-page="home"] .text-link{border:1.5px solid rgba(16,33,62,.25);border-radius:999px;padding:12px 20px;white-space:nowrap;transition:.2s}
+body[data-page="home"] .text-link:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+body[data-page="home"] main>section:nth-of-type(4) .section-heading{border-top-color:rgba(255,255,255,.22)}
+body[data-page="home"] main>section:nth-of-type(4) h2{color:#fff}
+body[data-page="home"] main>section:nth-of-type(4) .road-intro{color:#c8d5e4}
+body[data-page="home"] main>section:nth-of-type(4) .eyebrow{color:#ffb27a}
+/* Transport */
+body[data-page="home"] .transport-strip{gap:18px;margin-bottom:26px}
+body[data-page="home"] .transport-strip a{border:1px solid rgba(16,33,62,.08);box-shadow:0 18px 44px rgba(8,29,59,.08);overflow:hidden;padding:0 0 18px;text-align:center}
+body[data-page="home"] .transport-strip a:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(8,29,59,.16)}
+body[data-page="home"] .transport-strip img{width:100%;height:190px;object-fit:cover}
+body[data-page="home"] .feat-grid{gap:18px}
+body[data-page="home"] .feat-card{background:var(--navy);color:#fff;border:0;padding:30px;box-shadow:0 24px 54px rgba(8,29,59,.22)}
+body[data-page="home"] .feat-card small{color:#c8d5e4}
+body[data-page="home"] .feat-card em{color:#ffb27a;font-style:normal;font-weight:850}
+body[data-page="home"] .feat-card>span{color:var(--orange);font-size:1.5rem}
+/* Destinations */
+body[data-page="home"] .destination-grid{gap:22px}
+body[data-page="home"] .destination-card{border:0;box-shadow:0 22px 54px rgba(8,29,59,.12)}
+body[data-page="home"] .destination-card img{aspect-ratio:4/3.4}
+body[data-page="home"] .destination-card-body{padding:22px}
+body[data-page="home"] .destination-card-body small{text-transform:uppercase;letter-spacing:.22em;color:var(--orange-deep);font-size:.66rem}
+body[data-page="home"] .destination-card-body h3{font-size:1.35rem;letter-spacing:-.03em}
+/* Compare */
+body[data-page="home"] .road-panel{background:#fff;border:0;padding:36px;box-shadow:0 34px 80px rgba(0,0,0,.32);margin-bottom:24px}
+body[data-page="home"] .road-panel>strong{font-size:1.5rem;letter-spacing:-.03em;display:block}
+body[data-page="home"] .road-panel>small{display:block;margin:8px 0 22px;line-height:1.6}
+body[data-page="home"] .field{border-radius:18px}
+body[data-page="home"] .sort-chip{border-radius:999px;padding:11px 20px;font-weight:800}
+body[data-page="home"] .rs-card{border-radius:20px;box-shadow:0 16px 40px rgba(8,29,59,.12)}
+body[data-page="home"] .hub-near-list a{border-radius:18px}
+/* How */
+body[data-page="home"] .how-line{gap:22px}
+body[data-page="home"] .road-step a{background:#fff;border:1px solid rgba(16,33,62,.08);border-radius:28px;padding:34px;box-shadow:0 20px 50px rgba(8,29,59,.08);height:100%}
+body[data-page="home"] .road-num{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:3.4rem;color:var(--orange);line-height:1}
+body[data-page="home"] .road-step strong{font-size:1.3rem;letter-spacing:-.025em}
+/* About */
+body[data-page="home"] .why-grid{gap:22px}
+body[data-page="home"] .why-card{border:1px solid rgba(16,33,62,.08);padding:36px;box-shadow:none}
+body[data-page="home"] .why-card strong{font-size:1.35rem;letter-spacing:-.025em}
+body[data-page="home"] .why-icon{color:var(--orange);font-size:1.6rem}
+body[data-page="home"] .road-phases{gap:18px;margin-top:26px}
+body[data-page="home"] .road-phase{border-radius:24px;border:1px solid rgba(16,33,62,.12);padding:24px;background:#f4f6fa}
+body[data-page="home"] .road-phase.now{background:var(--navy);color:#fff;border-color:var(--navy)}
+body[data-page="home"] .road-phase.now small{color:#c8d5e4}
+/* Contact/footer/CTA */
+body[data-page="home"] .cta-wrap .road-panel{box-shadow:0 24px 60px rgba(8,29,59,.12)}
+body[data-page="home"] .useful-links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+body[data-page="home"] .useful-links a{border:1.5px solid rgba(16,33,62,.22);border-radius:999px;padding:12px 20px;font-weight:800}
+body[data-page="home"] .useful-links a:hover{background:var(--navy);color:#fff}
+body[data-page="home"] .cta-band{background:radial-gradient(640px 340px at 90% 0%,rgba(255,118,28,.4),transparent 60%),linear-gradient(140deg,#0c3156,#081d3b);padding:56px;box-shadow:0 34px 80px rgba(8,29,59,.3)}
+body[data-page="home"] .cta-band h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.04em;line-height:1.04}
+body[data-page="home"] .cta-band .primary-btn,body[data-page="home"] .road-panel .primary-btn{border-radius:999px;padding:16px 28px}
+body[data-page="home"] .footer{background:#06162e;padding:76px 0 34px}
+body[data-page="home"] .footer h4{text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;color:#ffb27a}
+body[data-page="home"] .footer-bottom{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+@media(max-width:750px){body[data-page="home"] main>section.container{padding-top:72px;padding-bottom:72px}body[data-page="home"] .road-panel,body[data-page="home"] .cta-band{padding:26px}body[data-page="home"] .section-heading{flex-direction:column;align-items:start}}
