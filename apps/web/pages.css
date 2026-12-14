@@ -1138,8 +1138,8 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 @media(max-width:640px){.trust6{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.trust6-card{transition:none}.trust6-card:hover{transform:none}}
 
-/* 07 Questions split: FAQ block + contact/report block at the end */
-body[data-page="home"] .faq-contact-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-body[data-page="home"] .faq-contact-split .faq-list{margin-bottom:0}
-body[data-page="home"] .faq-contact-split .road-panel{margin-bottom:0}
-@media(max-width:900px){body[data-page="home"] .faq-contact-split{grid-template-columns:1fr}}
+/* Contact block split: Report a wrong price | Contact */
+body[data-page="home"] .contact-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
+body[data-page="home"] .contact-col h3{margin:0 0 14px;font-size:1.15rem;letter-spacing:-.02em}
+body[data-page="home"] .contact-col .field{display:block;margin-bottom:14px}
+@media(max-width:900px){body[data-page="home"] .contact-cols{grid-template-columns:1fr}}
