@@ -931,7 +931,7 @@ body[data-page="home"] .ph-say{padding:13px}
 .arrival-grid{margin-top:64px;display:grid;gap:64px}
 .arrival-copy h2{margin:0;font-size:clamp(2.25rem,5vw,3.75rem);font-weight:650;line-height:1.05;letter-spacing:-.03em;color:var(--navy)}
 .arrival-copy h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;color:var(--orange)}
-.arrival-copy p{margin:32px 0 0;max-width:28rem;font-size:1.125rem;line-height:1.65;color:var(--muted)}
+.arrival-copy p{margin:32px 0 0;max-width:28rem;font-size:1.125rem;font-weight:500;line-height:1.65;color:#2b3a52}
 .arrival-cards{display:flex;flex-direction:column;gap:16px}
 .arr-card{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #f0ddc9;background:#fff;padding:24px;box-shadow:0 24px 48px -24px rgba(8,29,59,.25);transform:rotate(var(--rot)) translateX(var(--x));transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .2s}
 .arr-card.in{transform:rotate(0) translateX(0);animation:arrStraighten 1.2s cubic-bezier(.22,1,.36,1) var(--d) backwards}
