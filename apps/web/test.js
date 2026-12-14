@@ -263,7 +263,11 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   (function walk(d, rel) { for (const e of fsx.readdirSync(d, { withFileTypes: true })) {
     const p = rel ? rel + '/' + e.name : e.name;
     e.isDirectory() ? walk(path.join(d, e.name), p) : built.push(p); } })(tmpOut, '');
-  assert(JSON.stringify(built.sort()) === JSON.stringify([...STATIC_FILES].sort()), 'public build = whitelist exactly');
+  // The plan band ships a vendored basemap: tiles/<z>/<x>/<y>.png is allowed on top of
+  // the whitelist, and nothing else may appear in the build.
+  const builtNoTiles = built.filter(f => !/^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.png$/.test(f));
+  assert(built.length > builtNoTiles.length, 'public build carries the vendored tiles');
+  assert(JSON.stringify(builtNoTiles.sort()) === JSON.stringify([...STATIC_FILES].sort()), 'public build = whitelist exactly');
   fsx.rmSync(tmpOut, { recursive: true, force: true });
   const vercelFiles = ['vercel.json', 'api/index.js', 'vercel-build.js', 'package.json']
     .map(f => fsx.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
@@ -298,7 +302,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
       const lab = m.fareLabel.en;
       assert(/2 DH start/.test(lab) && /2 DH\/km/.test(lab) && /3 DH\/km/.test(lab), 'petit owner meter rates');
       assert(m.showLabel === true, 'petit shows the rate, not a computed fare');
-      assert(typeof m.source === 'object' && /checked locally/i.test(m.source.en) && /localement/i.test(m.source.fr), 'petit source neutral checked-locally EN and FR');
+      assert(typeof m.source === 'object' && /checked locally/i.test(m.source.en) && /v[ée]rification locale|localement/i.test(m.source.fr), 'petit source neutral checked-locally EN and FR');
     }
     else assert(!/\b\d+\s?DH\b/.test(m.detail.en + m.notverified.en), id + ' no invented fare figure');
   }
