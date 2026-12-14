@@ -674,10 +674,6 @@ body[data-page="home"] .phone-row{display:flex;justify-content:space-between;ali
 body[data-page="home"] .phone-row.best{background:#fff;color:var(--ink);border-color:#fff}
 body[data-page="home"] .phone-row b{color:var(--orange-deep)}
 body[data-page="home"] .phone-screen em{font-style:normal;color:#c8d5e4;font-size:.82rem;margin-top:4px}
-body[data-page="home"] .ticker{position:relative;border-top:1px solid rgba(255,255,255,.18);overflow:hidden;padding:14px 0;color:#dbe7f5;text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:800;white-space:nowrap}
-body[data-page="home"] .ticker-track{display:inline-flex;animation:mv-tick 28s linear infinite}
-@keyframes mv-tick{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){body[data-page="home"] .ticker-track{animation:none}}
 body[data-page="home"] main>section.container{padding-top:96px;padding-bottom:24px}
 body[data-page="home"] .below-hero{padding-top:96px}
 body[data-page="home"] .section-heading{align-items:end;margin-bottom:40px}
@@ -773,7 +769,7 @@ body[data-page="home"] .faq p{color:var(--muted);line-height:1.65;margin:12px 0 
 /* Hero phone animation + map lines */
 body[data-page="home"] .hero{position:relative}
 body[data-page="home"] .hero-map-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
-body[data-page="home"] .hero-inner,body[data-page="home"] .ticker{position:relative;z-index:1}
+body[data-page="home"] .hero-inner{position:relative;z-index:1}
 body[data-page="home"] .phone{padding:10px}
 body[data-page="home"] .phone-video{display:block;width:100%;aspect-ratio:396/704;object-fit:cover;border-radius:36px;background:#081d3b}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .phone-video{display:none}body[data-page="home"] .phone{background:url("assets/hero-phone.jpg") center/cover;aspect-ratio:396/704}}
@@ -925,6 +921,5 @@ body[data-page="home"] .ph-land,body[data-page="home"] .ph-step{padding:10px 12p
 body[data-page="home"] .ph-route{padding:11px 12px;font-size:.85rem}
 body[data-page="home"] .ph-row{padding:11px 12px}
 body[data-page="home"] .ph-say{padding:13px}
-body[data-page="home"] .ticker{padding:10px 0}
 @media(max-width:900px){body[data-page="home"] .hero{min-height:0}body[data-page="home"] .hero-inner{gap:26px;padding-top:100px;padding-bottom:30px}body[data-page="home"] .phone{justify-self:center}}
 @media(max-width:750px){body[data-page="home"] .hero-inner{padding-top:92px;padding-bottom:26px}body[data-page="home"] .hero h1{font-size:2.45rem}body[data-page="home"] .phone{width:min(232px,68vw)}body[data-page="home"] .phone-screen{min-height:438px}}
