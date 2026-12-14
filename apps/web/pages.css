@@ -769,3 +769,11 @@ body[data-page="home"] .faq-list{display:grid;gap:14px;margin-bottom:28px}
 body[data-page="home"] .faq{background:#f4f6fa;border:1px solid rgba(16,33,62,.1);border-radius:22px;padding:22px 26px}
 body[data-page="home"] .faq summary{font-weight:850;font-size:1.08rem;letter-spacing:-.02em;cursor:pointer}
 body[data-page="home"] .faq p{color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:760px}
+
+/* Hero phone animation + map lines */
+body[data-page="home"] .hero{position:relative}
+body[data-page="home"] .hero-map-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+body[data-page="home"] .hero-inner,body[data-page="home"] .ticker{position:relative;z-index:1}
+body[data-page="home"] .phone{padding:10px}
+body[data-page="home"] .phone-video{display:block;width:100%;aspect-ratio:396/704;object-fit:cover;border-radius:36px;background:#081d3b}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .phone-video{display:none}body[data-page="home"] .phone{background:url("assets/hero-phone.jpg") center/cover;aspect-ratio:396/704}}

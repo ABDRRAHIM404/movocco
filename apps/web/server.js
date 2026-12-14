@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 4173;
 const db = createDb();
 const auth = createAuth();
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'saved.html', 'transport.html', 'hubs.html', 'account.html',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
@@ -32,6 +32,7 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'assets/agadir.jpg', 'assets/agadir-hero.webp', 'assets/agadir-destinations.webp', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png', 'assets/map-agadir-area.webp', 'assets/step-1.webp', 'assets/step-2.webp', 'assets/step-3.webp', 'assets/step-3-m.webp', 'assets/step-2-m.webp', 'assets/step-1-m.webp',
   'assets/transport/alsa.jpg', 'assets/transport/amalway.jpg', 'assets/transport/petit.jpg', 'assets/transport/grand.jpg', 'assets/transport/app.jpg', 'assets/transport/guide.jpg', 'assets/transport/rental.jpg',
+  'assets/hero-phone.webm', 'assets/hero-phone.mp4', 'assets/hero-phone.jpg',
   'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
