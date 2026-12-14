@@ -322,6 +322,14 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     assert(!/<style[\s>]/.test(html), 'no inline <style> in ' + page);
     assert(!/\son(load|error)=/i.test(html), 'no inline on* handler in ' + page);
   }
+  // The header is deliberately lean: the bar is the four primary links, then the
+  // language switch, then the overflow panel. No heart, no My trips pill.
+  const chrome = require('fs').readFileSync(__dirname + '/app.js', 'utf8');
+  assert(!/class="nav-icon"/.test(chrome), 'header carries no heart nav-icon');
+  assert(!/data-i="myTrips"/.test(chrome), 'header carries no My trips pill');
+  const panel = (chrome.match(/<div class="more-panel">([\s\S]*?)<\/div>/) || [])[1] || '';
+  assert(panel.includes('href="account.html"') && panel.includes('href="saved.html"'), 'overflow panel holds account and saved');
+  assert((panel.match(/<a /g) || []).length === 2, 'overflow panel holds nothing else');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
