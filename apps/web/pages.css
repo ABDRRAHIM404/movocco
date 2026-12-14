@@ -758,3 +758,14 @@ body[data-page="home"] .footer{background:#06162e;padding:76px 0 34px}
 body[data-page="home"] .footer h4{text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;color:#ffb27a}
 body[data-page="home"] .footer-bottom{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
 @media(max-width:750px){body[data-page="home"] main>section.container{padding-top:72px;padding-bottom:72px}body[data-page="home"] .road-panel,body[data-page="home"] .cta-band{padding:26px}body[data-page="home"] .section-heading{flex-direction:column;align-items:start}}
+
+body[data-page="home"] main>section.container:nth-of-type(8)::before{background:#fff}
+body[data-page="home"] main>section.container:nth-of-type(9)::before{background:#f4f6fa}
+body[data-page="home"] .phrase-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+body[data-page="home"] .phrase{background:var(--navy);color:#fff;border-radius:999px;padding:14px 22px;display:inline-flex;gap:10px;align-items:baseline}
+body[data-page="home"] .phrase b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.15rem;color:#ffb27a}
+body[data-page="home"] .phrase small{color:#c8d5e4}
+body[data-page="home"] .faq-list{display:grid;gap:14px;margin-bottom:28px}
+body[data-page="home"] .faq{background:#f4f6fa;border:1px solid rgba(16,33,62,.1);border-radius:22px;padding:22px 26px}
+body[data-page="home"] .faq summary{font-weight:850;font-size:1.08rem;letter-spacing:-.02em;cursor:pointer}
+body[data-page="home"] .faq p{color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:760px}
