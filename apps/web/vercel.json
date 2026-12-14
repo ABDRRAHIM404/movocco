@@ -3,6 +3,13 @@
   "framework": null,
   "buildCommand": "node vercel-build.js",
   "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/results.html",
+      "destination": "/destinations.html",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

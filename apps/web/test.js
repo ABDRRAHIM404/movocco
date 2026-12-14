@@ -42,6 +42,11 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   r = await get('/vendor/maplibre-gl/maplibre-gl.css');
   assert(r.s === 200 && r.b.includes('maplibregl'), 'vendored css served');
   r = await get('/vendor/../server.js'); assert(r.s === 404, 'vendor traversal blocked');
+  // results.html is gone: old links land on the plan page, on the same journey.
+  const gone = await fetch(base + '/results.html?from=talborjt&to=souk', { redirect: 'manual' });
+  assert(gone.status === 302 && gone.headers.get('location') === '/destinations.html?from=talborjt&to=souk', 'results.html redirects to the plan page keeping the pair');
+  const goneBare = await fetch(base + '/results.html', { redirect: 'manual' });
+  assert(goneBare.status === 302 && goneBare.headers.get('location') === '/destinations.html', 'bare results.html redirects too');
   // Exactly the 10 verified ALSA stop pins, all with real coordinates.
   r = await get('/api/places');
   const places = JSON.parse(r.b);
@@ -68,7 +73,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appJs.includes('aria-label="Main navigation"'), 'nav aria label');
   assert(!index.includes('id="home-search"') && index.includes('id="roads3d"'), 'no plan-a-route card under hero; compare journeys intact');
   assert(appJs.includes('sameplace') && appJs.includes('class=\"empty\"'), 'designed empty state');
-  assert(appJs.includes('class=\"skel\"') && appJs.includes('prefers-reduced-motion'), 'skeleton feedback + reduced motion in JS');
+  assert(appJs.includes("setAttribute('aria-busy'") && appJs.includes('prefers-reduced-motion'), 'busy feedback + reduced motion in JS');
   assert(appJs.includes('role=\"button\"'), 'trip cards button semantics');
 
   // Step 9: live Supabase read path (stubbed fetch, no network, no real key).
@@ -130,7 +135,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appJs.includes('data-key=') && appJs.includes('getBoundingClientRect'), 'FLIP animated sorting hooks');
   assert(appJs.includes('setActive') && appJs.includes('translateX(${next > current'), 'slide direction by nav order');
   assert(appJs.includes("querySelectorAll('.stats b')"), 'hero number counters');
-  assert(appJs.includes('clearTimeout(_searchTimer)'), 'interruptible search (latest wins)');
+  assert(appJs.includes('_planSeq') && appJs.includes('if(seq!==_planSeq) return'), 'interruptible search (latest wins)');
   assert(appJs.includes("matchMedia('(prefers-reduced-motion: reduce)')"), 'JS reduced-motion check');
 
   // Step 10: auth + contributions/reports (stubbed Supabase, no real account).
@@ -217,7 +222,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appJs.includes("e.target.closest('#lang')"), 'account lang sync delegated');
   assert(appJs.includes("from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}"), 'hub plan from hub, no same-place');
   assert(appJs.includes('<h3><a href="destination.html?place=${encodeURIComponent(p.id)}">'), 'destination title opens place page');
-  assert(appJs.includes('class="dest-detail-link" href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}"'), 'see-how-to-get-there plans journey');
+  assert(appJs.includes('class="dest-detail-link" href="destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}"'), 'see-how-to-get-there plans journey');
   assert(appJs.includes('href="${gmap(a,b,s.mode)}" target="_blank"'), 'saved link opens Google Maps');
   assert(appJs.includes('sp.inert') && appJs.includes('up.inert'), 'hidden account panel inert');
   assert(accountHtml.includes('id="rplace"') && accountHtml.includes('id="rmode"') && !accountHtml.includes('id="rid"'), 'report place/mode selects, no raw UUID');
@@ -288,6 +293,8 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   m = await mock('/style.css'); assert(m.status === 200 && m.body.length > 100, 'handler static css');
   m = await mock('/vendor/maplibre-gl/maplibre-gl.js'); assert(m.status === 200, 'handler vendor js');
   m = await mock('/auth.js'); assert(m.status === 404, 'handler auth.js 404');
+  m = await mock('/results.html?from=talborjt&to=souk');
+  assert(m.status === 302 && m.headers.location === '/destinations.html?from=talborjt&to=souk', 'handler redirects the removed page and keeps the pair');
   m = await mock('/../server.js'); assert(m.status === 404, 'handler traversal 404');
 
   // Modes detail patch (Instinct): detail/confirm/notverified EN+FR, no invented fares.
@@ -362,8 +369,18 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   // search sits above the grid and each card plans the journey to that place.
   assert(appSrc.includes("navDestinations:'Plan your trip'") && appSrc.includes("navDestinations:'Planifier votre voyage'"), 'nav names the planning page in both languages');
   const destHtml = require('fs').readFileSync(__dirname + '/destinations.html', 'utf8');
-  assert(/<form[^>]+action="results\.html"/.test(destHtml) && destHtml.includes('id="from"') && destHtml.includes('id="to"'), 'destinations page carries the route search');
-  assert(appSrc.includes('results.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
+  assert(/<form[^>]+action="destinations\.html"/.test(destHtml) && destHtml.includes('id="from"') && destHtml.includes('id="to"'), 'the plan page carries the route search');
+  assert(appSrc.includes('destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
+  // The band lives on the plan page now, above the search, with the options inline under it.
+  assert(destHtml.includes('id="planband"') && destHtml.includes('id="bandmap"') && destHtml.includes('id="bandbar"') && destHtml.includes('id="bandnote"') && destHtml.includes('id="bandlive"'), 'plan page carries the band');
+  assert(destHtml.indexOf('id="planband"') < destHtml.indexOf('id="plan-form"'), 'the band sits above the search');
+  assert(destHtml.indexOf('id="plan-form"') < destHtml.indexOf('id="plan-results-wrap"'), 'the options sit under the search');
+  assert(destHtml.includes('vendor/maplibre-gl/maplibre-gl.js') && destHtml.includes('vendor/maplibre-gl/maplibre-gl.css') && /src="routes\.js\?v=/.test(destHtml), 'band loads the vendored map and the route geometry');
+  assert(!destHtml.includes('search-tabs') && !destHtml.includes('homeTabTransport'), 'the removed place and transport tabs are gone');
+  assert(appSrc.includes('bandUpdate(a,b)') && appSrc.includes('bandUpdate(pa,pb)'), 'the band follows every search and opens on the pair the form shows');
+  // The page is deleted on the owner's instruction, and nothing may point at it again.
+  assert(!served.has('results.html') && !require('fs').existsSync(__dirname + '/results.html'), 'results.html is gone');
+  assert(!appSrc.includes('results.html') && !destHtml.includes('results.html') && !require('fs').readFileSync(__dirname + '/saved.html', 'utf8').includes('results.html'), 'no page or script points at the removed page');
   assert(appSrc.includes('destination.html?place=${encodeURIComponent(p.id)}'), 'the place page stays reachable from the card');
   server.close();
   console.log('ALL TESTS PASS');

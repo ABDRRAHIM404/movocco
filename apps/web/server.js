@@ -24,7 +24,7 @@ const auth = createAuth();
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
-const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html', 'saved.html', 'transport.html', 'hubs.html', 'account.html',
+const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'saved.html', 'transport.html', 'hubs.html', 'account.html',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
@@ -180,6 +180,13 @@ async function handler(req, res) {
       return json(res, out.error ? 400 : 200, out);
     }
     return json(res, 404, { error: 'not found' });
+  }
+  // results.html was removed on the owner's instruction (14 Dec). Old links and bookmarks
+  // still land somewhere useful: the plan page, on the same journey when the pair is there.
+  if (p === '/results.html') {
+    res.setHeader('Location', '/destinations.html' + url.search);
+    res.writeHead(302);
+    return res.end();
   }
   const file = p === '/' ? 'index.html' : p.slice(1);
   // Vendored basemap tiles for the plan band: one folder, flat names, no traversal.

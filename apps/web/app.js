@@ -164,10 +164,7 @@ const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,
 const note=d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'';
 return{rows,note}}
 catch(e){const l=localRows(a,b);return{rows:l.rows,note:l.note}}}
-async function results(){const el=$('results');if(!el)return;const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){el.innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
-if($('map')&&window.maplibregl)drawMap(a,b);
-bandUpdate(a,b);const{rows,note}=await planData(a,b);
-(document.body.dataset.page==='journey'||document.body.dataset.page==='results')?renderRowsDemo(a,b,rows,note):renderRows(a,b,rows,note)}
+
 
 // Result rows in the demo's own .result-card markup, used on the demo-styled pages.
 function renderRowsDemo(a,b,rows,note,target){
@@ -186,15 +183,13 @@ function renderChrome(){
   document.querySelectorAll('[data-i-ph]').forEach(e=>{if(T[lang][e.dataset.iPh])e.placeholder=T[lang][e.dataset.iPh]});
   document.querySelectorAll('[data-i-alt]').forEach(e=>{if(T[lang][e.dataset.iAlt])e.alt=T[lang][e.dataset.iAlt]});
   document.title=T[lang].title;
-  const _pg=document.body.dataset.page;
-  if((_pg==='results'||_pg==='journey')&&T[lang].resH1)document.title=T[lang].resH1+' | Movocco';
   const md=document.querySelector('meta[name=description]'); if(md)md.content=T[lang].metadesc;
   if($('from')&&$('to')) options();
 }
 function renderTrips(){
   const el=$('trips'); if(!el) return;
   el.innerHTML=D.trips.map(t=>`<article class="card trip" data-from="${esc(t.from)}" data-to="${esc(t.to)}" tabindex="0" role="button" aria-label="${esc(t[lang])} — ${T[lang].tripgo}"><h3>${esc(t[lang])}</h3><p>${esc(t.note[lang])}</p></article>`).join('');
-  document.querySelectorAll('.trip').forEach(c=>{const go=()=>{if(!$('from')||!$('to'))return;$('from').value=c.dataset.from;$('to').value=c.dataset.to;results();$('plan')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  document.querySelectorAll('.trip').forEach(c=>{const go=()=>{if(!$('from')||!$('to'))return;$('from').value=c.dataset.from;$('to').value=c.dataset.to;planSearch();$('plan')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 }
 function renderModes(){
   const el=$('modes'); if(!el) return;
@@ -223,15 +218,9 @@ function renderDestination(){
   if(kindEl) kindEl.textContent=(T[lang]['kind'+p.kind]||p.kind).toUpperCase()+' · AGADIR · MOROCCO';
   el.innerHTML=`<h3>${esc(p[lang])}</h3><p class="src">${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><p class="src">${esc(T[lang].destDetailCoords)}: ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</p>`;
   const link=$('destplanlink');
-  if(link) link.href=`results.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
+  if(link) link.href=`destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
 }
-function applyQueryPair(){
-  const qs=new URLSearchParams(location.search);
-  const f=qs.get('from'), t=qs.get('to');
-  if(!f||!t||!$('from')||!$('to')) return false;
-  if(!place(f)||!place(t)) return false;
-  $('from').value=f; $('to').value=t; return true;
-}
+
 
 // Demo chrome: the demo's own header and footer markup, injected into #site-header / #site-footer.
 // Markup, classes and structure are the demo's; only data-i hooks are added so EN/FR keeps working.
@@ -251,7 +240,7 @@ function renderSiteChrome(){
   }
   const foot=$('site-footer');
   if(foot){
-    foot.innerHTML=`<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco"></a><p data-i="foot">${esc(T[lang].foot)}</p></div><div><h4 data-i="destAll">${esc(T[lang].destAll)}</h4><a href="destinations.html" data-i="navDestinations">${esc(T[lang].navDestinations)}</a><a href="transport.html" data-i="navTransport">${esc(T[lang].navTransport)}</a><a href="hubs.html" data-i="navHubs">${esc(T[lang].navHubs)}</a><a href="results.html" data-i="plan">${esc(T[lang].plan)}</a></div><div><h4 data-i="navSaved">${esc(T[lang].navSaved)}</h4><a href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a><a href="results.html?from=talborjt&to=taghazout" data-i="tripgo">${esc(T[lang].tripgo)}</a></div></div><div class="footer-bottom"><span>Movocco · <span data-i="agadirfirst">${esc(T[lang].agadirfirst)}</span></span><span data-i="honest">${esc(T[lang].honest)}</span></div></div></footer>`;
+    foot.innerHTML=`<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco"></a><p data-i="foot">${esc(T[lang].foot)}</p></div><div><h4 data-i="destAll">${esc(T[lang].destAll)}</h4><a href="destinations.html" data-i="navDestinations">${esc(T[lang].navDestinations)}</a><a href="transport.html" data-i="navTransport">${esc(T[lang].navTransport)}</a><a href="hubs.html" data-i="navHubs">${esc(T[lang].navHubs)}</a><a href="destinations.html" data-i="plan">${esc(T[lang].plan)}</a></div><div><h4 data-i="navSaved">${esc(T[lang].navSaved)}</h4><a href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a><a href="destinations.html?from=talborjt&to=taghazout" data-i="tripgo">${esc(T[lang].tripgo)}</a></div></div><div class="footer-bottom"><span>Movocco · <span data-i="agadirfirst">${esc(T[lang].agadirfirst)}</span></span><span data-i="honest">${esc(T[lang].honest)}</span></div></div></footer>`;
   }
 }
 
@@ -263,7 +252,7 @@ function renderDemoDestinations(){
   const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||String(p.stop).toLowerCase().includes(q));
   const empty=$('empty-destinations'); if(empty) empty.hidden=list.length>0;
   // Title opens the place page; 'See how to get there' plans the journey.
-  el.innerHTML=list.map(p=>`<article class="destination-card"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3><a href="destination.html?place=${encodeURIComponent(p.id)}">${esc(p[lang])} ↗</a></h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><a class="dest-detail-link" href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(T[lang].destOpen)}</a></div></article>`).join('');
+  el.innerHTML=list.map(p=>`<article class="destination-card"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3><a href="destination.html?place=${encodeURIComponent(p.id)}">${esc(p[lang])} ↗</a></h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><a class="dest-detail-link" href="destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(T[lang].destOpen)}</a></div></article>`).join('');
 }
 
 // Single place, in the demo's own destination markup. Only facts we hold: name, kind,
@@ -285,7 +274,7 @@ function renderDemoDestination(){
   if(tag) tag.textContent=T[lang].destDetailStop+': '+p.stop;
   if(desc) desc.textContent=T[lang].destDetailCoords+': '+p.lat.toFixed(4)+', '+p.lon.toFixed(4)+'.';
   if(hl) hl.innerHTML=`<span class="highlight">${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</span>`;
-  if(link) link.href=`results.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
+  if(link) link.href=`destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}`;
 }
 
 // Saved journeys live in this browser only; nothing leaves the device.
@@ -305,7 +294,7 @@ function renderDemoTransport(){
     return `<article class="result-card"><div class="result-top"><div class="result-type"><div><h3>${esc(name)}</h3></div></div><div class="result-price">${esc(fare)}</div></div><div class="result-meta"><span>${esc(p.note[lang])}</span></div></article>`;
   }).join('');
   const el=$('transport-guides'); if(!el) return;
-  el.innerHTML=D.modes.map(m=>`<article class="guide-card" id="mode-${esc(m.id)}"><span class="guide-emoji" aria-hidden="true">${m.icon}</span><div><h2>${esc(m[lang])}</h2><p><b>${esc(m.fareLabel[lang])}</b></p><p class="src">${esc(src(m.source))} ${esc(T[lang].checked)} ${esc(fmtDate(m.checked))}.</p><a href="results.html">${esc(T[lang].transLink)}</a></div></article>`).join('');
+  el.innerHTML=D.modes.map(m=>`<article class="guide-card" id="mode-${esc(m.id)}"><span class="guide-emoji" aria-hidden="true">${m.icon}</span><div><h2>${esc(m[lang])}</h2><p><b>${esc(m.fareLabel[lang])}</b></p><p class="src">${esc(src(m.source))} ${esc(T[lang].checked)} ${esc(fmtDate(m.checked))}.</p><a href="destinations.html">${esc(T[lang].transLink)}</a></div></article>`).join('');
 }
 
 // Saved page: each saved pair is re-planned so the price shown is today's, not a
@@ -325,7 +314,7 @@ async function renderSaved(){
     const price=row?(row.fare===null&&!row.showLabel?T[lang].unknown:(row.fareLabel&&typeof row.fareLabel==='object'?(row.fareLabel[lang]||row.fareLabel.en):row.fareLabel)):T[lang].savedGone;
     const rt=row?(typeof row.time==='string'?row.time:(row.time&&row.time[lang])||T[lang].timenotpub):'';
     const meta=row?`<span>◷ ${esc(rt)}</span>`:'';
-    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><a class="saved-open" href="results.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].tripgo)} →</a><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="${gmap(a,b,s.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`);
+    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><a class="saved-open" href="destinations.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].tripgo)} →</a><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="${gmap(a,b,s.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`);
   }
   list.innerHTML=cards.join('');
   list.querySelectorAll('.save-btn').forEach(btn=>{btn.onclick=()=>{toggleSaved(btn.dataset.from,btn.dataset.to,btn.dataset.mode);renderSaved()}});
@@ -341,7 +330,7 @@ function wireSaveButtons(){
   });
 }
 
-// Home page in the demo's own markup: the search panel goes to results.html, the
+// Home page in the demo's own markup: the search panel goes to destinations.html, the
 // strip to the transport guide, and the featured cards are our own places.
 function renderHome(){
   const dl=$('places');
@@ -368,7 +357,7 @@ function renderHome(){
       ev.preventDefault();
       const a=find(from.value), b=find(to.value);
       if(!a||!b||a===b){const el=$('toast');if(el){el.textContent=T[lang].homeNoMatch;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),3200)}return}
-      location.href=`results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`;
+      location.href=`destinations.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`;
     };
   }
   if($('map')){const ma=place('talborjt'), mb=place('souk'); if(ma&&mb) drawMap(ma,mb)}
@@ -405,7 +394,7 @@ function renderRoads(){
   const price=r=>r.fare===null?(r.priceText||T[lang].unknown):(r.fare===0?T[lang].free:r.fare+' DH');
   scene.innerHTML=`<div class="road-stage" id="road-stage">
 <div class="rs-origin"><span class="rs-dot" id="rs-hub-dot" aria-hidden="true"></span><span class="rs-ring" aria-hidden="true"></span><b>${esc(a[lang])}</b><small>${esc(snap)}</small></div>
-<ul class="rs-roads">${rows.map((r,i)=>`<li class="rs-road" style="--i:${i}"><span class="rs-link" aria-hidden="true"></span><a class="rs-card" href="results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="rs-icon" aria-hidden="true">${r.icon}</span><span class="rs-body"><span class="rs-name">${esc(r.name)}</span><strong class="rs-price">${esc(price(r))}</strong><span class="rs-src">${esc(src(mode(r.id).source).split('. ')[0].slice(0,96))}</span></span></a></li>`).join('')}</ul>
+<ul class="rs-roads">${rows.map((r,i)=>`<li class="rs-road" style="--i:${i}"><span class="rs-link" aria-hidden="true"></span><a class="rs-card" href="destinations.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="rs-icon" aria-hidden="true">${r.icon}</span><span class="rs-body"><span class="rs-name">${esc(r.name)}</span><strong class="rs-price">${esc(price(r))}</strong><span class="rs-src">${esc(src(mode(r.id).source).split('. ')[0].slice(0,96))}</span></span></a></li>`).join('')}</ul>
 <p class="rs-dest">${esc(T[lang].rsTo)} <b>${esc(b[lang])}</b></p></div>`;
   const stage=$('road-stage');
   if(stage){
@@ -551,13 +540,23 @@ const GEO_MAX_KM=25;
 // slide the first time, a cross-fade when a new pair replaces a list, and nothing at all when
 // the same pair is searched again.
 let _planKey='';
+// Only the newest search may paint: a slow answer for an older pair is dropped when a
+// newer one has already been asked for.
+let _planSeq=0;
 const reduced=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 async function renderPlanInline(a,b){
   const wrap=$('plan-results-wrap'), el=$('plan-results'), st=$('plan-status'), bar=$('plan-search');
   if(!wrap||!el) return;
+  bandUpdate(a,b);
   const key=a.id+'|'+b.id, first=wrap.hidden, same=!first&&key===_planKey;
   if(!same) _planKey=key;
+  // A new pair marks the region busy while the options load, so the search answers at once
+  // even before the rows land.
+  if(!same) el.setAttribute('aria-busy','true');
+  const seq=++_planSeq;
   const{rows,note}=await planData(a,b);
+  if(seq!==_planSeq) return;
+  el.removeAttribute('aria-busy');
   const barBox=bar?bar.getBoundingClientRect():null;
   const barTop=barBox?barBox.top+window.scrollY:0;
   const barOut=barBox?(barBox.bottom>window.innerHeight-24||barBox.top<0):false;
@@ -589,7 +588,11 @@ function renderPlanForm(){
   };
   setTimeout(()=>{
     const q=new URLSearchParams(location.search), f=place(q.get('from')), g=place(q.get('to'));
-    if(f&&g&&f!==g){a.value=f.id;b.value=g.id;renderPlanInline(f,g)}
+    if(f&&g&&f!==g){a.value=f.id;b.value=g.id;renderPlanInline(f,g);return}
+    // Nothing searched yet: the band opens on the pair the form already shows, pins in
+    // place and the prompt to pick a mode, so the map is never a dead panel on arrival.
+    const pa=place(a.value), pb=place(b.value);
+    if(pa&&pb&&pa!==pb) bandUpdate(pa,pb);
   },0);
   for(const pair of [['from-pick','from'],['to-pick','to']]){
     const b=$(pair[0]); if(b) b.onclick=()=>openMapPicker(pair[1]);
@@ -731,7 +734,7 @@ function renderHubs(){
     const chips=modes.map(m=>`<li class="hub-chip"><b>${esc(m[lang])}</b></li>`).join('');
     const services=modes.map(m=>`<li><b>${esc(m[lang])}</b><span class="src">${esc(srcOf(m.source))}</span></li>`).join('');
     const destsLine=h.dests?`<p class="hub-dests">${esc(srcOf(h.dests))}</p>`:'';
-    const plan=p?`<a class="hub-plan" href="results.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
+    const plan=p?`<a class="hub-plan" href="destinations.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
     const emoji=h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
     return `<article class="guide-card hub-card" id="hub-${esc(group)}-${esc(h.id)}" data-hub-card="${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}</div></article>`;
   };
@@ -764,18 +767,14 @@ function renderHubs(){
     if(next){e.preventDefault();select(next,true)}
   });
 }
-function render(){renderChrome();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();if($('from')&&$('to')&&$('results')){applyQueryPair();results()}}
+function render(){renderChrome();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}if($('results'))$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
+
 // On the plan page the options render in place, so the pair controls must not call the
 // results-page path: it writes into #results, which that page does not have.
 function planSearch(){
-  if($('plan-results')){
-    const w=$('plan-results-wrap'), a=place($('from').value), b=place($('to').value);
-    if(w&&!w.hidden&&a&&b&&a!==b) renderPlanInline(a,b);
-    return;
-  }
-  search();
+  const w=$('plan-results-wrap'), a=place($('from').value), b=place($('to').value);
+  if(w&&!w.hidden&&a&&b&&a!==b) renderPlanInline(a,b);
 }
 if($('go'))$('go').onclick=planSearch;if($('from'))$('from').onchange=planSearch;if($('to'))$('to').onchange=planSearch;
 if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;planSearch()};
@@ -1184,12 +1183,17 @@ function bandTime(a,b,key){
   return T[lang].bandWalkTime.replace('{m}',Math.round(km/4.5*60));
 }
 function bandBuildBar(){
-  const bar=$('bandbar'); if(!bar||BAND.built) return; BAND.built=true;
+  const bar=$('bandbar'); if(!bar) return;
+  // The chip fare is language-dependent, so the row is refilled on every update; the
+  // handlers are wired once, on the first build.
   bar.innerHTML=BAND.modes.map(m=>{
     const mm=mode(m.id)||{};
     return `<button type="button" class="modebtn" data-mode="${m.key}" aria-pressed="false">
 <span class="mbdot" aria-hidden="true" style="--c:${m.col}"></span>
 <span class="mbtxt"><b>${esc(mm[lang]||m.id)}</b><span class="mbfare">${esc(bandFare(m.key))}</span></span></button>`}).join('');
+  if(BAND.sel) bar.querySelectorAll('.modebtn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===BAND.sel)));
+  if(BAND.built) return;
+  BAND.built=true;
   bar.addEventListener('click',e=>{const b=e.target.closest('.modebtn');if(b)bandSelect(b.dataset.mode)});
   bar.addEventListener('keydown',e=>{
     const b=e.target.closest('.modebtn'); if(!b) return;
@@ -1325,6 +1329,10 @@ function bandUpdateImpl(a,b){
   if(!$('planband')) return;
   BAND.pair=[a,b];
   bandBuildBar();
+  const _fl=$('bandfloat'); if(_fl) _fl.textContent=T[lang].bandPick;
+  const _reg=$('bandmap'); if(_reg) _reg.setAttribute('aria-label',T[lang].bandAria);
+  const _grp=$('bandbar'); if(_grp) _grp.setAttribute('aria-label',T[lang].bandKicker);
+  const _rst=$('bandreset'); if(_rst) _rst.textContent=T[lang].bandReset;
   bandMapInit(a,b);
   if(BAND.map)_bandPins.forEach(m=>m.remove()); _bandPins=[];
   bandPins();
