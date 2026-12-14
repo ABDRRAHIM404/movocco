@@ -1087,10 +1087,10 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 .dest5{background:#fff;color:#0a2547;padding:36px 0 32px;overflow:hidden}
 .dest5-inner{max-width:1280px;margin:0 auto;padding:0 24px}
 .dest5-label{display:flex;justify-content:space-between;gap:16px;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6b82;border-top:1px solid rgba(10,37,71,.14);padding-top:16px}
-.dest5-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:18px 0 22px}
+.dest5-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:18px 0 22px}
 .dest5-head h2{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em;font-weight:650;color:#0a2547;max-width:680px;margin:0}
 .dest5-head h2 em{font-style:normal;color:#f2762e}
-.dest5-head p{color:#43536b;font-size:.95rem;line-height:1.55;max-width:320px;margin:0}
+.dest5-head p{display:block;color:#2b3a52;font-size:1rem;font-weight:500;line-height:1.55;max-width:560px;margin:0}
 .dest5-marquee{overflow:hidden}
 .dest5-track{display:flex;gap:16px;width:max-content;padding:0 24px;animation:dest5scroll 55s linear infinite}
 .dest5-marquee:hover .dest5-track{animation-play-state:paused}
