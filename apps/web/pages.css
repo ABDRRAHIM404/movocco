@@ -232,3 +232,24 @@ textarea.acc-field{min-height:110px;resize:vertical}
 .lg-arrow{display:inline-block;transform:rotate(var(--a));color:var(--orange);font-size:.8rem}
 .lg-dist{color:#6b7c92;font-weight:700}
 @media (max-width:750px){.hubmap-legend{font-size:.72rem;gap:6px 12px}}
+
+/* Homepage roadmap (replaces Agadir map section): demo navy/orange only. */
+.road-intro{color:var(--muted);max-width:640px;line-height:1.55}
+.road-line{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.road-line::before{content:"";position:absolute;left:4%;right:4%;top:26px;border-top:3px dashed rgba(255,122,26,.55)}
+.road-step{position:relative}
+.road-step a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+.road-step a:hover,.road-step a:focus-visible{transform:translateY(-3px);border-color:var(--orange);outline:none}
+.road-num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy,#081d3b);color:#fff;font-weight:900;font-size:1.2rem;border:4px solid var(--orange);margin-bottom:14px;position:relative;z-index:1}
+.road-step strong{display:block;font-size:1.15rem;margin-bottom:6px}
+.road-step small{display:block;color:var(--muted);line-height:1.5;min-height:3em}
+.road-step em{display:block;margin-top:12px;color:var(--orange);font-style:normal;font-weight:850}
+.road-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.road-phase{border-radius:18px;padding:20px;background:rgba(8,29,59,.05);border:1px solid var(--line)}
+.road-phase.now{background:var(--navy,#081d3b);color:#fff}
+.road-phase span{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:900;color:var(--orange);margin-bottom:6px}
+.road-phase strong{display:block;font-size:1.35rem}
+.road-phase small{color:inherit;opacity:.82;line-height:1.45}
+@media(max-width:900px){.road-line,.road-phases{grid-template-columns:repeat(2,1fr)}.road-line::before{display:none}}
+@media(max-width:560px){.road-line,.road-phases{grid-template-columns:1fr}.road-step small{min-height:0}}
+@media(prefers-reduced-motion:reduce){.road-step a{transition:none}.road-step a:hover{transform:none}}
