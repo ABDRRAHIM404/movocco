@@ -1021,7 +1021,7 @@ body[data-page="home"] .below-hero{padding-top:48px}
 @media(min-width:1024px){
  .how-sec{padding:56px 0 64px}
  .how-grid{gap:48px}
- .how-step{min-height:52vh;padding:28px 0 28px 48px}
+ .how-step{min-height:104vh;padding:28px 0 28px 48px}
  .how-sticky{top:96px;height:calc(100vh - 120px)}
 }
 body[data-page="home"] .cta-wrap{padding-bottom:56px}
@@ -1047,6 +1047,6 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 /* How-it-works phone stays locked through last step (owner 2026-12-14): sticky wrapper was viewport-tall, so its bottom hit the grid end and pushed the phone up during "Move with confidence". Wrapper now fits the phone, last step gets scroll room. */
 @media(min-width:1024px){
  .how-sticky{height:auto;align-self:start;top:max(96px,calc((100vh - 560px)/2))}
- .how-step:last-child{min-height:68vh}
+ .how-step:last-child{min-height:136vh}
  .how-grid{padding-bottom:6vh}
 }
