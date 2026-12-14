@@ -393,3 +393,20 @@ body[data-page=home] .photo-credits a{text-decoration:underline}
 
 body[data-page=home] .destination-card{flex-direction:column;overflow:hidden}
 body[data-page=home] .destination-card img{width:100%;aspect-ratio:640/420;object-fit:cover}
+
+/* In-place options under the search bar on the plan page. The region sits below the bar, so
+   revealing it cannot move the bar; the reveal is a fade with a small slide, and the cards
+   arrive just after it rather than all at once. */
+.plan-results-wrap{margin-top:6px}
+.plan-results{scroll-margin-top:88px}
+.plan-results:focus{outline:none}
+.plan-results.plan-in{animation:planIn 260ms cubic-bezier(.22,.61,.36,1) both}
+.plan-results.plan-fade{animation:planFade 150ms ease-out both}
+.plan-results.plan-in .result-card{animation:cardIn 240ms cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.plan-results.plan-fade .result-card{animation:cardFade 200ms ease-out both;animation-delay:calc(var(--i,0) * 18ms)}
+@keyframes planIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes planFade{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cardFade{from{opacity:0}to{opacity:1}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.plan-results.plan-in,.plan-results.plan-fade{animation:none}.plan-results.plan-in .result-card,.plan-results.plan-fade .result-card{animation:none}}
