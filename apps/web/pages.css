@@ -1177,3 +1177,38 @@ body[data-page="destinations"] .destination-card-body small{color:var(--orange-d
 body[data-page="destinations"] .dest-detail-link{margin-top:auto;padding-top:10px;font-weight:850;color:var(--orange-deep);font-size:.88rem}
 @media(max-width:900px){body[data-page="destinations"] .destination-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.plan-hero-inner{padding:34px 0 30px}.plan-places{padding:32px 0 40px}body[data-page="destinations"] .destination-grid{grid-template-columns:1fr}}
+
+/* Plan page function steps like How it works, no phone (owner 14 Dec) */
+.plan-flow{background:#f6f1e9;padding:48px 0 56px}
+.plan-flow-head h2{margin:0 0 8px;font-size:clamp(2rem,4.6vw,3.4rem);font-weight:650;line-height:1.05;letter-spacing:-.03em;color:#0a2547}
+.plan-flow-grid{display:grid;grid-template-columns:220px 1fr;gap:56px;align-items:start;margin-top:28px}
+.plan-flow-nav{position:sticky;top:110px;display:grid;gap:6px;padding-left:22px}
+.plan-flow-progress{position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(10,37,71,.12)}
+.plan-flow-progress i{display:block;width:100%;height:33.333%;background:#ff761c;transition:height .5s ease}
+.plan-flow-nav a{position:relative;display:flex;gap:12px;align-items:baseline;padding:14px 12px;border-radius:14px;color:#7a6f5e;text-decoration:none;font-weight:750;transition:background .3s,color .3s}
+.plan-flow-nav a b{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;color:#c2510a}
+.plan-flow-nav a.active{background:#fff;color:#0a2547;box-shadow:0 12px 30px rgba(10,37,71,.10)}
+.plan-flow-nav a::before{content:"";position:absolute;left:-28px;top:50%;width:14px;height:14px;border-radius:50%;border:2px solid #c9bfae;background:#f6f1e9;transform:translateY(-50%);transition:background .3s,border-color .3s}
+.plan-flow-nav a.active::before{background:#ff761c;border-color:#ff761c}
+.plan-steps{list-style:none;margin:0;padding:0;min-width:0}
+.plan-step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:36px 0;opacity:.32;transition:opacity .5s ease;scroll-margin-top:90px}
+.plan-step.active{opacity:1}
+.plan-step:last-child{min-height:100vh}
+.plan-stepnum{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.28em;color:#c2510a}
+.plan-step h3{margin:12px 0 0;font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:650;letter-spacing:-.025em;color:#0a2547}
+.plan-step-b{margin:14px 0 22px;max-width:30rem;font-size:1.05rem;line-height:1.6;color:#4a4234;font-weight:500}
+body[data-page="destinations"] .plan-step .plan-search{padding:0}
+body[data-page="destinations"] .plan-step .plan-form{box-shadow:0 18px 45px rgba(10,37,71,.14)}
+body[data-page="destinations"] .plan-step .plan-results-wrap{padding:0}
+.plan-guide{background:#fff;border-radius:22px;padding:22px;box-shadow:0 18px 45px rgba(10,37,71,.10);display:grid;gap:12px}
+.plan-guide h4{margin:0;font-size:1.35rem;color:#0a2547;letter-spacing:-.02em}
+.plan-guide-row{display:flex;gap:12px;align-items:flex-start;background:#f8f9fc;border:1px solid #e3eaf3;border-radius:14px;padding:13px 14px;font-weight:650;color:#0a2547}
+.plan-guide-row span:first-child{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#ff761c;color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:900}
+.plan-guide-say{background:#0a2547;color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}
+.plan-guide-say small{color:#ffb27a;text-transform:uppercase;letter-spacing:.2em;font-size:.65rem;font-weight:850}
+.plan-guide-say em{font-style:normal;color:#c8d5e4}
+.plan-guide-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
+.plan-guide-links a{color:#c2510a;font-weight:850;text-decoration:none}
+.plan-places{margin-top:0}
+@media(max-width:900px){.plan-flow-grid{grid-template-columns:1fr;gap:18px}.plan-flow-nav{top:74px;z-index:5;display:flex;padding:10px;background:rgba(246,241,233,.94);backdrop-filter:blur(8px);border-radius:16px}.plan-flow-progress{display:none}.plan-flow-nav a{flex:1;justify-content:center;padding:10px 6px;font-size:.82rem}.plan-flow-nav a::before{display:none}.plan-step{min-height:0;padding:34px 0}.plan-step:last-child{min-height:70vh}}
+@media(prefers-reduced-motion:reduce){.plan-step,.plan-flow-progress i,.plan-flow-nav a{transition:none}.plan-step{opacity:1}}
