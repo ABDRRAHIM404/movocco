@@ -429,3 +429,16 @@ body[data-page=home] .transport-strip a span{padding:12px 8px 2px}
    place name needs instead of fighting four buttons for it. */
 .plan-search .plan-helpers{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
 .plan-search #plan-form button[type=submit]{margin-left:auto}
+
+/* Destinations photo cards balanced like transport (user 14 Dec): 4 grid, mobile 2/1. */
+body[data-page=home] .destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+body[data-page=home] .destination-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:18px;box-shadow:var(--shadow);min-width:0;transition:transform .18s ease,border-color .18s ease}
+body[data-page=home] .destination-card:hover,body[data-page=home] .destination-card:focus-visible{transform:translateY(-3px);border-color:var(--orange);outline:none}
+body[data-page=home] .destination-card img{width:100%;height:190px;aspect-ratio:16/10;object-fit:cover;display:block}
+body[data-page=home] .destination-card-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;flex:1}
+body[data-page=home] .destination-card-body small{color:var(--orange-deep);font-weight:850;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+body[data-page=home] .destination-card-body h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+@media(max-width:900px){body[data-page=home] .destination-grid{grid-template-columns:repeat(2,1fr)}body[data-page=home] .destination-card img{height:170px}}
+@media(max-width:480px){body[data-page=home] .destination-grid{grid-template-columns:1fr}body[data-page=home] .destination-card img{height:200px}}
+@media(prefers-reduced-motion:reduce){body[data-page=home] .destination-card{transition:none}body[data-page=home] .destination-card:hover{transform:none}}
