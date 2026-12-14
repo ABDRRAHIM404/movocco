@@ -54,3 +54,14 @@
 .destinations-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .destinations-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071c39df,#071c3999);z-index:1}
 .destinations-hero>.container{position:relative;z-index:2}
+/* Hubs page: a guide card carrying a short list of services. Structure only, in the
+   demo's own card vocabulary, so nothing about the visual language changes. */
+.hub-kind{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:.68rem;font-weight:850;color:var(--orange);margin-bottom:6px}
+.hub-leaves{font-size:.9rem;margin:14px 0 8px}
+.hub-services{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.hub-services li{border-top:1px solid var(--line);padding-top:10px;font-size:.9rem}
+.hub-services li .src{display:block;margin-top:4px;font-size:.76rem;color:var(--muted)}
+.hub-status{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--orange);background:rgba(255,122,26,.08);font-size:.82rem;font-weight:700;line-height:1.35}
+.hub-dests{margin:10px 0 0;font-size:.86rem;line-height:1.45}
+.hub-sources{margin:12px 0 0;font-size:.74rem;color:var(--muted);line-height:1.4}
+.hub-alt{margin-top:2px;font-size:.74rem}

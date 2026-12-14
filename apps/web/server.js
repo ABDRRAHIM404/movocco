@@ -24,7 +24,7 @@ const auth = createAuth();
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
-const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html', 'saved.html', 'transport.html',
+const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html', 'saved.html', 'transport.html', 'hubs.html',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
