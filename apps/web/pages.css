@@ -584,7 +584,7 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
 /* ── How it works: one ticket strip, perforated into three stubs ─────────── */
 .strip{list-style:none;margin:18px 0 0;padding:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(21,40,75,.06)}
 .strip>li{display:block}
-.stub{display:grid;grid-template-columns:88px minmax(170px,280px) 1fr;align-items:stretch;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;position:relative;transition:background .18s ease,box-shadow .18s ease}
+.stub{display:grid;grid-template-columns:88px minmax(170px,280px) 1fr;align-items:start;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;position:relative;transition:background .18s ease,box-shadow .18s ease}
 .stub:hover{background:#fbfcfe}
 .stub:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
 .stub[aria-pressed="true"]{background:#fffaf5;box-shadow:inset 3px 0 0 var(--orange)}
@@ -592,8 +592,9 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
 .stub-txt{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:16px 18px 16px 0}
 .stub-t{font-size:1.06rem;font-weight:800;letter-spacing:-.012em;line-height:1.25}
 .stub-l{font-size:.87rem;color:var(--muted);line-height:1.45}
-.stub-art{display:block;min-width:0;position:relative;background:#eef2f8;aspect-ratio:2432/580}
-.stub-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;max-width:100%}
+.stub-art{display:block;min-width:0;position:relative;align-self:start;background:#fff;aspect-ratio:var(--ar,4.1931);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:12px 14px 12px 0}
+.stub-art img,.stub-art picture{display:block;width:100%;height:100%}
+.stub-art img{object-fit:contain;object-position:center}
 .strip>li+li{border-top:1px dashed #c9d5e3}
 .strip>li+li:before,.strip>li+li:after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--page);border:1px solid var(--line);z-index:2}
 .strip>li+li:before{left:-12px}
@@ -603,8 +604,7 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .stub{grid-template-columns:58px 1fr;grid-template-areas:"n txt" "art art"}
   .stub-n{grid-area:n;font-size:1.9rem;align-items:flex-start;padding:14px 0 0}
   .stub-txt{grid-area:txt;padding:14px 14px 12px 0}
-  .stub-art{grid-area:art;aspect-ratio:4/3}
-  .stub-art img{object-position:left center}
+  .stub-art{grid-area:art;aspect-ratio:var(--arm,1.27);margin:2px 0 12px}
 }
 /* ── The five ways, as tickets ────────────────────────────────────────────── */
 .ways-h{margin:20px 0 2px;font-size:1.16rem;letter-spacing:-.02em}
