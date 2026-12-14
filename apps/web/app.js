@@ -266,7 +266,7 @@ function renderHome(){
   if(dl) dl.innerHTML=D.places.map(p=>`<option value="${esc(p[lang])}">`).join('');
   const strip=$('home-strip');
   if(strip){
-    const items=[['mode-alsa','🚌','alsa'],['mode-amalway','🚋','amalway'],['mode-petit','🚕','petit'],['mode-grand','🚕','grand'],['mode-airport','✈️','airport']];
+    const items=[['mode-alsa','🚌','alsa'],['mode-amalway','🚊','amalway'],['mode-petit','🚕','petit'],['mode-grand','🚐','grand'],['mode-airport','🚍','airport']];
     strip.innerHTML=items.map(([id,emoji,key])=>{
       const m=D.modes.find(x=>x.id===key);
       return `<a href="transport.html#${id}"><span aria-hidden="true">${emoji}</span>${esc(m?m[lang]:key)}</a>`;
@@ -325,7 +325,7 @@ function renderHubs(){
         }).join(' · ')}</p>`
       : '';
     const plan=p?`<a href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(T[lang].hubPlan)} →</a>`:'';
-    const emoji=h.kind==='airport'?'✈️':h.kind==='tramEnd'?'🚋':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚋');
+    const emoji=h.kind==='airport'?'✈️':h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
     return `<article class="guide-card" id="hub-${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<p class="src">${esc(h.note[lang]||h.note.en)}</p>${stopLine}${coordLine}${destsLine}<h3 class="hub-leaves">${esc(T[lang].hubLeaves)}</h3><ul class="hub-services">${services}</ul>${srcsLine}${plan}</div></article>`;
   }).join('');
 }
