@@ -1,39 +1,18 @@
-# Movocco — HTML + CSS practice version
+# Movocco — Agadir HTML/CSS stop-to-stop interface
 
-This project deliberately contains **no JavaScript**.
+This static site uses only HTML and CSS. Open `index.html` in a browser. Map links and OpenStreetMap embeds require an internet connection.
 
-## Getting started
-1. Unzip the project.
-2. Open the folder in VS Code.
-3. Open `index.html` in your browser (or with the Live Server extension).
-4. Click the navigation links to explore.
+## What's included
+- A tourist-facing origin and destination search form, with native stop-name suggestions.
+- Five ALSA lines: L-AE, L2, L3, L5, L42, with **376 ordered stops** in outbound and return directions, sourced from the user's `Movocco_Agadir_ALSA_Research.xlsx`.
+- Collapsible bus-stop lists; users choose a line and direction before the lists appear.
+- Three on-demand, real stop-sequence examples from the dataset in `journey.html` (opened through specific links).
+- Taxi fare illustration (2 MAD start + 2 MAD/km day; 3 MAD start + 3 MAD/km night), with hypothetical 3 km and 5 km examples.
+- Three provided taxi hubs and OpenStreetMap links.
 
-## Files
-- `index.html` — Homepage + native HTML search form.
-- `results.html` — Fixed demo transport results.
-- `journey.html` — Route steps; anchor links jump to each route.
-- `destinations.html` — Places in Agadir.
-- `destination.html` — Individual places using anchor sections.
-- `transport.html` — Transport type guides.
-- `saved.html` — Saved-journey placeholder (persistence requires programming).
-- `styles.css` — The **only CSS file** for every page.
-- `assets/` — Local logo and photo files.
+## Critical HTML/CSS limitation
+The search form is an interface, not an automatic journey engine. Without JavaScript or a backend, HTML/CSS cannot read submitted origin/destination parameters to calculate, filter and rank all matching itineraries. Therefore `results.html` intentionally does **not** show unrelated ALSA routes as search results. It shows a helpful no-match state instead.
 
-## What works without JavaScript?
-- Navigation between HTML pages.
-- Dropdown form controls.
-- Route links and page anchors.
-- Responsive mobile menu using HTML `<details>`.
-- CSS hover effects and responsive layouts.
+Stop lists and coordinates originate from research and should be independently reviewed before public release; copying publicly available data does not itself establish republication rights. Do not label uncertain fares or coordinates as officially confirmed. The five bus line published fare summaries are not necessarily per-stop segment prices.
 
-## Limitations
-The search form opens `results.html`, but can't filter results based on the selected places without JavaScript or server code. The sample routes and prices are **illustrative, not verified**. The Saved page is a static placeholder. Do not present demo prices as real transport information.
-
-## Easy edits
-- Change colors at the top of `styles.css` (`:root`).
-- Replace `assets/logo-dark.png` to change the header logo.
-- Change homepage heading in `index.html`.
-- Change route cards in `results.html` and corresponding sections in `journey.html`.
-- Replace `assets/agadir.jpg` with your own local photos or add new images to `assets/`.
-
-The city focus is Agadir only.
+No backend, GPS route engine, live departures, sign-in, or active data capture is implemented.
