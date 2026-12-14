@@ -17,6 +17,8 @@ sources:{
  frommers:{name:"Frommer's",kind:{en:"travel guide",fr:"guide de voyage"}},
  falktime:{name:"FalkTime",kind:{en:"third-party blog",fr:"blog tiers"}}
 },
+// The airport is a normal place (planner/destinations), not a highlighted hub:
+// its shuttle is just a bus, and petit/grand taxis serve it equally.
 // Every station carries the source and date it came from. Coordinates only where a source gives
 // them; where a source leaves the kind of taxi ambiguous, the card says reported, not confirmed.
 hubs:[
@@ -25,10 +27,6 @@ hubs:[
   coords:{lat:30.4165,lon:-9.5663,src:{en:"the owner's dataset, 13 Dec 2026",fr:"les données du propriétaire, 13 déc. 2026"},alt:{en:"FalkTime (blog, 7 Oct 2018) gives 30.416031, -9.565975, about 60 m away.",fr:"FalkTime (blog, 7 oct. 2018) donne 30,416031, -9,565975, à environ 60 m."}},
   dests:{en:"Grand taxis leave here for Inezgane. TrajetMaroc lists that run at 7–8 DH per seat; we do not publish it as a fare.",fr:"Les grands taxis partent d'ici vers Inezgane. TrajetMaroc indique 7–8 DH par place ; nous ne le publions pas comme tarif."},
   srcs:[{s:"owner",date:{en:"13 Dec 2026",fr:"13 déc. 2026"}},{s:"trajetmaroc",date:{en:"reviewed 21 Oct 2026",fr:"revue le 21 oct. 2026"}},{s:"falktime",date:{en:"7 Oct 2018",fr:"7 oct. 2018"}},{s:"frommers",date:{en:"consulted 14 Dec 2026",fr:"consulté le 14 déc. 2026"}}]},
- {id:"airport",place:"airport",kind:"airport",services:["airport","petit","grand"],
-  note:{en:"The airport shuttle L-AE ends at the P.E. Vallée des oiseaux interchange, in the city beside Bank Al-Maghrib, and calls at Inezgane and the tourist sector on the way.",fr:"La navette L-AE termine au pôle d'échange Vallée des oiseaux, dans la ville à côté de Bank Al-Maghrib, et dessert Inezgane et le secteur touristique en route."},
-  coords:{lat:30.3310,lon:-9.4104,src:{en:"the owner's dataset, 13 Dec 2026",fr:"les données du propriétaire, 13 déc. 2026"},alt:{en:"FalkTime (blog, 7 Oct 2018) gives 30.330558, -9.410526.",fr:"FalkTime (blog, 7 oct. 2018) donne 30,330558, -9,410526."}},
-  srcs:[{s:"owner",date:{en:"13 Dec 2026",fr:"13 déc. 2026"}},{s:"falktime",date:{en:"7 Oct 2018",fr:"7 oct. 2018"}}]},
  {id:"talborjt",place:"talborjt",kind:"centre",services:["alsa","petit","walk"],
   note:{en:"The centre, where most trips start. Every journey on this site is planned from here. The Talborjt taxi rank is a few streets away and has its own card below.",fr:"Le centre, d'où partent la plupart des trajets. Chaque trajet de ce site est planifié depuis ici. La station de taxis de Talborjt est à quelques rues ; elle a sa propre carte plus bas."},
   coords:{lat:30.4175,lon:-9.6000,src:{en:"a district point from the owner's dataset, 13 Dec 2026 — not a station entrance",fr:"un point de quartier des données du propriétaire, 13 déc. 2026 — pas une entrée de station"}},

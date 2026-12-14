@@ -350,6 +350,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(hubsHtml.includes('id="hubs-map"'), 'hubs page carries the map above the grid');
   assert(appSrc.includes('hub-chips') && appSrc.includes('hub-sources-d'), 'hub cards show price chips and a sources disclosure');
   assert(appSrc.includes('goHub'), 'a hub pin jumps to its card');
+  assert(!appSrc.includes('✈') && !require('fs').readFileSync(__dirname + '/data.js', 'utf8').includes('kind:"airport"'), 'airport is a normal place, no highlighted hub card or plane icon');
   // The nav calls destinations.html "Plan your trip", and that page plans: the route
   // search sits above the grid and each card plans the journey to that place.
   assert(appSrc.includes("navDestinations:'Plan your trip'") && appSrc.includes("navDestinations:'Planifier votre voyage'"), 'nav names the planning page in both languages');

@@ -739,7 +739,7 @@ function renderHubs(){
         }).join(' · ')}</p>`
       : '';
     const plan=p?`<a class="hub-plan" href="results.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
-    const emoji=h.kind==='airport'?'✈️':h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
+    const emoji=h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
     const behind=`<p class="src hub-note">${esc(h.note[lang]||h.note.en)}</p>${stopLine}${coordLine}<h3 class="hub-leaves">${esc(T[lang].hubLeaves)}</h3><ul class="hub-services">${services}</ul>${destsLine}${srcsLine}`;
     return `<article class="guide-card hub-card" id="hub-${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}<details class="hub-sources-d"><summary>${esc(T[lang].hubSources)}</summary><div class="hub-src-body">${behind}</div></details></div></article>`;
   }).join('');
