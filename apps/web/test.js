@@ -66,7 +66,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(!/https?:\/\/(?!tile\.openstreetmap\.org)/.test(css), 'no external CSS origins');
   // The home page is now the demo's markup: header and footer come from app.js.
   assert(appJs.includes('aria-label="Main navigation"'), 'nav aria label');
-  assert(index.includes('id="home-search"') && index.includes('action="results.html"'), 'demo search panel submits to results');
+  assert(!index.includes('id="home-search"') && index.includes('id="roads3d"'), 'no plan-a-route card under hero; compare journeys intact');
   assert(appJs.includes('sameplace') && appJs.includes('class=\"empty\"'), 'designed empty state');
   assert(appJs.includes('class=\"skel\"') && appJs.includes('prefers-reduced-motion'), 'skeleton feedback + reduced motion in JS');
   assert(appJs.includes('role=\"button\"'), 'trip cards button semantics');

@@ -377,3 +377,9 @@ body[data-page=home] .useful-links{display:flex;flex-wrap:wrap;gap:10px;margin-t
 body[data-page=home] .useful-links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.88rem}
 body[data-page=home] .useful-links a:hover{border-color:var(--orange);color:var(--orange-deep)}
 body[data-page=home] .below-hero .transport-strip{margin-bottom:18px}
+
+/* No plan-a-route card under hero (user, 14 Dec): tighten hero/below spacing. */
+body[data-page=home] .hero{min-height:0}
+body[data-page=home] .hero-inner{padding-bottom:64px}
+body[data-page=home] .below-hero{padding-top:56px}
+@media(max-width:750px){body[data-page=home] .hero{min-height:0}body[data-page=home] .hero-inner{padding-bottom:48px}body[data-page=home] .below-hero{padding-top:40px}}
