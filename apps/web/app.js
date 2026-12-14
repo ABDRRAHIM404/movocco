@@ -71,7 +71,7 @@ function stillMapHtml(pins,el,opt){
   // city stations stays readable.
   const placed=[];const dyOf=[];const ROWS=[0,-30,30,-60,60];
   pins.forEach((p,i)=>{const q=stillPos(win,p);
-    let k=0;for(const o of placed){if(Math.abs(o.x-q.x)<16&&Math.abs(o.y-q.y)<9)k++}
+    let k=0;for(const o of placed){if(Math.abs(o.x-q.x)<16&&Math.abs(o.y+(o.dy||0)-q.y)<9)k++}
     const dy=q.out?0:(ROWS[k]||0);
     placed.push({x:q.x,y:q.y,dy});dyOf[i]=dy});
   const marks=pins.map((p,i)=>{
