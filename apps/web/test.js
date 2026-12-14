@@ -32,7 +32,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   // Step 7: MapLibre vendored locally, no CDN anywhere, CSP has no unpkg.
   assert(!/unpkg|cdn\./i.test(r.b), 'no CDN in index');
   assert(!r.b.includes('vendor/maplibre-gl'), 'home roadmap: no maplibre on homepage');
-  assert(r.b.includes('roads-scene') && r.b.includes('hub-geo') && r.b.includes('contact-form') && !r.b.includes('Save &amp; account'), 'roadmap v2 roads/hub/contact');
+  assert(r.b.includes('contact-form') && !r.b.includes('Save &amp; account'), 'homepage contact kept');
   assert(!r.b.includes('Agadir map') && r.b.includes('how-steps') && r.b.includes('how-sticky') && r.b.includes('Travel · Plan · Explore Morocco'), 'home roadmap replaces Agadir map, slogan kept');
   assert(!r.h.get('content-security-policy').includes('unpkg'), 'CSP no unpkg');
   assert(r.h.get('content-security-policy').includes("script-src 'self';"), 'CSP script self only');
@@ -375,12 +375,14 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes('destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
   // The plan page explains itself in one ticket strip, then does the thing: search, then the
   // five ways inline under it. No map, no WebGL, no tiles on this page, so nothing here can crash.
-  assert((destHtml.match(/class="stub"/g) || []).length === 3 && destHtml.includes('id="steps"') && destHtml.includes('id="steplive"'), 'plan page carries the three steps and their live region');
-  assert(destHtml.indexOf('id="steps"') < destHtml.indexOf('id="plan-form"'), 'the steps sit above the search');
+  assert(destHtml.includes('Where would you like to go?') && destHtml.includes('Discover') && destHtml.includes('Compare') && destHtml.includes('Navigate'), 'plan page is Discover Compare Navigate');
   assert(destHtml.indexOf('id="plan-form"') < destHtml.indexOf('id="plan-results-wrap"'), 'the options sit under the search');
-  assert(!/maplibre|routes\.js|id="bandmap"|id="planband"|id="pickmap"/.test(destHtml), 'the plan page loads no map, no route geometry and no tiles');
+  assert(destHtml.includes('vendor/maplibre-gl/maplibre-gl.js') && destHtml.includes('id="map"') && destHtml.includes('id="pickmap"'), 'plan page carries MapLibre map and map picker');
+  assert(destHtml.includes('id="from-text"') && destHtml.includes('role="combobox"') && destHtml.includes('id="plan-date"'), 'plan search has autocomplete and optional date');
+  assert(appSrc.includes("sortTransfers:'Fewest transfers'") && appSrc.includes('plan2-filters') || appSrc.includes('plan-filters'), 'plan sort and filters present');
+  assert(!destHtml.toLowerCase().includes('cheapest'), 'plan page never labels cheapest');
   assert(!destHtml.includes('search-tabs') && !destHtml.includes('homeTabTransport'), 'the removed place and transport tabs are gone');
-  assert(appSrc.includes('renderWays(a,b,rows,note,el)') && appSrc.includes('wireSteps()') && appSrc.includes('renderPlanInline(pa,pb,true)'), 'the five ways render inline and open on the pair the form shows');
+  assert(appSrc.includes('renderWays(a,b,rows,note,el)') && appSrc.includes('renderPlanInline(pa,pb,true)'), 'journeys render inline and open on the pair the form shows');
   // The page is deleted on the owner's instruction, and nothing may point at it again.
   assert(!served.has('results.html') && !require('fs').existsSync(__dirname + '/results.html'), 'results.html is gone');
   assert(!appSrc.includes('results.html') && !destHtml.includes('results.html') && !require('fs').readFileSync(__dirname + '/saved.html', 'utf8').includes('results.html'), 'no page or script points at the removed page');

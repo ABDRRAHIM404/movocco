@@ -1,21 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Pick where you are going in Agadir and see every way to get there, with prices."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css?v=20261214h54"><link rel="stylesheet" href="pages.css?v=20261214h91"><title>Plan your trip | Movocco</title></head><body data-page="destinations"><div id="site-header"></div>
-<main class="page-main plan-page">
-<section class="plan-hero"><svg class="plan-map-lines" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><path d="M-40 420 C240 350 380 460 640 360 S1080 190 1500 280" stroke="rgba(255,118,28,.55)" stroke-width="3" stroke-dasharray="10 12"/><path d="M-40 120 C300 190 540 60 840 150 S1240 240 1500 110" stroke="rgba(125,190,255,.4)" stroke-width="2.5"/><path d="M240 540 C360 340 560 380 740 240 S1060 60 1260 -40" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 10"/></g><g fill="#ff761c"><circle cx="640" cy="360" r="7"/><circle cx="1080" cy="240" r="7"/></g></svg>
-<div class="container plan-hero-inner"><p class="plan-label"><span>01</span> / <span data-i="planKicker">Plan your trip</span></p><h1 data-i="destH1">Find the best way to your <em>destination.</em></h1><p class="plan-lead" data-i="destIntro">Pick where you are going and see every way to get there, with prices.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Find your way around Morocco. Compare transport options, discover local boarding points and explore Morocco with confidence."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css?v=20261214h54"><link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css"><link rel="stylesheet" href="pages.css?v=20261214h92"><title>Plan my trip | Movocco</title></head><body data-page="destinations"><div id="site-header"></div>
+<main class="page-main plan2">
+<section class="plan2-hero"><svg class="plan-map-lines" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><path d="M-40 420 C240 350 380 460 640 360 S1080 190 1500 280" stroke="rgba(255,118,28,.55)" stroke-width="3" stroke-dasharray="10 12"/><path d="M-40 120 C300 190 540 60 840 150 S1240 240 1500 110" stroke="rgba(125,190,255,.4)" stroke-width="2.5"/><path d="M240 540 C360 340 560 380 740 240 S1060 60 1260 -40" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 10"/></g><g fill="#ff761c"><circle cx="640" cy="360" r="7"/><circle cx="1080" cy="240" r="7"/></g></svg>
+<div class="container plan2-hero-in"><p class="plan-label"><span>01</span> / <span data-i="planKicker">Plan your trip</span></p><h1 data-i="plan2H1">Where would you like to go?</h1><p class="plan-lead" data-i="plan2Intro">Find your way around Morocco. Compare transport options, discover local boarding points and explore Morocco with confidence.</p>
+<p class="plan2-flow" aria-hidden="true"><span data-i="plan2Discover">Discover</span><i>→</i><span data-i="plan2Compare">Compare</span><i>→</i><span data-i="plan2Navigate">Navigate</span></p></div></section>
+<section class="plan2-searchwrap"><div class="container">
+<form class="plan2-search" id="plan-form" action="destinations.html" autocomplete="off">
+<input type="hidden" id="from" name="from" value="talborjt"><input type="hidden" id="to" name="to" value="souk">
+<div class="plan2-field"><label for="from-text" data-i="from">From</label><input id="from-text" type="text" role="combobox" aria-expanded="false" aria-controls="from-list" aria-autocomplete="list" placeholder="Souk, Marina, airport…" data-i-ph="searchph"><div class="plan2-suggest" id="from-list" role="listbox" hidden></div><span id="from-note" class="field-note" hidden></span></div>
+<button type="button" id="swap" class="swap-btn plan2-swap" aria-label="Swap start and destination">⇄</button>
+<div class="plan2-field"><label for="to-text" data-i="to">To</label><input id="to-text" type="text" role="combobox" aria-expanded="false" aria-controls="to-list" aria-autocomplete="list" placeholder="Souk, Marina, airport…" data-i-ph="searchph"><div class="plan2-suggest" id="to-list" role="listbox" hidden></div><span id="to-note" class="field-note" hidden></span></div>
+<div class="plan2-field plan2-date"><label for="plan-date" data-i="plan2Date">Date (optional)</label><input id="plan-date" type="date"></div>
+<button class="primary-btn plan2-go" type="submit" data-i="homeSearch">⌕ Search routes →</button>
+<div class="plan2-helpers"><button type="button" id="plan-geo" class="geo-btn" data-i="geoBtn">Use my location</button><button type="button" class="geo-btn" data-pick="from" data-i="plan2PickFrom">Pick start on map</button><button type="button" class="geo-btn" data-pick="to" data-i="plan2PickTo">Pick destination on map</button></div>
+<p id="plan-msg" class="plan-msg" role="status" hidden></p>
+</form></div></section>
+<section class="plan2-sec" id="plan-compare"><div class="container">
+<p class="plan-label dark"><span>02</span> / <span data-i="plan2Compare">Compare</span></p>
+<div class="plan2-head"><h2 data-i="plan2CompareH">Compare every option</h2><p data-i="plan2CompareB">Price, time, transfers and walking — side by side. Unknown prices stay unknown.</p></div>
+<div id="plan-results-wrap" hidden>
+<div class="sort-row" role="group" aria-label="Sort by"></div>
+<div class="plan2-filters" id="plan-filters" role="group" aria-label="Transport filters"></div>
+<div id="plan-results" class="plan-results" tabindex="-1"></div>
+<p id="plan-status" class="sr-only" role="status" aria-live="polite"></p>
+</div></div></section>
+<section class="plan2-sec plan2-light" id="plan-navigate"><div class="container">
+<p class="plan-label dark"><span>03</span> / <span data-i="plan2Navigate">Navigate</span></p>
+<div class="plan2-head"><h2 data-i="plan2NavH">Understand your journey</h2><p data-i="plan2NavB">Where to start, where to board, what to pay and where to get off.</p></div>
+<div class="plan2-navgrid">
+<div id="plan-guide" class="plan-guide plan2-guide" aria-live="polite"></div>
+<div class="plan2-mapbox"><div id="map" aria-label="Journey map"></div><p class="src" data-i="plan2MapNote">Map: OpenStreetMap. The dashed line joins the two places — it is not the road route.</p></div>
+</div>
+<div class="plan2-support">
+<article class="plan2-card"><h3 data-i="plan2Nearby">Nearby stations</h3><div id="plan-nearby"></div><a href="hubs.html" data-i="planGuideHubs">See boarding points →</a></article>
+<article class="plan2-card"><h3 data-i="plan2TransportInfo">Transport information</h3><p data-i="plan2TransportB">Bus, Trambus, taxis, walking and ride apps — how each one works in Agadir.</p><a href="transport.html" data-i="sec2Link">Transport guide →</a></article>
+<article class="plan2-card"><h3 data-i="plan2Checked">Prices checked</h3><div id="plan-sources"></div><p class="src" data-i="honest">Prices can change — confirm before you travel.</p></article>
+</div>
+<div class="road-panel" id="contact-report"><strong data-i="contactT">Contact &amp; report a wrong price</strong><small data-i="contactB">Seen a different fare, or something wrong? Tell us what you saw and where.</small>
+<form id="contact-form" novalidate><div class="road-controls"><label class="field"><small data-i="contactKind">Type</small><select id="contact-kind"><option value="fare-change" data-i="contactWrong">Wrong price</option><option value="correction" data-i="contactMsg">Contact / correction</option></select></label>
+<label class="field"><small data-i="contactEmail">Your email (optional)</small><input id="contact-email" type="email" autocomplete="email" placeholder="you@example.com"></label></div>
+<label class="field"><small data-i="contactWhat">What did you see? Where?</small><textarea id="contact-msg" rows="3" maxlength="2000" required></textarea></label>
+<p class="formerr" id="contact-err" role="alert" hidden></p><button class="primary-btn" type="submit" data-i="contactSend">Send for review</button>
+<p class="src"><span data-i="contactNote">Sending needs a free account.</span> <a href="account.html" data-i="contactAccount">Account →</a></p></form></div>
 </div></section>
-<section class="plan-flow"><div class="container">
-<div class="plan-flow-head"><p class="plan-label dark"><span>01–03</span> / <span data-i="howKicker">How it works</span></p><h2 data-i="howH2">Three steps, then go</h2></div>
-<div class="plan-flow-grid">
-<nav class="plan-flow-nav" aria-label="Steps"><span class="plan-flow-progress" aria-hidden="true"><i></i></span>
-<a href="#plan-step-search" data-plan-nav="0" class="active"><b>01</b><span data-i="how1T">Tell us where</span></a>
-<a href="#plan-step-compare" data-plan-nav="1"><b>02</b><span data-i="how2T">Compare every option</span></a>
-<a href="#plan-step-guide" data-plan-nav="2"><b>03</b><span data-i="how3T">Move with confidence</span></a></nav>
-<ol class="plan-steps">
-<li class="plan-step active" id="plan-step-search" data-plan-step="0"><span class="plan-stepnum">01</span><h3 data-i="how1T">Tell us where</h3><p class="plan-step-b" data-i="how1B">Search by landmark, beach or neighbourhood — no exact address needed.</p><section class="plan-search" id="plan-search"><form class="inline-search plan-form" id="plan-form" action="destinations.html"><label class="plan-field"><span class="plan-lab" data-i="from">From</span><select id="from" name="from"></select><span id="from-note" class="field-note" hidden></span></label><button type="button" id="swap" class="swap-btn" aria-label="Swap start and destination">⇄</button><label class="plan-field"><span class="plan-lab" data-i="to">To</span><select id="to" name="to"></select><span id="to-note" class="field-note" hidden></span></label><button class="primary-btn plan-go" type="submit" data-i="homeSearch">⌕ Search routes →</button><div class="plan-helpers"><button type="button" id="plan-geo" class="geo-btn" data-i="geoBtn">Use my location</button></div><p id="plan-msg" class="plan-msg" role="status" hidden></p></form></section>
-</li>
-<li class="plan-step" id="plan-step-compare" data-plan-step="1"><span class="plan-stepnum">02</span><h3 data-i="how2T">Compare every option</h3><p class="plan-step-b" data-i="how2B">Time, price, comfort and simplicity, side by side — sort them your way.</p><div class="plan-results-wrap" id="plan-results-wrap" hidden><div class="sort-row" role="group" aria-label="Sort by"></div><p class="src" data-i="hint">Fastest first — or sort by price, closest or comfort.</p><div id="plan-results" class="plan-results" tabindex="-1"></div><p id="plan-status" class="sr-only" role="status" aria-live="polite"></p></div></li>
-<li class="plan-step" id="plan-step-guide" data-plan-step="2"><span class="plan-stepnum">03</span><h3 data-i="how3T">Move with confidence</h3><p class="plan-step-b" data-i="how3B">Step-by-step guidance: where to stand, what to say, what to pay.</p><div id="plan-guide" class="plan-guide" aria-live="polite"></div><div class="plan-guide-links"><a href="hubs.html" data-i="planGuideHubs">See boarding points →</a><a href="transport.html" data-i="sec2Link">Transport guide →</a></div></li>
-</ol></div></div></section>
-<section class="plan-places"><div class="container"><p class="plan-label dark"><span>04</span> / <span data-i="destAll">All destinations</span></p><div class="plan-places-head"><h2 data-i="bandLead">Pick a destination and see every way there and what it costs.</h2><label class="filter-search">⌕ <input id="destination-search" type="search" placeholder="Search places" aria-label="Search destinations" data-i-ph="destSearchPh"></label></div><div id="all-destinations" class="destination-grid large"></div><p id="empty-destinations" class="empty-state" hidden data-i="destEmpty">No place matches that search</p></div></section>
+<section class="plan-places"><div class="container">
+<p class="plan-label dark"><span>04</span> / <span data-i="destAll">All destinations</span></p>
+<div class="plan-places-head"><h2 data-i="bandLead">Pick a destination and see every way there and what it costs.</h2>
+<label class="filter-search">⌕ <input id="destination-search" type="search" placeholder="Search places" aria-label="Search destinations" data-i-ph="destSearchPh"></label></div>
+<div id="all-destinations" class="destination-grid large"></div>
+<p id="empty-destinations" class="empty-state" hidden data-i="destEmpty">No place matches that search</p>
+</div></section>
 </main><div id="site-footer"></div>
-<script src="data.js?v=20261214h44"></script><script src="app.js?v=20261214h90"></script></body></html>
+<div class="pickmap" id="pickmap" hidden role="dialog" aria-modal="true" aria-labelledby="pickmap-title"><div class="pickmap-panel"><h2 id="pickmap-title">Pick a stop on the map</h2><p class="pickmap-hint" id="pickmap-hint"></p><div class="pickmap-canvas" id="pickmap-canvas"></div><p class="pickmap-out" id="pickmap-out" role="status"></p><div class="pickmap-actions"><button type="button" class="primary-btn" id="pickmap-ok" disabled>Use this stop</button><button type="button" class="geo-btn" id="pickmap-cancel">Cancel</button></div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="vendor/maplibre-gl/maplibre-gl.js"></script><script src="data.js?v=20261214h44"></script><script src="app.js?v=20261214h92"></script></body></html>
