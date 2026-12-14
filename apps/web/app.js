@@ -617,36 +617,13 @@ function renderContact(){
 // Hubs map: every hub we hold coordinates for, on the live map where WebGL exists and
 // on the bundled still map where it does not. A station outside the city window keeps a
 // marker on the frame, pointing the way it really lies, so no hub goes missing.
-function hubsWithCoords(){return D.hubs.map(h=>{
+function hbAll(){const list=D.hubs.slice();if(!list.some(h=>h.id==='airport'))list.push({id:'airport',place:'airport',kind:'airport',services:['airport','petit','grand'],note:{en:'Agadir Al Massira Airport. The airport bus, petit taxis and grand taxis all serve it — pick the one that fits your trip.',fr:"Aéroport Agadir Al Massira. Le bus de l'aéroport, les petits taxis et les grands taxis le desservent — choisissez celui qui va bien pour votre trajet."},coords:{lat:30.3310,lon:-9.4104},dests:{en:'Agadir city centre by airport bus L-AE, or by taxi.',fr:"Centre d'Agadir en bus aéroport L-AE, ou en taxi."},srcs:[{s:'owner',date:{en:'14 Dec 2026',fr:'14 déc. 2026'}}]});return list}
+function hbCats(h){const c=[];if(h.services.some(s=>['alsa','amalway'].includes(s)))c.push('bus');if(h.services.includes('petit'))c.push('petit');if(h.services.includes('grand'))c.push('grand');if(h.id==='gare')c.push('intercity');if(h.id==='airport')c.push('airport');return c}
+const HB_ICON={bus:'🚌',petit:'🚕',grand:'🚐',intercity:'🧳',railway:'🚆',airport:'✈️'};
+function hubsWithCoords(){return hbAll().filter(h=>typeof hbCat==='undefined'||hbCat==='all'||hbCats(h).includes(hbCat)).map(h=>{
   const c=h.coords||(h.lat!==undefined?{lat:h.lat,lon:h.lon}:null);if(!c)return null;
   const p=h.place?place(h.place):null;
-  return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en)};}).filter(Boolean)}
-let _hubsMap=null;
-// Hubs grouped by transport type; every type gets a tab, even when empty.
-// A hub serving several types appears under each; airport shuttle counts as bus.
-const HUB_GROUPS=[
-  ['bus',['alsa','airport'],{en:'Bus',fr:'Bus'}],
-  ['amalway',['amalway'],{en:'Amalway Trambus',fr:'Trambus Amalway'}],
-  ['petit',['petit'],{en:'Petit taxi',fr:'Petit taxi'}],
-  ['grand',['grand'],{en:'Grand taxi',fr:'Grand taxi'}],
-  ['touristic',['touristic'],{en:'Transport touristic',fr:'Transport touristique'}],
-  ['rental',['rental'],{en:'Location / rented cars',fr:'Location de voitures'}],
-  ['app',['app'],{en:'inDrive / Uber apps',fr:'Applications inDrive / Uber'}]];
-let _hubTab='bus';
-function goHub(id){
-  // Pin jump: switch to the first transport tab holding this hub first.
-  const hub=D.hubs.find(h=>h.id===id);
-  const group=hub&&HUB_GROUPS.find(([,services])=>hub.services.some(s=>services.includes(s)));
-  if(group&&group[0]!==_hubTab){_hubTab=group[0];renderHubs()}
-  const card=document.querySelector(`[data-hub-card="${id}"]`);if(!card)return;
-  document.querySelectorAll('.guide-card.is-current').forEach(c=>c.classList.remove('is-current'));
-  document.querySelectorAll('.smpin.is-current,.hubpin.is-current').forEach(c=>c.classList.remove('is-current'));
-  document.querySelectorAll(`[data-hub="${id}"]`).forEach(b=>b.classList.add('is-current'));
-  card.classList.add('is-current');
-  card.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'});
-  if(!card.hasAttribute('tabindex'))card.setAttribute('tabindex','-1');
-  card.focus({preventScroll:true});
-}
+  return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en),icon:HB_ICON[hbCats(h)[0]]||'📍'};}).filter(Boolean)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');
   if(b&&b.tagName!=='ARTICLE'){e.preventDefault();goHub(b.dataset.hub)}});
 function initHubsMap(){
@@ -684,7 +661,7 @@ function initHubsMap(){
           b.style.setProperty('--a',q.deg.toFixed(0)+'deg');
           b.style.setProperty('--dy',dy+'px');
           const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-          const s=document.createElement('b');s.textContent=p.label;
+          const s=document.createElement('b');s.textContent=(p.icon?p.icon+' ':'')+p.label;
           b.append(i,s);
           const anchor=q.out?'center':(q.x>78?'right':q.x<22?'left':'center');
           new maplibregl.Marker({element:b,anchor:anchor}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
@@ -900,61 +877,74 @@ function openMapPicker(which){
     close();
   };
 }
+
+const HB_UI={
+en:{kicker:'Discover · Locate · Navigate',h1:'Find your way to the right place.',intro:'Discover bus stations, taxi stands, transport terminals and important travel points across Morocco. Know where to go before starting your journey.',searchPh:'Search a station, city or destination…',allCities:'All cities',allProviders:'All transport',sortName:'Sort: name',sortDist:'Sort: distance',sortCat:'Sort: type',mapK:'01 / Map',mapH:'Where the hubs are',mapNote:'Tap a pin to open its card. No pin means we do not have a checked place on the map for it yet.',nearK:'02 / Nearby',nearH:'Hubs near you',geo:'⌖ Use my location',nearAsk:'Waiting for location…',nearNone:'Location unavailable. Search or pick a city instead.',nearHint:'Use your location to see the closest hubs first, with distance.',featK:'03 / Important hubs',featH:'Start with these',browseK:'04 / All hubs',browseH:'Agadir and Souss-Massa',repK:'05 / Help us keep it right',repH:'Wrong address? Missing station?',repB:'Tell us what changed. A person checks every message before anything is published.',repWrong:'Wrong information',repMissing:'Suggest a missing hub',repClosed:'Closed or moved station',repPh:'Which station? What did you see?',repSend:'Send for review',planBtn:'Plan my trip →',guideBtn:'Transport guide →',destBtn:'Destinations →',all:'All',bus:'City bus',petit:'Petit taxi',grand:'Grand taxi',intercity:'Intercity bus',railway:'Railway',airport:'Airport',empty:'No hub matches. Try another word or type.',emptyRail:'No railway station is listed for Agadir and Souss-Massa here yet. For other cities, check ONCF before you travel.',details:'Hub details',basic:'Place',services:'Transport here',dests:'Destinations',boarding:'Where to wait',facilities:'Facilities',facUnknown:'Not listed here — check on site.',facNone:'Reported without basic facilities.',checked:'Checked',coords:'Place on map',noCoords:'No checked map place yet — ask locally before you go.',plan:'Plan a trip from here →',guide:'Transport guide →',dirs:'Directions →',onMap:'See on map',away:'km away',status:'Good to know',short:'Please write at least 10 characters.',sent:'Sent for review. Thank you!',needAccount:'Please sign in first (free account), then send again.',account:'Account →',boardBus:'Wait at the signed stop or station entrance, check the line number before you board, and pay the driver or at the station.',boardPetit:'Wait at the rank, or hail an orange petit taxi in the street. Check the meter starts.',boardGrand:'Find the car for your destination, ask shared or private, and fix the seat price before you board. Shared cars leave when full.',boardInter:'Buy your ticket at the station, arrive early, and keep your luggage tag.',boardAirport:'Follow the signs for the airport bus and taxis outside arrivals. Fix a taxi price before you ride, or take the L-AE bus.',boardRail:'Check your train and platform on the station board before you board.'},
+fr:{kicker:'Découvrir · Trouver · Aller',h1:'Trouvez le bon endroit.',intro:'Découvrez les gares routières, stations de taxis et grands points de transport au Maroc. Sachez où aller avant de commencer votre trajet.',searchPh:'Chercher une station, une ville ou une destination…',allCities:'Toutes les villes',allProviders:'Tous les transports',sortName:'Trier : nom',sortDist:'Trier : distance',sortCat:'Trier : type',mapK:'01 / Carte',mapH:'Où sont les stations',mapNote:"Touchez un point pour ouvrir sa carte. Pas de point = nous n'avons pas encore d'endroit vérifié sur la carte.",nearK:'02 / Près de vous',nearH:'Stations près de vous',geo:'⌖ Utiliser ma position',nearAsk:"En attente de la position…",nearNone:'Position indisponible. Cherchez ou choisissez une ville.',nearHint:'Utilisez votre position pour voir les stations les plus proches, avec la distance.',featK:'03 / Stations importantes',featH:'Commencez par celles-ci',browseK:'04 / Toutes les stations',browseH:'Agadir et Souss-Massa',repK:'05 / Aidez-nous',repH:'Adresse fausse ? Station manquante ?',repB:'Dites-nous ce qui a changé. Une personne vérifie chaque message avant de publier.',repWrong:'Information fausse',repMissing:'Proposer une station',repClosed:'Station fermée ou déplacée',repPh:'Quelle station ? Qu’avez-vous vu ?',repSend:'Envoyer',planBtn:'Planifier mon trajet →',guideBtn:'Guide des transports →',destBtn:'Destinations →',all:'Tout',bus:'Bus de ville',petit:'Petit taxi',grand:'Grand taxi',intercity:'Bus entre villes',railway:'Train',airport:'Aéroport',empty:'Aucune station. Essayez un autre mot ou un autre type.',emptyRail:"Aucune gare de train n'est listée ici pour Agadir et Souss-Massa pour l’instant. Pour les autres villes, vérifiez l’ONCF avant de voyager.",details:'Détails de la station',basic:'Lieu',services:'Transports ici',dests:'Destinations',boarding:'Où attendre',facilities:'Services sur place',facUnknown:'Pas listé ici — vérifiez sur place.',facNone:'Signalée sans services de base.',checked:'Vérifié le',coords:'Endroit sur la carte',noCoords:"Pas encore d'endroit vérifié sur la carte — demandez sur place avant d'y aller.",plan:'Planifier un trajet d’ici →',guide:'Guide des transports →',dirs:'Itinéraire →',onMap:'Voir sur la carte',away:'km',status:'Bon à savoir',short:'Écrivez au moins 10 lettres.',sent:'Envoyé. Merci !',needAccount:"Connectez-vous d'abord (compte gratuit), puis envoyez encore.",account:'Compte →',boardBus:"Attendez à l'arrêt ou à l'entrée de la station, vérifiez le numéro de ligne avant de monter, et payez le chauffeur ou à la station.",boardPetit:"Attendez à la station, ou arrêtez un petit taxi orange dans la rue. Vérifiez que le compteur démarre.",boardGrand:'Trouvez la voiture pour votre destination, demandez partagé ou privé, et fixez le prix par place avant de monter. Les voitures partagées partent pleines.',boardInter:'Achetez votre ticket à la station, arrivez en avance, et gardez votre étiquette bagage.',boardAirport:"Suivez les panneaux pour le bus de l'aéroport et les taxis à la sortie. Fixez le prix du taxi avant de monter, ou prenez le bus L-AE.",boardRail:'Vérifiez votre train et votre quai sur le tableau de la station avant de monter.'}};
+let hbCat='all',hbGeo=null;
+function hbCity(h){return {inezgane:'Inezgane','ait-melloul':'Aït Melloul',belfaa:'Belfaa',elhajeb:'El Hajeb · Tikiouine',airport:'Agadir Al Massira'}[h.id]||'Agadir'}
+function hbName(h){const p=h.place?place(h.place):null;return p?p[lang]:(h[lang]||h.en)}
+function hbClean(t){if(!t)return'';const s=typeof t==='string'?t:(t[lang]||t.en||'');return s.split(/(?<=[.!?])\s+/).filter(x=>!/TrajetMaroc|le360|Frommer|ArrivalGuides|Agadir Expat|blog|operator|opérateur|coordinates|coordonnées|we hold|nous n'avons|nous ne|do not publish|ne le publions|indicative|indicatif|source/i.test(x)).join(' ')}
+function hbDist(h){return hbGeo&&h.coords?kmBetween(hbGeo,h.coords):null}
 function renderHubs(){
   const el=$('hub-grid'); if(!el) return;
-  // Local, so this page reads both a plain string source and a per-language one.
-  const srcOf=v=>typeof v==='string'?v:(v&&(v[lang]||v.en))||'';
-  const warn=h=>h.status&&/removed|unsignposted|temporary|without|closed|closure|suspend|ferm|supprim|provisoire|interrompu/i.test(srcOf(h.status));
-  const card=(h,group)=>{
-    const p=h.place?place(h.place):null;
-    const name=p?p[lang]:(h[lang]||h.en);
-    const kind=T[lang]['kind'+h.kind.charAt(0).toUpperCase()+h.kind.slice(1)]||h.kind;
-    // Coordinates only where a source gives them. Local coordinates and third-party
-    // coordinates both carry their own line; where two sources differ, both are shown.
-    const c=h.coords||(h.lat!==undefined?{lat:h.lat,lon:h.lon,src:h.coordOwner?{en:'coordinates checked 14 Dec 2026',fr:'coordonnées vérifiées le 14 déc. 2026'}:null}:null);
-    const coordLine=c
-      ? `<p class="src">${esc(T[lang].hubCoords)}: ${c.lat}, ${c.lon}${c.src?' — '+esc(srcOf(c.src)):''}</p>${c.alt?`<p class="src hub-alt">${esc(srcOf(c.alt))}</p>`:''}`
-      : `<p class="src">${esc(T[lang].hubCoords)}: ${esc(T[lang].hubCoordNone)}</p>`;
-    const stopLine=p&&p.stop?`<p class="src">${esc(T[lang].hubStop)}: ${esc(p.stop)}</p>`:'';
-    // Status reaches the card front only when it warns or closes something.
-    const statusLine=warn(h)?`<p class="hub-status">${esc(srcOf(h.status))}</p>`:'';
+  const u=HB_UI[lang];
+  document.querySelectorAll('[data-hb]').forEach(n=>{const k=n.dataset.hb;if(u[k])n.textContent=u[k]});
+  const search=$('hb-search'); if(search)search.placeholder=u.searchPh;
+  const msg=$('hb-report-msg'); if(msg)msg.placeholder=u.repPh;
+  const hubs=hbAll();
+  const citySel=$('hb-city'),provSel=$('hb-provider'),sortSel=$('hb-sort');
+  if(citySel&&citySel.options.length<2){[...new Set(hubs.map(hbCity))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;citySel.appendChild(o)})}
+  if(provSel&&provSel.options.length<2){['alsa','amalway','petit','grand','airport'].forEach(id=>{const m=D.modes.find(x=>x.id===id);if(m){const o=document.createElement('option');o.value=id;o.textContent=m[lang];provSel.appendChild(o)}})}
+  const cats=['all','bus','petit','grand','intercity','railway','airport'];
+  const chips=$('hb-chips');
+  if(chips)chips.innerHTML=cats.map(c=>{const n=c==='all'?hubs.length:hubs.filter(h=>hbCats(h).includes(c)).length;return `<button type="button" role="tab" aria-selected="${hbCat===c}" class="tg-chip${hbCat===c?' on':''}" data-hb-cat="${c}">${c==='all'?'':HB_ICON[c]+' '}${esc(u[c])} <span>${n}</span></button>`}).join('');
+  const feat=$('hb-featured');
+  if(feat)feat.innerHTML=['gare','battoir','inezgane','talborjt-rank','airport'].map(id=>hubs.find(h=>h.id===id)).filter(Boolean).map(h=>`<button type="button" class="hb-feat-btn" data-hub="${esc(h.id)}">${HB_ICON[hbCats(h)[0]]||'📍'} ${esc(hbName(h))}<span>${esc(hbCity(h))}</span></button>`).join('');
+  const cities=$('hb-cities');
+  if(cities)cities.innerHTML=[...new Set(hubs.map(hbCity))].sort().map(c=>`<button type="button" class="hb-city-btn${citySel&&citySel.value===c?' on':''}" data-hb-city="${esc(c)}">${esc(c)}</button>`).join('');
+  const q=(search?search.value:'').trim().toLowerCase(),city=citySel?citySel.value:'',prov=provSel?provSel.value:'',sort=sortSel?sortSel.value:'name';
+  let list=hubs.filter(h=>(hbCat==='all'||hbCats(h).includes(hbCat))&&(!city||hbCity(h)===city)&&(!prov||h.services.includes(prov))&&(!q||(hbName(h)+' '+hbCity(h)+' '+hbCats(h).map(c=>u[c]).join(' ')+' '+h.services.join(' ')+' '+hbClean(h.dests)+' '+hbClean(h.note)).toLowerCase().includes(q)));
+  list.sort((a,b)=>sort==='distance'?((hbDist(a)??1e9)-(hbDist(b)??1e9))||hbName(a).localeCompare(hbName(b)):sort==='category'?(hbCats(a)[0]||'').localeCompare(hbCats(b)[0]||'')||hbName(a).localeCompare(hbName(b)):hbName(a).localeCompare(hbName(b)));
+  const card=h=>{
+    const catsH=hbCats(h),cat=catsH[0]||'bus',d=hbDist(h),p=h.place?place(h.place):null;
     const modes=h.services.map(id=>D.modes.find(x=>x.id===id)).filter(Boolean);
-    const chips=modes.map(m=>`<li class="hub-chip"><b>${esc(m[lang])}</b></li>`).join('');
-    const services=modes.map(m=>`<li><b>${esc(m[lang])}</b></li>`).join('');
-    const destsLine=h.dests?`<p class="hub-dests">${esc(srcOf(h.dests))}</p>`:'';
-    const plan=p?`<a class="hub-plan" href="destinations.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
-    const emoji=h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
-    return `<article class="guide-card hub-card" id="hub-${esc(group)}-${esc(h.id)}" data-hub-card="${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}</div></article>`;
-  };
-  // One line of transport tabs; clicking one shows only its hubs underneath.
-  const empty=lang==='fr'?'Aucun pôle détenu pour ce transport pour l’instant.':'No hubs held for this transport yet.';
-  if(!HUB_GROUPS.some(([gid])=>gid===_hubTab))_hubTab='bus';
-  const hubsOf=services=>D.hubs.filter(h=>h.services.some(s=>services.includes(s)));
-  const tabs=HUB_GROUPS.map(([gid,services,label])=>{
-    const n=hubsOf(services).length,active=gid===_hubTab;
-    return `<button type="button" class="hub-tab${active?' active':''}" role="tab" id="hub-tab-${gid}" aria-selected="${active}" aria-controls="hub-panel" tabindex="${active?'0':'-1'}" data-hub-tab="${gid}">${esc(label[lang])}<span class="hub-tab-count">${n}</span></button>`;
-  }).join('');
-  const [gid,services,label]=HUB_GROUPS.find(([g])=>g===_hubTab);
-  const hubs=hubsOf(services);
-  el.innerHTML=`<div class="hub-tabs" role="tablist" aria-label="${lang==='fr'?'Types de transport':'Transport types'}">${tabs}</div><section class="hub-panel" role="tabpanel" id="hub-panel" aria-labelledby="hub-tab-${gid}" aria-label="${esc(label[lang])}">${hubs.length?`<div class="hub-group-grid">${hubs.map(h=>card(h,gid)).join('')}</div>`:`<p class="hub-group-empty">${esc(empty)}</p>`}</section>`;
-  const tablist=el.querySelector('.hub-tabs');
-  const select=(id,focus)=>{
-    if(id===_hubTab)return;
-    _hubTab=id;renderHubs();
-    if(focus){const t=el.querySelector(`[data-hub-tab="${id}"]`);if(t)t.focus()}
-  };
-  tablist.addEventListener('click',e=>{
-    const t=e.target.closest('[data-hub-tab]');if(t)select(t.dataset.hubTab,false);
-  });
-  tablist.addEventListener('keydown',e=>{
-    const ids=HUB_GROUPS.map(([g])=>g),i=ids.indexOf(_hubTab);let next=null;
-    if(e.key==='ArrowRight')next=ids[(i+1)%ids.length];
-    else if(e.key==='ArrowLeft')next=ids[(i-1+ids.length)%ids.length];
-    else if(e.key==='Home')next=ids[0];
-    else if(e.key==='End')next=ids[ids.length-1];
-    if(next){e.preventDefault();select(next,true)}
-  });
+    const checked=h.srcs&&h.srcs[0]?hbClean(h.srcs[0].date):'';
+    const board=u[{bus:'boardBus',petit:'boardPetit',grand:'boardGrand',intercity:'boardInter',airport:'boardAirport',railway:'boardRail'}[cat]];
+    const fac=h.id==='sidi-youssef'?u.facNone:u.facUnknown;
+    const guideMode={bus:'alsa',petit:'petit',grand:'grand',intercity:'intercity',airport:'airport',railway:'intercity'}[cat];
+    const rows=[[u.basic,`${hbCity(h)} · Souss-Massa`],[u.services,modes.map(m=>m[lang]).join(' · ')],hbClean(h.dests)?[u.dests,hbClean(h.dests)]:null,[u.boarding,board],[u.facilities,fac],[u.coords,h.coords?h.coords.lat+', '+h.coords.lon:u.noCoords],checked?[u.checked,checked]:null].filter(Boolean);
+    const plan=p?`destinations.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}`:'destinations.html';
+    const dirs=h.coords?`https://www.google.com/maps/dir/?api=1&destination=${h.coords.lat},${h.coords.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hbName(h)+', '+hbCity(h)+', Morocco')}`;
+    return `<article class="hb-card" id="hub-${esc(h.id)}" data-hub-card="${esc(h.id)}"><div class="hb-card-top"><span class="hb-icon" aria-hidden="true">${HB_ICON[cat]}</span><div><small>${esc(catsH.map(c=>u[c]).join(' · '))} · ${esc(hbCity(h))}</small><h3>${esc(hbName(h))}</h3>${d!==null?`<p class="hb-dist">⌖ ${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' '+u.away}</p>`:''}</div></div>${h.status?`<p class="hub-status">${esc(u.status)}: ${esc(hbClean(h.status)|| (typeof h.status==='string'?h.status:h.status[lang]))}</p>`:''}<p>${esc(hbClean(h.note))}</p><ul class="hub-chips">${modes.map(m=>`<li class="hub-chip"><b>${esc(m[lang])}</b></li>`).join('')}</ul><details class="tg-det"><summary>${esc(u.details)}</summary>${rows.map(([k,v])=>`<h4>${esc(k)}</h4><p>${esc(v)}</p>`).join('')}</details><div class="tg-actions"><a href="${plan}">${esc(u.plan)}</a><a href="transport.html#mode-${guideMode}">${esc(u.guide)}</a><a href="${dirs}" target="_blank" rel="noopener">${esc(u.dirs)}</a>${h.coords?`<button type="button" class="hb-map-btn" data-hb-map="${esc(h.id)}">${esc(u.onMap)}</button>`:''}</div></article>`};
+  el.innerHTML=list.map(card).join('');
+  const em=$('hb-empty'); if(em){em.hidden=list.length>0;em.textContent=hbCat==='railway'?u.emptyRail:u.empty}
+  const near=$('hb-near');
+  if(near){if(hbGeo){const nn=hubs.filter(h=>h.coords).map(h=>[kmBetween(hbGeo,h.coords),h]).sort((a,b)=>a[0]-b[0]).slice(0,5);
+    near.innerHTML=nn.map(([d,h])=>`<button type="button" class="hb-near-btn" data-hub="${esc(h.id)}"><span>${HB_ICON[hbCats(h)[0]]} ${esc(hbName(h))}</span><b>${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</b></button>`).join('')}
+    else near.innerHTML=`<p>${esc(u.nearHint)}</p>`}
+  const chk=$('hb-checked'); if(chk)chk.textContent=u.checked+' 13–14 '+(lang==='fr'?'déc.':'Dec')+' 2026.';
+  if(chips)chips.querySelectorAll('[data-hb-cat]').forEach(b=>b.onclick=()=>{hbCat=b.dataset.hbCat;renderHubs();initHubsMap()});
+  if(cities)cities.querySelectorAll('[data-hb-city]').forEach(b=>b.onclick=()=>{if(citySel)citySel.value=citySel.value===b.dataset.hbCity?'':b.dataset.hbCity;renderHubs()});
+  el.querySelectorAll('[data-hb-map]').forEach(b=>b.onclick=()=>{const m=$('hubs-map');if(m)m.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'});document.querySelectorAll(`[data-hub="${b.dataset.hbMap}"]`).forEach(x=>x.classList.add('is-current'))});
+  const wire=(n,ev)=>{if(n&&!n.dataset.hbWired){n.dataset.hbWired='1';n.addEventListener(ev,()=>renderHubs())}};
+  wire(search,'input');wire(citySel,'change');wire(provSel,'change');wire(sortSel,'change');
+  const geo=$('hb-geo');
+  if(geo&&!geo.dataset.hbWired){geo.dataset.hbWired='1';geo.onclick=()=>{const n=$('hb-near');if(n)n.innerHTML=`<p>${esc(HB_UI[lang].nearAsk)}</p>`;
+    if(!navigator.geolocation){if(n)n.innerHTML=`<p>${esc(HB_UI[lang].nearNone)}</p>`;return}
+    navigator.geolocation.getCurrentPosition(pos=>{hbGeo={lat:pos.coords.latitude,lon:pos.coords.longitude};if(sortSel)sortSel.value='distance';renderHubs()},
+    ()=>{if(n)n.innerHTML=`<p>${esc(HB_UI[lang].nearNone)}</p>`},{timeout:10000})}}
+  const form=$('hb-report');
+  if(form&&!form.dataset.hbWired){form.dataset.hbWired='1';form.onsubmit=async ev=>{ev.preventDefault();const err=$('hb-report-err'),text=$('hb-report-msg').value.trim();
+    const show=(t,ok)=>{err.innerHTML=t;err.hidden=false;err.className='formerr'+(ok?' acc-msg-ok':'')};
+    if(text.length<10)return show(esc(HB_UI[lang].short));
+    try{const r=await fetch('/api/contributions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:$('hb-report-kind').value,message:'Hubs page report: '+text})});
+      if(r.status===401||r.status===403)return show(esc(HB_UI[lang].needAccount)+' <a href="account.html">'+esc(HB_UI[lang].account)+'</a>');
+      if(!r.ok)throw new Error('send '+r.status);
+      $('hb-report-msg').value='';show(esc(HB_UI[lang].sent),true)}
+    catch(e){show(esc(HB_UI[lang].needAccount)+' <a href="account.html">'+esc(HB_UI[lang].account)+'</a>')}}}
 }
+
 function render(){renderChrome();wireSteps();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 

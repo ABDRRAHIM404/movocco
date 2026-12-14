@@ -1321,3 +1321,26 @@ body:not([data-page="home"]){padding-top:96px}
 .tg-btn{padding:12px 20px;border-radius:999px;background:#f2762e;color:#fff;text-decoration:none;font-weight:600}
 .tg-btn.ghost{background:#fff;color:#0b2f5e;border:1px solid #0b2f5e}
 .tg-empty{padding:20px 0}
+
+/* Hubs page */
+.hb .hubmap{height:420px}.hb-note{color:#5b6b7d;font-size:.9rem}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.hb-card{background:#fff;border:1px solid #e7ded0;border-radius:20px;padding:20px}
+.hb-card.is-current{outline:3px solid #f2762e}
+.hb-card-top{display:flex;gap:14px;align-items:flex-start}.hb-icon{font-size:1.7rem;background:#fff3e8;border-radius:14px;width:52px;height:52px;display:grid;place-items:center;flex:0 0 auto}
+.hb-card small{text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;font-weight:850;color:#c2531a}
+.hb-card h3{margin:4px 0 6px}.hb-dist{margin:0;font-weight:800;color:#0b6ea8}
+.hb-feat,.hb-cities{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.hb-feat-btn,.hb-city-btn,.hb-map-btn{font:inherit;cursor:pointer;border-radius:999px;border:1px solid #d9e2ee;background:#fff;padding:10px 16px;font-weight:750;color:#12314f}
+.hb-feat-btn span{display:block;font-size:.75rem;color:#6b7a8d;font-weight:600}
+.hb-feat-btn:hover,.hb-city-btn:hover,.hb-city-btn.on{border-color:#f2762e;background:#fff3e8}
+.hb-browse-k{display:block;margin-top:34px}
+.hb-near{display:grid;gap:10px;margin-top:18px;max-width:720px}
+.hb-near-btn{display:flex;justify-content:space-between;gap:14px;font:inherit;cursor:pointer;text-align:left;background:#fff;border:1px solid #e7ded0;border-radius:14px;padding:14px 16px;color:#12314f}
+.hb-near-btn b{color:#c2531a;white-space:nowrap}
+.hb-form{display:grid;gap:12px;max-width:640px;margin-top:18px}
+.hb-form select,.hb-form textarea{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid #ffffff44;background:#ffffff14;color:#fff}
+.hb-form select option{color:#123}.hb-form textarea::placeholder{color:#bcd}
+.hb-form .tg-btn{justify-self:start;border:0;cursor:pointer;font:inherit}
+.hubpin.is-current{background:#f2762e;color:#fff}
+@media(max-width:640px){.hb .hubmap{height:340px}.hb-grid{grid-template-columns:1fr}}
