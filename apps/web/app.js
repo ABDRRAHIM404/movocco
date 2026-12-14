@@ -150,9 +150,11 @@ function renderSiteChrome(){
   if(head){
     const page=document.body.dataset.page||'home';
     const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['transport.html','navTransport','transport'],['saved.html','navSaved','saved']];
-    head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><a class="nav-icon" href="saved.html" aria-label="${esc(T[lang].navSaved)}">♡</a><a class="signin" href="saved.html" data-i="myTrips">${esc(T[lang].myTrips)}</a><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button></div></div></header>`;
+    head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><a class="nav-icon" href="saved.html" aria-label="${esc(T[lang].navSaved)}">♡</a><a class="signin" href="saved.html" data-i="myTrips">${esc(T[lang].myTrips)}</a><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>`;
     const lb=$('lang');
     if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';render()};
+    const mt=$('menu-toggle'), nav=$('main-nav');
+    if(mt&&nav) mt.onclick=()=>{const open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',String(open))};
   }
   const foot=$('site-footer');
   if(foot){
