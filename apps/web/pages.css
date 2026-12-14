@@ -420,3 +420,13 @@ body[data-page=home] .transport-strip img{width:100%;height:190px;aspect-ratio:1
 body[data-page=home] .transport-strip a span{padding:12px 8px 2px}
 @media(max-width:900px){body[data-page=home] .transport-strip{grid-template-columns:repeat(2,1fr)}body[data-page=home] .transport-strip a:nth-child(5){grid-column:span 2}body[data-page=home] .transport-strip img{height:170px}}
 @media(max-width:480px){body[data-page=home] .transport-strip{grid-template-columns:1fr}body[data-page=home] .transport-strip img{height:200px}}
+/* The from and to boxes: a long place name must not run under the select's own arrow, and the
+   pair gets enough room at desktop width to show a normal long name in full. */
+.plan-search label{flex:1 1 240px;min-width:0}
+.plan-search select,.inline-search select{min-width:0;padding-right:26px;text-overflow:ellipsis}
+
+/* Desktop plan search: the two fields and the search button share the first line, with the
+   map and location helpers on their own line under them. The fields then get the width a long
+   place name needs instead of fighting four buttons for it. */
+.plan-search .plan-helpers{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.plan-search #plan-form button[type=submit]{margin-left:auto}
