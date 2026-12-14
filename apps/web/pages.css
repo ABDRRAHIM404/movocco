@@ -648,3 +648,44 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .way-foot{grid-area:foot}
 }
 >>>>>>> c0be6bb (Plan page: the map comes off, the five ways become tickets)
+
+/* Editorial homepage (owner direction 14 Dec 2026): reference design language,
+   Movocco navy/orange, logo, slogan and copy kept. Home only. */
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:300 700;font-display:swap;src:url("fonts/fraunces-italic-latin.woff2") format("woff2")}
+body[data-page="home"]{background:#f4f6fa}
+body[data-page="home"] .site-header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));border-radius:999px;background:rgba(8,29,59,.92);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(8,29,59,.35);z-index:60}
+body[data-page="home"] .nav-container{height:68px;padding:0 26px;width:100%}
+body[data-page="home"] .brand-logo{width:196px;max-height:46px}
+body[data-page="home"] .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background-color:var(--navy);overflow:hidden}
+body[data-page="home"] .hero-tint{background:radial-gradient(720px 460px at 86% 30%,rgba(255,118,28,.34),transparent 62%),linear-gradient(100deg,rgba(5,20,43,.94) 30%,rgba(6,28,59,.62) 62%,rgba(6,24,49,.22))}
+body[data-page="home"] .hero-inner{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:center;gap:56px;padding:150px 0 72px;width:min(1260px,calc(100% - 64px));margin-inline:auto}
+body[data-page="home"] .hero h1{font-size:clamp(3.4rem,7vw,6.6rem);line-height:.98;letter-spacing:-.045em}
+body[data-page="home"] .hero h1 em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:560;color:var(--orange)}
+body[data-page="home"] .hero-copy>p{font-size:1.16rem;max-width:560px}
+body[data-page="home"] .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.28em}
+body[data-page="home"] .sec-num{display:inline-grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--orange);border-radius:999px;color:var(--orange-deep);letter-spacing:0;margin-right:8px;vertical-align:middle}
+body[data-page="home"] .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+body[data-page="home"] .hero-ctas .primary-btn{border-radius:999px;padding:16px 28px}
+body[data-page="home"] .hero-ctas .cta-secondary{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:15px 26px;font-weight:800}
+body[data-page="home"] .phone{justify-self:center;width:min(330px,100%);background:#0a1424;border-radius:44px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.5);transform:rotate(2deg)}
+body[data-page="home"] .phone-screen{background:linear-gradient(170deg,#0c3156,#081d3b);border-radius:34px;padding:30px 22px 26px;color:#fff;display:grid;gap:12px}
+body[data-page="home"] .phone-screen small{color:#ffb27a;text-transform:uppercase;letter-spacing:.24em;font-size:.66rem;font-weight:850}
+body[data-page="home"] .phone-screen strong{font-size:1.28rem;letter-spacing:-.02em;margin-bottom:6px}
+body[data-page="home"] .phone-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 16px;font-weight:750}
+body[data-page="home"] .phone-row.best{background:#fff;color:var(--ink);border-color:#fff}
+body[data-page="home"] .phone-row b{color:var(--orange-deep)}
+body[data-page="home"] .phone-screen em{font-style:normal;color:#c8d5e4;font-size:.82rem;margin-top:4px}
+body[data-page="home"] .ticker{position:relative;border-top:1px solid rgba(255,255,255,.18);overflow:hidden;padding:14px 0;color:#dbe7f5;text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:800;white-space:nowrap}
+body[data-page="home"] .ticker-track{display:inline-flex;animation:mv-tick 28s linear infinite}
+@keyframes mv-tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .ticker-track{animation:none}}
+body[data-page="home"] main>section.container{padding-top:96px;padding-bottom:24px}
+body[data-page="home"] .below-hero{padding-top:96px}
+body[data-page="home"] .section-heading{align-items:end;margin-bottom:40px}
+body[data-page="home"] .section-heading h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.04;letter-spacing:-.04em;max-width:640px}
+body[data-page="home"] .road-intro{font-size:1.05rem;line-height:1.65;max-width:620px;color:var(--muted)}
+body[data-page="home"] .transport-strip a,body[data-page="home"] .destination-card{border-radius:26px}
+body[data-page="home"] .feat-card,body[data-page="home"] .why-card,body[data-page="home"] .road-panel{border-radius:28px}
+body[data-page="home"] .cta-band{border-radius:32px}
+@media(max-width:900px){body[data-page="home"] .hero-inner{grid-template-columns:1fr;gap:40px;padding-top:128px}body[data-page="home"] .phone{justify-self:start;transform:none}}
+@media(max-width:750px){body[data-page="home"] .site-header{top:10px;width:calc(100% - 20px)}body[data-page="home"] .nav-container{padding:0 18px;height:62px}body[data-page="home"] .brand-logo{width:158px}body[data-page="home"] .nav-links{top:74px;border-radius:24px}body[data-page="home"] .hero-inner{width:calc(100% - 36px);padding-bottom:52px}body[data-page="home"] main>section.container{padding-top:64px}body[data-page="home"] .below-hero{padding-top:64px}}
