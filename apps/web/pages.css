@@ -1137,3 +1137,9 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 @media(min-width:1024px){.trust6{padding:64px 0}.trust6-inner{padding:0 40px}}
 @media(max-width:640px){.trust6{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.trust6-card{transition:none}.trust6-card:hover{transform:none}}
+
+/* 07 Questions split: FAQ block + contact/report block at the end */
+body[data-page="home"] .faq-contact-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+body[data-page="home"] .faq-contact-split .faq-list{margin-bottom:0}
+body[data-page="home"] .faq-contact-split .road-panel{margin-bottom:0}
+@media(max-width:900px){body[data-page="home"] .faq-contact-split{grid-template-columns:1fr}}
