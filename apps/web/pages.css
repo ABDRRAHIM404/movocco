@@ -65,3 +65,117 @@
 .hub-dests{margin:10px 0 0;font-size:.86rem;line-height:1.45}
 .hub-sources{margin:12px 0 0;font-size:.74rem;color:var(--muted);line-height:1.4}
 .hub-alt{margin-top:2px;font-size:.74rem}
+
+/* Account page. The signed-out card follows the owner's koulchi-dyalk login page
+   (pages/login.html + pages/css/pages/connexion.css): one card, form panel left,
+   tinted visual panel right, panels sliding between sign-in and sign-up, and a
+   tab switch at the top on mobile. The signed-in blocks follow user/profile.html
+   (round initials avatar, name, status, a card per section). Geometry, spacing and
+   states are theirs; colours, type and radii are movocco's. */
+.acc-wrap{max-width:960px;margin:0 auto;padding:36px 0 64px}
+.acc-head{text-align:center;margin:4px 0 28px}
+.acc-head .eyebrow{display:block;margin-bottom:10px}
+.acc-head h1{margin:0 0 10px;font-size:clamp(1.9rem,3.4vw,2.125rem);line-height:1.15}
+.acc-head p{margin:0 auto;max-width:620px;color:var(--muted);line-height:1.55}
+.acc-login{position:relative;min-height:700px;margin:0 auto;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.acc-panel{position:absolute;top:0;left:0;width:50%;height:100%;transition:transform 450ms cubic-bezier(.22,1,.36,1),opacity 450ms cubic-bezier(.22,1,.36,1)}
+.acc-panel-signin{z-index:2}
+.acc-panel-signup{z-index:1;opacity:0}
+.acc-login.signup-active .acc-panel-signin{transform:translateX(100%);opacity:0}
+.acc-login.signup-active .acc-panel-signup{transform:translateX(100%);opacity:1;z-index:5}
+.acc-form{display:flex;flex-direction:column;justify-content:center;height:100%;padding:36px 44px}
+.acc-form h1{margin:0 0 8px;font-size:30px;line-height:1.15}
+.acc-sub{margin:0 0 24px;color:var(--muted);line-height:1.55}
+.acc-label{display:block;margin:14px 0 6px;color:var(--ink);font-weight:700;font-size:14px}
+.acc-label:first-of-type{margin-top:0}
+.acc-field{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;box-sizing:border-box}
+textarea.acc-field{min-height:110px;resize:vertical}
+.acc-field:focus{outline:3px solid rgba(255,118,28,.28);border-color:var(--orange)}
+.acc-field.acc-field-err{border-color:#b42318;outline-color:rgba(180,35,24,.15)}
+.acc-pw{position:relative}
+.acc-pw .acc-field{padding-right:52px}
+.acc-eye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:22px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e7a8d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.acc-eye[aria-pressed="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff761c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m3 3 18 18'/%3E%3C/svg%3E")}
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.acc-case{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);cursor:pointer}
+.acc-case input{width:20px;height:20px;accent-color:var(--orange)}
+.acc-link{color:var(--orange);font-weight:700;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.acc-link:hover{text-decoration:underline}
+.acc-msg{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-weight:600}
+.acc-msg-err{background:rgba(180,35,24,.08);color:#b42318}
+.acc-msg-ok{background:#e8f7ee;color:#1d7a4d}
+.authbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:20px;padding:14px 32px;border:0;border-radius:999px;background:linear-gradient(105deg,#ff9200,#ff6614);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.authbtn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,111,23,.25)}
+.authbtn:active{transform:scale(.98)}
+.authbtn:disabled{opacity:.6;cursor:default;transform:none}
+.authbtn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.authbtn.ghost:hover{background:#f4f7fc;box-shadow:none}
+.acc-sep{display:flex;align-items:center;gap:14px;margin:24px 0 16px;color:var(--muted);font-size:14px}
+.acc-sep::before,.acc-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.acc-secondary{display:flex;gap:12px}
+.acc-secondary button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+.acc-secondary button:hover{border-color:var(--orange)}
+.acc-secondary button:active{transform:scale(.98)}
+.acc-secondary button[aria-pressed="true"]{border-color:var(--orange);color:var(--orange)}
+.acc-legal{margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.acc-visual{position:absolute;top:0;right:0;width:50%;height:100%;overflow:hidden;background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;transition:transform 450ms cubic-bezier(.22,1,.36,1);z-index:3}
+.acc-login.signup-active .acc-visual{transform:translateX(-100%)}
+.acc-visual-track{display:flex;width:200%;height:100%;transition:transform 450ms cubic-bezier(.22,1,.36,1)}
+.acc-login.signup-active .acc-visual-track{transform:translateX(-50%)}
+.acc-visual-panel{width:50%;height:100%;padding:48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;box-sizing:border-box}
+.acc-visual-panel h2{margin:0;font-size:26px;line-height:1.2;color:#fff}
+.acc-visual-panel p{margin:0;color:#d7e3f4;line-height:1.6}
+.acc-ghostbtn{min-height:48px;padding:12px 34px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.acc-ghostbtn:hover{background:rgba(255,255,255,.16)}
+.acc-ghostbtn:active{transform:scale(.98)}
+.acc-tabs{display:none}
+/* Signed-in blocks */
+.acc-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 9px 29px rgba(30,50,75,.05);padding:32px;margin-bottom:24px}
+.acc-card h2{margin:0 0 16px;font-size:1.4rem}
+.acc-profile{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.acc-avatar{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:#eaf1fb;color:var(--navy);font-size:26px;font-weight:800}
+.acc-profile-info{flex:1;min-width:200px}
+.acc-profile-info h2{margin:0 0 4px}
+.acc-profile-info p{margin:0 0 6px;color:var(--muted)}
+.acc-profile-info .acc-statut{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff2e6;color:#b45309;font-weight:700;font-size:13px;border:1px solid #ffd9b0}
+.acc-actions{display:flex;gap:12px;flex-wrap:wrap}
+.acc-actions .authbtn{width:auto;margin-top:0;min-height:48px}
+.acc-session{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.acc-session p{margin:0 0 12px;color:var(--ink);font-weight:700}
+.acc-session .authbtn{width:auto;margin-top:0;min-height:48px}
+.acc-empty{margin:0 0 16px;color:var(--muted);line-height:1.6}
+.mylist{display:grid;gap:10px;margin-top:4px}
+.myitem{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcfe}
+.myitem p{margin:2px 0}
+.badge{display:inline-block;background:#fff2e6;color:#b45309;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:800}
+@media(max-width:820px){
+  .acc-login{min-height:0}
+  .acc-tabs{display:flex;gap:8px;margin:0;padding:22px 22px 0}
+  .acc-tab{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+  .acc-tab[aria-pressed="true"]{background:linear-gradient(105deg,#ff9200,#ff6614);border-color:transparent;color:#fff}
+  .acc-panel{position:static;width:auto;height:auto;opacity:1;transform:none!important}
+  .acc-panel-signup{display:none}
+  .acc-login.signup-active .acc-panel-signin{display:none}
+  .acc-login.signup-active .acc-panel-signup{display:block}
+  .acc-visual{display:none}
+  .acc-form{padding:26px 22px 30px;height:auto}
+  .acc-card{padding:24px 20px}
+  .acc-head h1{font-size:1.75rem}
+}
+/* Six nav items (the account page was added to the demo's nav) need a tighter gap
+   before the demo's 1050px breakpoint, or the longer French labels wrap inside the bar. */
+@media(min-width:751px) and (max-width:1400px){.nav-links{gap:20px}}
+
+/* Header overflow: Account is not in the horizontal bar. On desktop it sits behind
+   the ⋯ trigger in the actions; under 750px the hamburger opens the same links, so
+   the bar's account entry is marked .navm and shown only there. */
+.more-menu{position:relative}
+.more-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.15rem;font-weight:800;line-height:1}
+.more-menu>summary::-webkit-details-marker{display:none}
+.more-menu>summary::marker{content:""}
+.more-menu>summary:hover{background:rgba(255,255,255,.12)}
+.more-panel{position:absolute;right:0;top:46px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(21,40,75,.18);padding:8px;display:flex;flex-direction:column;z-index:60}
+.more-panel a{padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:700;text-decoration:none}
+.more-panel a:hover,.more-panel a.current{background:#f4f7fc;color:var(--orange)}
+@media(max-width:750px){.more-menu{display:none}}
+@media(min-width:751px){.nav-links a.navm{display:none}}

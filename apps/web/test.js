@@ -199,7 +199,16 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appJs.includes("localStorage.getItem('movocco-lang')"), 'language persists across reload');
   assert(appJs.includes('X-Movocco-Auth') && appJs.includes('/api/auth/me'), 'UI uses cookie session endpoints');
   assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
-  assert(index.includes('id="account"') && index.includes('id="contribform"') && index.includes('id="reportform"'), 'account UI present');
+  // Owner ruled 14 Dec 2026: the account flow is its own page, linked in the nav,
+  // not a section in the home page flow. The guard follows it there and checks
+  // the home page no longer carries it.
+  const accountHtml = require('fs').readFileSync(__dirname + '/account.html', 'utf8');
+  assert(accountHtml.includes('id="account"') && accountHtml.includes('id="authbox"')
+    && accountHtml.includes('id="contribform"') && accountHtml.includes('id="reportform"')
+    && accountHtml.includes('id="mycontribs"') && accountHtml.includes('id="myreports"'), 'account UI present on account.html');
+  assert(!index.includes('id="account"') && !index.includes('id="authbox"')
+    && !index.includes('id="contribform"') && !index.includes('id="reportform"'), 'home page no longer carries the account flow');
+  assert(appJs.includes("['account.html','navAccount','account']"), 'account page linked in the nav');
   assert(css.includes('.authbtn{min-height:44px'), 'auth buttons 44px targets');
 
   // Step 11 i18n parity: EN/FR key sets equal in T and account A, every
