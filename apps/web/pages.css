@@ -54,3 +54,7 @@
 .hub-services{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
 .hub-services li{border-top:1px solid var(--line);padding-top:10px;font-size:.9rem}
 .hub-services li .src{display:block;margin-top:4px;font-size:.76rem;color:var(--muted)}
+.hub-status{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--orange);background:rgba(255,122,26,.08);font-size:.82rem;font-weight:700;line-height:1.35}
+.hub-dests{margin:10px 0 0;font-size:.86rem;line-height:1.45}
+.hub-sources{margin:12px 0 0;font-size:.74rem;color:var(--muted);line-height:1.4}
+.hub-alt{margin-top:2px;font-size:.74rem}
