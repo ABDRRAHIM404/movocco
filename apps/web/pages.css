@@ -1038,3 +1038,8 @@ body[data-page="home"] .faq-list{gap:10px;margin-bottom:20px}
  body[data-page="home"] .cta-band{padding:26px}
  body[data-page="home"] .footer{padding:40px 0 24px}
 }
+
+/* How-it-works heading readable on light plaster (owner 2026-12-14): beats old nth-of-type(4) white h2 rule from dark compare section */
+body[data-page="home"] .how-sec .how-head h2{color:#0a2547}
+body[data-page="home"] .how-sec .road-intro{color:#4a4234}
+body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
