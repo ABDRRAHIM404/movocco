@@ -17,3 +17,13 @@
 .result-card h3,.result-meta span{overflow-wrap:anywhere}
 .result-price{min-width:0;white-space:normal}
 .result-price,.result-price *{overflow-wrap:anywhere}
+
+/* Save / remove control in a result card footer: a plain text button so it sits
+   in the demo's footer row without changing the card's look. */
+.save-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.save-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.result-footer{flex-wrap:wrap;gap:8px}
+/* Transport guide cards on narrow screens: the demo's emoji column stays, the text wraps. */
+.guide-card{min-width:0}
+.guide-card>div{min-width:0}
+.guide-card p,.guide-card h2{overflow-wrap:anywhere}
