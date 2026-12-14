@@ -165,6 +165,7 @@ function sortLabel(){return T[lang]['sort'+sortBy[0].toUpperCase()+sortBy.slice(
 function renderSortChips(onPick){document.querySelectorAll('.sort-row').forEach(el=>{
   el.innerHTML=`<span class="sort-lab">${esc(T[lang].sortBy)}</span>`+SORTS.map(k=>
    `<button type="button" class="sort-chip" data-sort="${k}" aria-pressed="${k===sortBy}">${esc(T[lang]['sort'+k[0].toUpperCase()+k.slice(1)])}</button>`).join('');
+  el.setAttribute('aria-label',T[lang].sortBy);
   el.querySelectorAll('.sort-chip').forEach(c=>c.onclick=()=>{sortBy=c.dataset.sort;
     try{localStorage.setItem('movocco-sort',sortBy)}catch(e){}
     renderSortChips(onPick);if(onPick)onPick()})})}
@@ -207,6 +208,7 @@ app:'<svg viewBox="0 26 240 124"> <ellipse cx="120" cy="128" rx="84" ry="7" fill
 const WAYCOL={walk:'#0E7C86',alsa:'#D2500F',petit:'#B3442A',grand:'#7A5F00',app:'#2E5C8A'};
 function renderWays(a,b,rows,note,target){
   const el=target||$('plan-results'); if(!el) return;
+  rows=sortRows(rows,a,b);
   const t=T[lang];
   const lab=r=>{const f=r.fareLabel;return f&&typeof f==='object'?(f[lang]||f.en):(typeof f==='string'?f:'')};
   const money=r=>{
@@ -652,6 +654,7 @@ async function renderPlanInline(a,b,silent){
   void el.offsetWidth;
   el.classList.add(first?'plan-in':same?'plan-still':'plan-fade');
   renderWays(a,b,rows,note,el);
+  renderSortChips(()=>renderWays(a,b,rows,note,el));
   if(!silent)try{history.replaceState({from:a.id,to:b.id},'',`?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`)}catch(e){}
   // The bar must not move under the pointer: the region sits below it, so adding the list cannot
   // push it, and the page only scrolls when the bar itself was out of view.
