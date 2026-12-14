@@ -373,13 +373,14 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const destHtml = require('fs').readFileSync(__dirname + '/destinations.html', 'utf8');
   assert(/<form[^>]+action="destinations\.html"/.test(destHtml) && destHtml.includes('id="from"') && destHtml.includes('id="to"'), 'the plan page carries the route search');
   assert(appSrc.includes('destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
-  // The band lives on the plan page now, above the search, with the options inline under it.
-  assert(destHtml.includes('id="planband"') && destHtml.includes('id="bandmap"') && destHtml.includes('id="bandbar"') && destHtml.includes('id="bandnote"') && destHtml.includes('id="bandlive"'), 'plan page carries the band');
-  assert(destHtml.indexOf('id="planband"') < destHtml.indexOf('id="plan-form"'), 'the band sits above the search');
+  // The plan page explains itself in one ticket strip, then does the thing: search, then the
+  // five ways inline under it. No map, no WebGL, no tiles on this page, so nothing here can crash.
+  assert((destHtml.match(/class="stub"/g) || []).length === 3 && destHtml.includes('id="steps"') && destHtml.includes('id="steplive"'), 'plan page carries the three steps and their live region');
+  assert(destHtml.indexOf('id="steps"') < destHtml.indexOf('id="plan-form"'), 'the steps sit above the search');
   assert(destHtml.indexOf('id="plan-form"') < destHtml.indexOf('id="plan-results-wrap"'), 'the options sit under the search');
-  assert(destHtml.includes('vendor/maplibre-gl/maplibre-gl.js') && destHtml.includes('vendor/maplibre-gl/maplibre-gl.css') && /src="routes\.js\?v=/.test(destHtml), 'band loads the vendored map and the route geometry');
+  assert(!/maplibre|routes\.js|id="bandmap"|id="planband"|id="pickmap"/.test(destHtml), 'the plan page loads no map, no route geometry and no tiles');
   assert(!destHtml.includes('search-tabs') && !destHtml.includes('homeTabTransport'), 'the removed place and transport tabs are gone');
-  assert(appSrc.includes('bandUpdate(a,b)') && appSrc.includes('bandUpdate(pa,pb)'), 'the band follows every search and opens on the pair the form shows');
+  assert(appSrc.includes('renderWays(a,b,rows,note,el)') && appSrc.includes('wireSteps()') && appSrc.includes('renderPlanInline(pa,pb,true)'), 'the five ways render inline and open on the pair the form shows');
   // The page is deleted on the owner's instruction, and nothing may point at it again.
   assert(!served.has('results.html') && !require('fs').existsSync(__dirname + '/results.html'), 'results.html is gone');
   assert(!appSrc.includes('results.html') && !destHtml.includes('results.html') && !require('fs').readFileSync(__dirname + '/saved.html', 'utf8').includes('results.html'), 'no page or script points at the removed page');
