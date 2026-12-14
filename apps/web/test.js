@@ -268,7 +268,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     assert(m && m.fare === null, id + ' fare stays unknown');
     for (const f of ['detail', 'notverified']) assert(m[f].en && m[f].fr, id + ' ' + f + ' EN+FR');
     assert(m.confirm.en.length === m.confirm.fr.length && m.confirm.en.length >= 3, id + ' confirm parity');
-    if (id === 'petit') assert(m.fareLabel.en.includes('2 DH start + 2 DH/km day, 3 DH/km night'), 'petit owner meter rates'); // owner ground truth 2026-12-14
+    if (id === 'petit') assert(m.fareLabel.en.includes('day: 2 DH start + 2 DH/km; night: 3 DH start + 3 DH/km'), 'petit owner meter rates'); // owner ground truth 2026-12-14
     else assert(!/\b\d+\s?DH\b/.test(m.detail.en + m.notverified.en), id + ' no invented fare figure');
   }
   for (const id of ['walk', 'alsa', 'amalway', 'airport', 'app'])
