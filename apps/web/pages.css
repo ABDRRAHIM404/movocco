@@ -42,3 +42,7 @@
   .search-controls .search-submit{flex:1 1 100%;order:4}
   .transport-strip{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Home hero: demo.css points it at assets/agadir-hero.jpg; the same picture is
+   served as WebP at 1280 wide from here (demo.css stays byte-identical). */
+.hero{background-image:url('assets/agadir-hero.webp')}

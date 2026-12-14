@@ -22,14 +22,14 @@ const PORT = process.env.PORT || 4173;
 const db = createDb();
 const auth = createAuth();
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'results.html', 'saved.html', 'transport.html',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
-  'assets/agadir.jpg', 'assets/agadir-hero.jpg', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
+  'assets/agadir.jpg', 'assets/agadir-hero.webp', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
