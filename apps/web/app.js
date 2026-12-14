@@ -460,7 +460,7 @@ function hubsWithCoords(){return D.hubs.map(h=>{
   return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en)};}).filter(Boolean)}
 let _hubsMap=null;
 function goHub(id){
-  const card=document.getElementById('hub-'+id);if(!card)return;
+  const card=document.querySelector(`[data-hub-card="${id}"]`);if(!card)return;
   document.querySelectorAll('.guide-card.is-current').forEach(c=>c.classList.remove('is-current'));
   document.querySelectorAll('.smpin.is-current,.hubpin.is-current').forEach(c=>c.classList.remove('is-current'));
   document.querySelectorAll(`[data-hub="${id}"]`).forEach(b=>b.classList.add('is-current'));
@@ -703,7 +703,7 @@ function renderHubs(){
     if(m.fare!==null&&m.fare!==undefined)return fmtFare(m.fare);
     if(m.showLabel)return T[lang].metered;return T[lang].unknown};
   const warn=h=>h.status&&/removed|unsignposted|temporary|without|closed|closure|suspend|ferm|supprim|provisoire|interrompu/i.test(srcOf(h.status));
-  el.innerHTML=D.hubs.map(h=>{
+  const card=(h,group)=>{
     const p=h.place?place(h.place):null;
     const name=p?p[lang]:(h[lang]||h.en);
     const kind=T[lang]['kind'+h.kind.charAt(0).toUpperCase()+h.kind.slice(1)]||h.kind;
@@ -733,7 +733,22 @@ function renderHubs(){
     const plan=p?`<a class="hub-plan" href="results.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
     const emoji=h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
     const behind=`<p class="src hub-note">${esc(h.note[lang]||h.note.en)}</p>${stopLine}${coordLine}<h3 class="hub-leaves">${esc(T[lang].hubLeaves)}</h3><ul class="hub-services">${services}</ul>${destsLine}${srcsLine}`;
-    return `<article class="guide-card hub-card" id="hub-${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}<details class="hub-sources-d"><summary>${esc(T[lang].hubSources)}</summary><div class="hub-src-body">${behind}</div></details></div></article>`;
+    return `<article class="guide-card hub-card" id="hub-${esc(group)}-${esc(h.id)}" data-hub-card="${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}<details class="hub-sources-d"><summary>${esc(T[lang].hubSources)}</summary><div class="hub-src-body">${behind}</div></details></div></article>`;
+  };
+  // Grouped by transport type, every group shown even when empty. A hub serving
+  // several types appears under each; the airport shuttle counts as bus.
+  const groups=[
+    ['bus',['alsa','airport'],{en:'Bus',fr:'Bus'}],
+    ['amalway',['amalway'],{en:'Amalway Trambus',fr:'Trambus Amalway'}],
+    ['petit',['petit'],{en:'Petit taxi',fr:'Petit taxi'}],
+    ['grand',['grand'],{en:'Grand taxi',fr:'Grand taxi'}],
+    ['touristic',['touristic'],{en:'Transport touristic',fr:'Transport touristique'}],
+    ['rental',['rental'],{en:'Location / rented cars',fr:'Location de voitures'}],
+    ['app',['app'],{en:'inDrive / Uber apps',fr:'Applications inDrive / Uber'}]];
+  const empty=lang==='fr'?'Aucun pôle détenu pour ce transport pour l’instant.':'No hubs held for this transport yet.';
+  el.innerHTML=groups.map(([gid,services,label])=>{
+    const hubs=D.hubs.filter(h=>h.services.some(s=>services.includes(s)));
+    return `<section class="hub-group" aria-label="${esc(label[lang])}"><h2 class="hub-group-title">${esc(label[lang])}</h2>${hubs.length?`<div class="hub-group-grid">${hubs.map(h=>card(h,gid)).join('')}</div>`:`<p class="hub-group-empty">${esc(empty)}</p>`}</section>`;
   }).join('');
 }
 function render(){renderChrome();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();if($('from')&&$('to')&&$('results')){applyQueryPair();results()}}

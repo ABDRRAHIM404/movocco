@@ -480,7 +480,7 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
 .rs-link:after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
 .rs-play .rs-link{animation:rsDraw .3s ease-out both;animation-delay:calc(260ms + var(--i,0) * 110ms)}
 @keyframes rsDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.rs-card{position:relative;z-index:2;max-width:660px;display:flex;gap:11px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:0 6px 16px rgba(12,40,80,.08);min-width:0}
+.rs-card{max-width:660px;display:flex;gap:11px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:0 6px 16px rgba(12,40,80,.08);min-width:0}
 .rs-card:hover{border-color:var(--orange)}
 .rs-card:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .rs-icon{font-size:1.15rem;line-height:1.2}
@@ -497,24 +497,9 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .rs-roads:before{transform:scaleY(1)}.rs-link{transform:scaleX(1)}
 }
 
-/* Desktop composition: the hub sits at the left, the five roads fan across the panel in an arc,
-   and the destination closes the run at the right. */
-@media (min-width:1000px){
-  .road-stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;min-height:250px}
-  .rs-origin{flex-direction:column;align-items:flex-start;gap:6px;margin:0;position:relative}
-  .rs-origin:after{content:"";position:absolute;right:-20px;top:50%;width:20px;height:2px;background:#f36d3c;opacity:.6}
-  .rs-roads{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
-  .rs-roads:before{display:none}
-  .rs-road{grid-template-columns:1fr;align-items:stretch;margin:0}
-  .rs-road:nth-child(1){margin-top:22px}
-  .rs-road:nth-child(2){margin-top:11px}
-  .rs-road:nth-child(3){margin-top:0}
-  .rs-road:nth-child(4){margin-top:11px}
-  .rs-road:nth-child(5){margin-top:22px}
-  .rs-link{display:none}
-  .rs-card{position:relative;flex-direction:column;gap:6px;max-width:none;height:100%}
-  .rs-card:before{content:"";position:absolute;left:0;top:-1px;width:26px;height:2px;background:#f36d3c;opacity:.55}
-  .rs-dest{position:absolute;right:0;bottom:-4px}
-}
-@media (prefers-reduced-motion:reduce){.rs-play .rs-wire{animation:none;stroke-dashoffset:0}}
-.saved-open{font-weight:700;margin-right:auto}
+/* Hub list grouped by transport type; empty groups keep their heading. */
+.hub-group{grid-column:1/-1}
+.hub-group-title{font-size:1.35rem;margin:10px 0 14px}
+.hub-group-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.hub-group-empty{background:#fff;border:1px dashed #d5deea;border-radius:16px;padding:20px;color:var(--muted);font-size:.9rem;margin:0}
+@media (max-width:750px){.hub-group-grid{grid-template-columns:1fr;gap:12px}}
