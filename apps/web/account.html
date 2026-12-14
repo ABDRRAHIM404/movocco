@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Sign in to suggest corrections or report wrong data. Every suggestion is reviewed by a person before anything changes."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css?v=20261214j"><link rel="stylesheet" href="pages.css?v=20261214j"><title>Account | Movocco</title></head><body data-page="account"><div id="site-header"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081d3b"><meta name="description" content="Sign in to suggest corrections or report wrong data. Every suggestion is reviewed by a person before anything changes."><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon-180.png"><link rel="stylesheet" href="demo.css?v=20261214j"><link rel="stylesheet" href="pages.css?v=20261214p0"><title>Account | Movocco</title></head><body data-page="account"><div id="site-header"></div>
 <main class="page-main"><section id="account" class="container acc-wrap">
 
 <div id="authbox" class="acc-card" aria-live="polite"></div>
@@ -11,11 +11,11 @@
 <p class="acc-msg acc-msg-err" id="cerr" role="alert" hidden></p>
 <button type="submit" class="authbtn" data-i="contribsend">Send for review</button>
 <p class="acc-empty" data-i="contribnote">Status starts as pending. A moderator decides; sending does not publish anything.</p></form>
-<form id="reportform" class="acc-card" novalidate><h2 data-i="reporttitle">Report a wrong record</h2>
-<label class="acc-label" for="rtable" data-i="reporttable">Record type</label>
-<select id="rtable" class="acc-field"><option value="stops" data-i="table_stops">Stop</option><option value="service_patterns" data-i="table_servicepatterns">Line</option><option value="operators" data-i="table_operators">Operator</option><option value="places" data-i="table_places">Place</option><option value="fare_rules" data-i="table_farerules">Fare</option></select>
-<label class="acc-label" for="rid" data-i="reportid">Record ID</label>
-<input id="rid" class="acc-field" inputmode="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<form id="reportform" class="acc-card" novalidate><h2 data-i="reporttitle">Report wrong data</h2>
+<label class="acc-label" for="rplace" data-i="reportplace">Place</label>
+<select id="rplace" class="acc-field"></select>
+<label class="acc-label" for="rmode" data-i="reportmode">Transport</label>
+<select id="rmode" class="acc-field"></select>
 <label class="acc-label" for="rreason" data-i="reportreason">What is wrong?</label>
 <textarea id="rreason" class="acc-field" rows="3" maxlength="1000" required></textarea>
 <p class="acc-msg acc-msg-err" id="rerr" role="alert" hidden></p>
@@ -24,4 +24,4 @@
 <div class="acc-card"><h2 data-i="myreports">My reports</h2><div id="myreports"></div></div>
 </div>
 </section></main><div id="site-footer"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=20261214j"></script><script src="app.js?v=20261214j"></script></body></html>
+<script src="data.js?v=20261214j"></script><script src="app.js?v=20261214p0"></script></body></html>

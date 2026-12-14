@@ -211,6 +211,16 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     && !index.includes('id="contribform"') && !index.includes('id="reportform"'), 'home page no longer carries the account flow');
   assert(appJs.includes("['account.html','navAccount','account']"), 'account page linked in the nav');
   assert(css.includes('.authbtn{min-height:44px'), 'auth buttons 44px targets');
+  // P0 audit fixes (14 Dec 2026): lang saved by chrome toggle + account sync,
+  // hub plan direction, destination/saved links, hidden panel inert, report selects.
+  assert((appJs.match(/localStorage\.setItem\('movocco-lang',lang\)/g)||[]).length>=2, 'lang toggle saves preference');
+  assert(appJs.includes("e.target.closest('#lang')"), 'account lang sync delegated');
+  assert(appJs.includes("from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}"), 'hub plan from hub, no same-place');
+  assert(appJs.includes('<h3><a href="destination.html?place=${encodeURIComponent(p.id)}">'), 'destination title opens place page');
+  assert(appJs.includes('class="dest-detail-link" href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}"'), 'see-how-to-get-there plans journey');
+  assert(appJs.includes('href="${gmap(a,b,s.mode)}" target="_blank"'), 'saved link opens Google Maps');
+  assert(appJs.includes('sp.inert') && appJs.includes('up.inert'), 'hidden account panel inert');
+  assert(accountHtml.includes('id="rplace"') && accountHtml.includes('id="rmode"') && !accountHtml.includes('id="rid"'), 'report place/mode selects, no raw UUID');
 
   // Step 11 i18n parity: EN/FR key sets equal in T and account A, every
   // data-i / data-i-aria / data-i-ph key in index.html resolves, and

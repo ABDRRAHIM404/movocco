@@ -78,11 +78,11 @@
 .acc-head h1{margin:0 0 10px;font-size:clamp(1.9rem,3.4vw,2.125rem);line-height:1.15}
 .acc-head p{margin:0 auto;max-width:620px;color:var(--muted);line-height:1.55}
 .acc-login{position:relative;min-height:700px;margin:0 auto;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
-.acc-panel{position:absolute;top:0;left:0;width:50%;height:100%;transition:transform 450ms cubic-bezier(.22,1,.36,1),opacity 450ms cubic-bezier(.22,1,.36,1)}
+.acc-panel{position:absolute;top:0;left:0;width:50%;height:100%;transition:transform 450ms cubic-bezier(.22,1,.36,1),opacity 450ms cubic-bezier(.22,1,.36,1),visibility 450ms}
 .acc-panel-signin{z-index:2}
-.acc-panel-signup{z-index:1;opacity:0}
-.acc-login.signup-active .acc-panel-signin{transform:translateX(100%);opacity:0}
-.acc-login.signup-active .acc-panel-signup{transform:translateX(100%);opacity:1;z-index:5}
+.acc-panel-signup{z-index:1;opacity:0;visibility:hidden}
+.acc-login.signup-active .acc-panel-signin{transform:translateX(100%);opacity:0;visibility:hidden}
+.acc-login.signup-active .acc-panel-signup{transform:translateX(100%);opacity:1;z-index:5;visibility:visible}
 .acc-form{display:flex;flex-direction:column;justify-content:center;height:100%;padding:36px 44px}
 .acc-form h1{margin:0 0 8px;font-size:30px;line-height:1.15}
 .acc-sub{margin:0 0 24px;color:var(--muted);line-height:1.55}
@@ -153,7 +153,7 @@ textarea.acc-field{min-height:110px;resize:vertical}
   .acc-tabs{display:flex;gap:8px;margin:0;padding:22px 22px 0}
   .acc-tab{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
   .acc-tab[aria-pressed="true"]{background:linear-gradient(105deg,#ff9200,#ff6614);border-color:transparent;color:#fff}
-  .acc-panel{position:static;width:auto;height:auto;opacity:1;transform:none!important}
+  .acc-panel{position:static;width:auto;height:auto;opacity:1;visibility:visible;transform:none!important}
   .acc-panel-signup{display:none}
   .acc-login.signup-active .acc-panel-signin{display:none}
   .acc-login.signup-active .acc-panel-signup{display:block}

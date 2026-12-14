@@ -245,7 +245,7 @@ function renderSiteChrome(){
     const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['transport.html','navTransport','transport'],['hubs.html','navHubs','hubs'],['account.html','navAccount','account'],['saved.html','navSaved','saved']];
     head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}${(key==='navAccount'||key==='navSaved')?' navm':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><details class="more-menu" id="more-menu"><summary aria-label="${esc(T[lang].more)}" title="${esc(T[lang].more)}">⋯</summary><div class="more-panel"><a class="${page==='account'?'current':''}" href="account.html" data-i="navAccount">${esc(T[lang].navAccount)}</a><a class="${page==='saved'?'current':''}" href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a></div></details><button id="menu-toggle" class="menu-toggle" type="button" aria-label="${esc(T[lang].more)}" aria-expanded="false">☰</button></div></div></header>`;
     const lb=$('lang');
-    if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';render()};
+    if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';try{localStorage.setItem('movocco-lang',lang)}catch(e){}render()};
     const mt=$('menu-toggle'), nav=$('main-nav');
     if(mt&&nav) mt.onclick=()=>{const open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',String(open))};
   }
@@ -262,8 +262,8 @@ function renderDemoDestinations(){
   const q=($('destination-search')?.value||'').toLowerCase();
   const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||String(p.stop).toLowerCase().includes(q));
   const empty=$('empty-destinations'); if(empty) empty.hidden=list.length>0;
-  // The card plans the journey to that place; the place page stays one click away.
-  el.innerHTML=list.map(p=>`<article class="destination-card"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3><a href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(p[lang])} ↗</a></h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><a class="dest-detail-link" href="destination.html?place=${encodeURIComponent(p.id)}">${esc(T[lang].destOpen)}</a></div></article>`).join('');
+  // Title opens the place page; 'See how to get there' plans the journey.
+  el.innerHTML=list.map(p=>`<article class="destination-card"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3><a href="destination.html?place=${encodeURIComponent(p.id)}">${esc(p[lang])} ↗</a></h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p><a class="dest-detail-link" href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(T[lang].destOpen)}</a></div></article>`).join('');
 }
 
 // Single place, in the demo's own destination markup. Only facts we hold: name, kind,
@@ -325,7 +325,7 @@ async function renderSaved(){
     const price=row?(row.fare===null&&!row.showLabel?T[lang].unknown:(row.fareLabel&&typeof row.fareLabel==='object'?(row.fareLabel[lang]||row.fareLabel.en):row.fareLabel)):T[lang].savedGone;
     const rt=row?(typeof row.time==='string'?row.time:(row.time&&row.time[lang])||T[lang].timenotpub):'';
     const meta=row?`<span>◷ ${esc(rt)}</span>`:'';
-    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="results.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].openin)}</a></div></article>`);
+    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="${gmap(a,b,s.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`);
   }
   list.innerHTML=cards.join('');
   list.querySelectorAll('.save-btn').forEach(btn=>{btn.onclick=()=>{toggleSaved(btn.dataset.from,btn.dataset.to,btn.dataset.mode);renderSaved()}});
@@ -738,7 +738,7 @@ function renderHubs(){
           return esc(nm)+' ('+esc(srcOf(S.kind))+', '+esc(srcOf(x.date))+')';
         }).join(' · ')}</p>`
       : '';
-    const plan=p?`<a class="hub-plan" href="results.html?from=talborjt&to=${encodeURIComponent(p.id)}">${esc(T[lang].hubPlan)} →</a>`:'';
+    const plan=p?`<a class="hub-plan" href="results.html?from=${encodeURIComponent(p.id)}&to=${p.id==='talborjt'?'souk':'talborjt'}">${esc(T[lang].hubPlan)} →</a>`:'';
     const emoji=h.kind==='airport'?'✈️':h.kind==='tramEnd'?'🚊':(h.kind==='petitTaxiStation'||h.kind==='taxiRank')?'🚕':(h.kind==='grandTaxiStation'||h.kind==='taxiStand')?'🚐':(p?'🚌':'🚊');
     const behind=`<p class="src hub-note">${esc(h.note[lang]||h.note.en)}</p>${stopLine}${coordLine}<h3 class="hub-leaves">${esc(T[lang].hubLeaves)}</h3><ul class="hub-services">${services}</ul>${destsLine}${srcsLine}`;
     return `<article class="guide-card hub-card" id="hub-${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}<details class="hub-sources-d"><summary>${esc(T[lang].hubSources)}</summary><div class="hub-src-body">${behind}</div></details></div></article>`;
@@ -861,7 +861,7 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
       contribmsg:'What should change? Include what you saw and where.',
       contribsend:'Send for review',
       contribnote:'Status starts as pending. A moderator decides; sending does not publish anything.',
-      reporttitle:'Report a wrong record', reporttable:'Record type', reportid:'Record ID',
+      reporttitle:'Report wrong data', reportplace:'Place', reportmode:'Transport', reportany:'Any / not sure',
       reportreason:'What is wrong?', reportsend:'Send report',
       mycontribs:'My suggestions', myreports:'My reports', settings:'Settings', signouttitle:'Session',
       signinTitle:'Welcome back', signinSub:'Planning never needs an account. Sign in only to suggest a correction or report wrong data, and a person reviews everything before it changes.',
@@ -888,7 +888,7 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
       contribmsg:'Que faut-il changer ? Dites ce que vous avez vu et où.',
       contribsend:'Envoyer pour relecture',
       contribnote:'Le statut commence à « en attente ». Un modérateur décide ; envoyer ne publie rien.',
-      reporttitle:'Signaler un enregistrement faux', reporttable:'Type d’enregistrement', reportid:'ID de l’enregistrement',
+      reporttitle:'Signaler une donnée fausse', reportplace:'Lieu', reportmode:'Transport', reportany:'Tous / je ne sais pas',
       reportreason:'Qu’est-ce qui est faux ?', reportsend:'Envoyer le signalement',
       mycontribs:'Mes suggestions', myreports:'Mes signalements', settings:'Paramètres', signouttitle:'Session',
       signinTitle:'Content de vous revoir', signinSub:'Planifier ne demande jamais de compte. Connectez-vous seulement pour proposer une correction ou signaler des données fausses, et une personne relit tout avant tout changement.',
@@ -925,11 +925,19 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     if (!r.ok) throw new Error(data.error || 'default');
     return data;
   }
+  function fillReportSelects() {
+    const rp = $('rplace'), rm = $('rmode'); if (!rp || !rm) return;
+    const pv = rp.value, mv = rm.value;
+    rp.innerHTML = D.places.map(p => `<option value="${esc(p.id)}">${esc(p[lang])}</option>`).join('');
+    rm.innerHTML = `<option value="">${esc(t().reportany)}</option>` + D.modes.map(m => `<option value="${esc(m.id)}">${esc(m[lang])}</option>`).join('');
+    if (pv) rp.value = pv; if (mv) rm.value = mv;
+  }
   function labels() {
     document.querySelectorAll('#account [data-i], header [data-i="account"]').forEach(el => {
       const v = t()[el.dataset.i];
       if (v) el.textContent = v;
     });
+    fillReportSelects();
   }
   function initials(u) {
     const src = (u.displayName || u.email || '?').trim();
@@ -997,11 +1005,17 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     const card = box;
     const setMode = m => {
       card.classList.toggle('signup-active', m === 'signup');
+      const sp = card.querySelector('.acc-panel-signin'), up = card.querySelector('.acc-panel-signup');
+      const vp = card.querySelectorAll('.acc-visual-panel');
+      if (sp) { sp.inert = m !== 'signin'; sp.setAttribute('aria-hidden', String(m !== 'signin')); }
+      if (up) { up.inert = m !== 'signup'; up.setAttribute('aria-hidden', String(m !== 'signup')); }
+      vp.forEach((el, i) => { const show = (i === 0) === (m === 'signin'); el.inert = !show; el.setAttribute('aria-hidden', String(!show)); });
       $('tab-signin').setAttribute('aria-pressed', String(m === 'signin'));
       $('tab-signup').setAttribute('aria-pressed', String(m === 'signup'));
       $('pick-signin').setAttribute('aria-pressed', String(m === 'signin'));
       $('pick-signup').setAttribute('aria-pressed', String(m === 'signup'));
     };
+    setMode('signin');
     ['tab-signin', 'pick-signin', 'go-signin'].forEach(id => $(id).onclick = () => setMode('signin'));
     ['tab-signup', 'pick-signup', 'go-signup'].forEach(id => $(id).onclick = () => setMode('signup'));
     card.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setMode(b.dataset.go));
@@ -1068,7 +1082,7 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     ev.preventDefault();
     const form = ev.target, btn = form.querySelector('button[type="submit"]');
     const err = $(errId);
-    if (err) { err.hidden = true; }
+    if (err) { err.hidden = true; err.className = 'acc-msg acc-msg-err'; }
     if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = t().loading; }
     try { await fn(); }
     catch (e) { if (err) { err.textContent = errText(e.message); err.hidden = false; } }
@@ -1096,12 +1110,13 @@ addEventListener('scroll',function(){document.querySelector('header').classList.
     loadMine();
   });
   if (rf) rf.onsubmit = ev => submit(ev, 'rerr', async () => {
-    const d = await api('/api/reports',
-      { recordTable: $('rtable').value, recordId: $('rid').value.trim(), reason: $('rreason').value });
+    const p = place($('rplace').value), m = mode($('rmode').value);
+    const where = `Report wrong data — place: ${p ? p.en + ' (' + p.id + ')' : 'unknown'}; transport: ${m ? m.en + ' (' + m.id + ')' : 'any'}. `;
+    const d = await api('/api/contributions', { kind: 'correction', message: where + $('rreason').value.trim() });
     $('rreason').value = '';
     const err = $('rerr'); err.className = 'acc-msg acc-msg-ok'; err.textContent = `${t().sent} ${t()['status_'+d.status]||d.status}`; err.hidden = false;
     loadMine();
   });
-  $('lang')?.addEventListener('click', () => setTimeout(authBox, 0));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#lang')) setTimeout(authBox, 0); });
   api('/api/auth/me').then(d => { user = d.user; authBox(); }).catch(() => authBox());
 })();
