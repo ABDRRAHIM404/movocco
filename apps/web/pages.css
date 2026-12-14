@@ -853,3 +853,20 @@ body[data-page="home"] .ph-dots{position:absolute;bottom:14px;left:50%;transform
 body[data-page="home"] .ph-dots span{width:7px;height:7px;border-radius:50%;background:#c3d0df;transition:background .4s}
 body[data-page="home"] .ph-dots span.on{background:var(--orange)}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-screen{transition:none}}
+
+/* Hero phone cycle fix: CSS-driven, Search 0-5s Compare 5-10s Guide 10-15s */
+body[data-page="home"] .ph-screen{opacity:0;visibility:hidden;animation:phCycle 15s ease-in-out infinite}
+body[data-page="home"] .ph-search{animation-delay:0s}
+body[data-page="home"] .ph-compare{animation-delay:5s}
+body[data-page="home"] .ph-guide{animation-delay:10s}
+@keyframes phCycle{0%{opacity:0;visibility:hidden}4%{opacity:1;visibility:visible}29%{opacity:1;visibility:visible}33.34%{opacity:0;visibility:hidden}100%{opacity:0;visibility:hidden}}
+body[data-page="home"] .ph-dots span{animation:phDot 15s ease-in-out infinite}
+body[data-page="home"] .ph-dots span:nth-child(2){animation-delay:5s}
+body[data-page="home"] .ph-dots span:nth-child(3){animation-delay:10s}
+@keyframes phDot{0%,33.34%,100%{background:#c3d0df}4%,29%{background:var(--orange)}}
+body[data-page="home"] .ph-row{animation:phRow 15s ease-in-out infinite}
+body[data-page="home"] .ph-row:nth-child(1){animation-delay:5s}
+body[data-page="home"] .ph-row:nth-child(2){animation-delay:6.66s}
+body[data-page="home"] .ph-row:nth-child(3){animation-delay:8.33s}
+@keyframes phRow{0%,11.1%,100%{background:rgba(255,255,255,.65);border-color:#dbe4ef;box-shadow:none}1.5%,9.6%{background:#fff;border-color:var(--orange);box-shadow:0 10px 24px rgba(255,118,28,.18)}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-screen,body[data-page="home"] .ph-dots span,body[data-page="home"] .ph-row{animation:none}body[data-page="home"] .ph-search{opacity:1;visibility:visible}}

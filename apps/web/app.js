@@ -1438,5 +1438,4 @@ function bandUpdate(a,b){
 window.__bandUpdate=bandUpdateImpl;window.__bandReady=true;
 (window.__bandQueue||[]).forEach(p=>bandUpdate(p[0],p[1]));window.__bandQueue=[];
 
-// Hero phone: cycle Search -> Compare -> Guide, active option cycles too.
-(function(){const phone=document.querySelector('.phone');if(!phone)return;const screens=[...phone.querySelectorAll('.ph-screen')],dots=[...phone.querySelectorAll('.ph-dots span')],rows=[...phone.querySelectorAll('.ph-row')];if(!screens.length)return;let s=1,a=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;setInterval(()=>{if(document.hidden)return;a=(a+1)%rows.length;rows.forEach((r,i)=>r.classList.toggle('active',i===a))},1600);setInterval(()=>{if(document.hidden)return;s=(s+1)%screens.length;screens.forEach((el,i)=>el.classList.toggle('on',i===s));dots.forEach((el,i)=>el.classList.toggle('on',i===s))},3400)})();
+// Hero phone cycle is CSS-driven (pages.css phCycle) - no JS timer.
