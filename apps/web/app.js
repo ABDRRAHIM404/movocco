@@ -471,13 +471,6 @@ function goHub(id){
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');
   if(b&&b.tagName!=='ARTICLE'){e.preventDefault();goHub(b.dataset.hub)}});
-function hubLegend(win,pts){
-  const box=$('hubs-map-legend');if(!box)return;
-  const outs=pts.map(p=>({p,q:stillPos(win,p)})).filter(o=>o.q.out);
-  const base=place('talborjt')||pts[0];
-  box.innerHTML=outs.length?outs.map((o,i)=>`<li><span class="lg-n">${i+1}</span>${esc(o.p.label)} <b class="lg-arrow" style="--a:${o.q.deg.toFixed(0)}deg" aria-hidden="true">➜</b><span class="lg-dist">${Math.round(kmBetween(base,o.p))} km</span></li>`).join(''):'';
-  box.hidden=!outs.length;
-}
 function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
   const pts=hubsWithCoords();if(!pts.length)return;
@@ -489,7 +482,6 @@ function initHubsMap(){
   const aspect=innerWidth<750?1.55:3.3;
   const win=stillWindow(near.length?near:pts,aspect,400);
   let nOut=0;for(const p of pts){if(stillPos(win,p).out)p.num=String(++nOut)}
-  hubLegend(win,pts);
   if(window.maplibregl&&webglOK()){
     const sw=stillLatLon(win.x,win.y+win.h),ne=stillLatLon(win.x+win.w,win.y);
     try{
@@ -514,7 +506,7 @@ function initHubsMap(){
           b.style.setProperty('--a',q.deg.toFixed(0)+'deg');
           b.style.setProperty('--dy',dy+'px');
           const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-          const s=document.createElement('b');s.textContent=q.out?(p.num||''):p.label;
+          const s=document.createElement('b');s.textContent=p.label;
           b.append(i,s);
           const anchor=q.out?'center':(q.x>78?'right':q.x<22?'left':'center');
           new maplibregl.Marker({element:b,anchor:anchor}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
