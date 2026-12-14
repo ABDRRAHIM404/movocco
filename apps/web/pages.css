@@ -232,3 +232,13 @@ textarea.acc-field{min-height:110px;resize:vertical}
 .lg-arrow{display:inline-block;transform:rotate(var(--a));color:var(--orange);font-size:.8rem}
 .lg-dist{color:#6b7c92;font-weight:700}
 @media (max-width:750px){.hubmap-legend{font-size:.72rem;gap:6px 12px}}
+
+/* Destinations page is now the trip-planning page: the search sits above the grid. */
+.plan-search{padding-top:26px;padding-bottom:6px}
+.plan-search .inline-search{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.plan-search .search-tabs{flex:1 1 100%;display:flex;gap:8px;margin-bottom:4px}
+.plan-search label{flex:1 1 180px}
+.plan-search select{display:block;width:100%;border:0;outline:0;background:transparent;font-weight:800;color:var(--ink);margin-top:6px;font-size:1rem}
+.dest-detail-link{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:800;color:var(--orange-deep)}
+.destination-card h3 a{color:inherit}
+@media (max-width:750px){.plan-search .search-tabs{flex-wrap:wrap}.plan-search .primary-btn{flex:1 1 100%}}

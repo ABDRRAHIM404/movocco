@@ -339,6 +339,13 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(hubsHtml.includes('id="hubs-map"'), 'hubs page carries the map above the grid');
   assert(appSrc.includes('hub-chips') && appSrc.includes('hub-sources-d'), 'hub cards show price chips and a sources disclosure');
   assert(appSrc.includes('goHub'), 'a hub pin jumps to its card');
+  // The nav calls destinations.html "Plan your trip", and that page plans: the route
+  // search sits above the grid and each card plans the journey to that place.
+  assert(appSrc.includes("navDestinations:'Plan your trip'") && appSrc.includes("navDestinations:'Planifier votre voyage'"), 'nav names the planning page in both languages');
+  const destHtml = require('fs').readFileSync(__dirname + '/destinations.html', 'utf8');
+  assert(/<form[^>]+action="results\.html"/.test(destHtml) && destHtml.includes('id="from"') && destHtml.includes('id="to"'), 'destinations page carries the route search');
+  assert(appSrc.includes('results.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
+  assert(appSrc.includes('destination.html?place=${encodeURIComponent(p.id)}'), 'the place page stays reachable from the card');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
