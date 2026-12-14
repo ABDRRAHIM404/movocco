@@ -54,7 +54,7 @@ function stillPos(win,p){
   if(out){const dx=q.x-cx,dy=q.y-cy;
     const k=Math.min(Math.abs((win.w*0.42)/(dx||1e-9)),Math.abs((win.h*0.36)/(dy||1e-9)));
     x=50+dx*k/win.w*100;y=50+dy*k/win.h*100;
-    x=Math.min(96,Math.max(4,x));y=Math.min(92,Math.max(8,y));}
+    x=Math.min(93,Math.max(7,x));y=Math.min(85,Math.max(14,y));}
   const deg=Math.atan2((q.y-cy)/win.h,(q.x-cx)/win.w)*180/Math.PI;
   return {x,y,out,deg};
 }
@@ -75,9 +75,10 @@ function stillMapHtml(pins,el,opt){
     const q=stillPos(win,p);
     const anchor=q.out?'':(q.x<20?' anchor-left':q.x>80?' anchor-right':'');
     return `<button type="button" class="smpin${p.cls?' '+p.cls:''}${q.out?' out':''}${anchor}" style="left:${q.x.toFixed(2)}%;top:${q.y.toFixed(2)}%;--a:${q.deg.toFixed(0)}deg;--dy:${dyOf[i]}px"${p.id?` data-hub="${esc(p.id)}"`:''}><i aria-hidden="true"></i><b>${q.out?esc(p.num||''):esc(p.label)}</b></button>`}).join('');
-  return `<div class="stillmap" role="img" aria-label="${esc(opt.aria||T[lang].maplabel)}">
+  // The attribution sits under the panel, never on it, so no marker can hide it or sit under it.
+  return `<div class="stillwrap"><div class="stillmap" role="img" aria-label="${esc(opt.aria||T[lang].maplabel)}">
 <img class="stillmap-img" src="${STILL_MAP.src}" alt="" width="${STILL_MAP.w}" height="${STILL_MAP.h}" decoding="async" style="width:${(STILL_MAP.w/win.w*100).toFixed(2)}%;height:${(STILL_MAP.h/win.h*100).toFixed(2)}%;left:${(-win.x/win.w*100).toFixed(2)}%;top:${(-win.y/win.h*100).toFixed(2)}%">
-${marks}<span class="stillmap-attr">© OpenStreetMap contributors</span></div>`;
+${marks}</div><span class="stillmap-attr">© OpenStreetMap contributors</span></div>`;
 }
 function mapFallback(el,a,b,reason){el.classList.add('nogl');
   const msg=reason==='tiles'?T[lang].maperr:T[lang].mapoff;
@@ -393,6 +394,7 @@ function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
   const pts=hubsWithCoords();if(!pts.length)return;
   if(_hubsMap){try{_hubsMap.remove()}catch(e){}_hubsMap=null}
+  $('hubs-map-cred')?.remove();
   el.innerHTML='';el.classList.remove('nogl');
   const centre=place('talborjt')||pts[0];
   const near=pts.filter(p=>kmBetween(centre,p)<=9);
@@ -404,9 +406,12 @@ function initHubsMap(){
     const sw=stillLatLon(win.x,win.y+win.h),ne=stillLatLon(win.x+win.w,win.y);
     try{
       _hubsMap=new maplibregl.Map({container:'hubs-map',bounds:[[sw.lon,sw.lat],[ne.lon,ne.lat]],
-        fitBoundsOptions:{padding:0,animate:false},
+        fitBoundsOptions:{padding:0,animate:false},attributionControl:false,
         style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]}});
       _hubsMap.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+      const cred=document.createElement('span');cred.className='stillmap-attr';cred.id='hubs-map-cred';
+      cred.textContent='© OpenStreetMap contributors | MapLibre';
+      el.insertAdjacentElement('afterend',cred);
       _hubsMap.on('load',()=>{
         const done=[];
         for(const p of pts){
@@ -417,13 +422,14 @@ function initHubsMap(){
           done.push({x:q.x,y:q.y,dy});
           const ll=q.out?stillLatLon(win.x+q.x/100*win.w,win.y+q.y/100*win.h):{lat:p.lat,lon:p.lon};
           const b=document.createElement('button');
-          b.type='button';b.className='hubpin'+(q.out?' out':'')+(q.out?'':(q.x<20?' anchor-left':q.x>80?' anchor-right':''));b.dataset.hub=p.id;
+          b.type='button';b.className='hubpin'+(q.out?' out':'');b.dataset.hub=p.id;
           b.style.setProperty('--a',q.deg.toFixed(0)+'deg');
           b.style.setProperty('--dy',dy+'px');
           const i=document.createElement('i');i.setAttribute('aria-hidden','true');
           const s=document.createElement('b');s.textContent=q.out?(p.num||''):p.label;
           b.append(i,s);
-          new maplibregl.Marker({element:b,anchor:'left'}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
+          const anchor=q.out?'center':(q.x>78?'right':q.x<22?'left':'center');
+          new maplibregl.Marker({element:b,anchor:anchor}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
         }
       });
       _hubsMap.on('error',ev=>{

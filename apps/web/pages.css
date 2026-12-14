@@ -183,7 +183,8 @@ textarea.acc-field{min-height:110px;resize:vertical}
 /* ---- Still map: the bundled OSM image used wherever WebGL is missing, and the hubs map ---- */
 .stillmap{position:relative;width:100%;aspect-ratio:3.3;border-radius:18px;overflow:hidden;background:#dfe8ef;border:1px solid var(--line)}
 .stillmap-img{position:absolute;max-width:none;display:block}
-.stillmap-attr{position:absolute;right:6px;bottom:4px;background:rgba(255,255,255,.85);color:#33465c;font-size:.6rem;padding:2px 6px;border-radius:6px}
+.stillwrap{display:flex;flex-direction:column;gap:6px}
+.stillmap-attr{display:block;text-align:right;color:#5b6b80;font-size:.62rem;padding:0 4px}
 .smpin{position:absolute;transform:translate(-50%,calc(-50% + var(--dy,0px)));display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px 5px 7px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;cursor:pointer;z-index:2;font-family:inherit}
 .smpin i{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(243,109,60,.25);display:inline-block;flex:0 0 auto}
 .smpin.b i{background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.22)}
@@ -225,7 +226,6 @@ textarea.acc-field{min-height:110px;resize:vertical}
 .smpin.out,.hubpin.out{width:22px;height:22px;padding:0;border-radius:50%;justify-content:center;border:2px solid #fff;background:var(--orange);box-shadow:0 3px 10px rgba(12,40,80,.28);color:#fff}
 .smpin.out b,.hubpin.out b{display:block;font-size:.66rem;font-weight:900;color:#fff;line-height:1}
 .smpin.out i,.hubpin.out i{display:none}
-.hubpin.anchor-left{margin-left:0}.hubpin.anchor-right{margin-left:-100%}
 .hubmap-legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:12px 4px 0;margin:0;font-size:.76rem;font-weight:750;color:#33465c}
 .hubmap-legend li{display:inline-flex;align-items:center;gap:6px}
 .lg-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;font-size:.66rem;font-weight:900}
