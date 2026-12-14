@@ -309,3 +309,31 @@ textarea.acc-field{min-height:110px;resize:vertical}
 .pickmap-out{margin:12px 0 0;font-size:.84rem;font-weight:750;color:#12314f;min-height:1.2em}
 .pickmap-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 @media (max-width:750px){.pickmap-panel{padding:14px;border-radius:16px}.pickmap-canvas .stillmap{aspect-ratio:1.3}}
+
+/* Homepage consistency pass (body[data-page=home] only; other pages untouched):
+   roadmap steps 1/4 span the row instead of leaving empty columns, contact/road
+   fields lose the double box, featured cards equal height, header fits phones. */
+body[data-page=home] .road-step:not(.road-wide){grid-column:1/-1}
+body[data-page=home] .road-step:not(.road-wide) a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:18px}
+body[data-page=home] .road-step:not(.road-wide) .road-num{margin-bottom:0}
+body[data-page=home] .road-step:not(.road-wide) small{min-height:0}
+body[data-page=home] .road-step:not(.road-wide) em{margin-top:0;white-space:nowrap}
+body[data-page=home] .road-panel .field{background:transparent;border:0;padding:0;border-radius:0}
+body[data-page=home] .road-panel .field small{margin-bottom:6px}
+body[data-page=home] .road-panel textarea{resize:vertical}
+body[data-page=home] .destination-grid{align-items:stretch}
+body[data-page=home] .destination-card{display:flex;border-top:4px solid var(--orange)}
+body[data-page=home] .destination-card-body{display:flex;flex-direction:column;gap:2px}
+body[data-page=home] .transport-strip a{min-width:0;overflow-wrap:anywhere;text-align:center}
+body[data-page=home] .road-phase summary{list-style:none}
+body[data-page=home] .road-phase summary::-webkit-details-marker{display:none}
+body[data-page=home] .road-phase summary::after{content:"+";float:right;font-weight:900;color:var(--orange)}
+body[data-page=home] .road-phase[open] summary::after{content:"–"}
+@media(max-width:560px){
+ body[data-page=home] .road-step:not(.road-wide) a{grid-template-columns:auto 1fr}
+ body[data-page=home] .road-step:not(.road-wide) em{grid-column:2}
+ body[data-page=home] .brand-logo{width:150px}
+ body[data-page=home] .nav-actions{gap:8px}
+ body[data-page=home] .signin{padding:8px 11px}
+ body[data-page=home] .road-controls .swap-btn{margin-inline:auto}
+}

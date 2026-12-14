@@ -348,12 +348,12 @@ function renderHome(){
   }
   const form=$('home-search'), from=$('home-from'), to=$('home-to');
   if(from&&!from.value){const start=place('talborjt');if(start)from.value=start[lang]}
-  const find=v=>{const q=String(v||'').trim().toLowerCase();if(!q)return null;return D.places.find(p=>p.id===q||String(p.en).toLowerCase()===q||String(p.fr).toLowerCase()===q||String(p[lang]).toLowerCase()===q)};
+  const find=v=>{const q=String(v||'').trim().toLowerCase();if(!q)return null;const exact=D.places.find(p=>p.id===q||String(p.en).toLowerCase()===q||String(p.fr).toLowerCase()===q);if(exact)return exact;const part=D.places.filter(p=>String(p.en).toLowerCase().includes(q)||String(p.fr).toLowerCase().includes(q));return part.length===1?part[0]:null};
   if(form&&from&&to){
     form.onsubmit=ev=>{
       ev.preventDefault();
       const a=find(from.value), b=find(to.value);
-      if(!a||!b||a===b){const el=$('toast');if(el){el.textContent=T[lang].homeNoMatch;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200)}return}
+      if(!a||!b||a===b){const el=$('toast');if(el){el.textContent=T[lang].homeNoMatch;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),3200)}return}
       location.href=`results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`;
     };
   }
@@ -368,21 +368,23 @@ function roadRows(a,b){
   const route=D.routes[[a.id,b.id].sort().join('|')];const byMode={};
   if(route)for(const o of route.options)byMode[o.mode]=o;
   const mk=(id)=>{const m=mode(id),o=byMode[id];
-    if(o)return{id,icon:m.icon,name:m[lang],fare:o.fare,label:(o.fareLabel&&o.fareLabel[lang])||m.fareLabel[lang],note:o.note?o.note[lang]:''};
-    if(id==='alsa'||id==='amalway')return{id,icon:m.icon,name:m[lang],fare:null,label:T[lang].unknown,note:T[lang].roadNoLine};
-    return{id,icon:m.icon,name:m[lang],fare:m.fare,label:m.fareLabel[lang],note:''}};
+    if(o)return{id,icon:m.icon,name:m[lang],fare:o.fare,label:(o.fareLabel&&o.fareLabel[lang])||'',note:o.note?o.note[lang]:''};
+    if(id==='alsa'||id==='amalway')return{id,icon:m.icon,name:m[lang],fare:null,label:'',note:T[lang].roadNoLine};
+    if(m.fare===null)return{id,icon:m.icon,name:m[lang],fare:null,label:m.fareLabel[lang],note:'',priceText:m.showLabel?T[lang].metered:T[lang].unknown};
+    return{id,icon:m.icon,name:m[lang],fare:m.fare,label:'',note:''}};
   let rows=[mk('alsa'),mk('amalway'),mk('petit'),mk('grand')];
-  if(route&&route.walkKm){const m=mode('walk');rows.push({id:'walk',icon:m.icon,name:m[lang],fare:0,label:m.fareLabel[lang],note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`})}
+  if(route&&route.walkKm){const m=mode('walk');rows.push({id:'walk',icon:m.icon,name:m[lang],fare:0,label:'',note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`})}
   else rows.push(mk('app'));
   rows.sort((x,y)=>(x.fare??999)-(y.fare??999));return rows}
 function renderRoads(){
   const scene=$('roads-scene'),from=$('road-from'),to=$('road-to');if(!scene||!from||!to)return;
   for(const sel of[from,to]){const v=sel.value;sel.innerHTML=D.places.map(p=>`<option value="${esc(p.id)}">${esc(p[lang])}</option>`).join('');if(v)sel.value=v}
-  if(!from.value)from.value='talborjt';if(!to.value||to.value===from.value)to.value='souk';
+  if(!from.value)from.value='talborjt';if(!to.value)to.value=from.value==='souk'?'talborjt':'souk';
+  if(to.value===from.value)to.value=from.value==='talborjt'?'souk':'talborjt';
   const a=place(from.value),b=place(to.value);if(!a||!b)return;
   const rows=roadRows(a,b);
   scene.innerHTML=`<div class="roads-origin"><span>⌖</span><b>${esc(a[lang])}</b><small>→ ${esc(b[lang])}</small></div><div class="roads-fan">`+
-   rows.map((r,i)=>`<a class="road3d" style="--i:${i};--tilt:${(i-2)*7}deg" href="results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="road3d-surface" aria-hidden="true"></span><span class="road3d-card"><span class="road3d-icon" aria-hidden="true">${r.icon}</span><b>${esc(r.name)}</b><strong class="road3d-price">${esc(r.fare===null?T[lang].unknown:(r.fare===0?T[lang].free:r.fare+' DH'))}</strong><small>${esc(r.label)}</small>${r.note?`<small class="road3d-note">${esc(r.note)}</small>`:''}${i===0&&r.fare!==null?`<em class="badge">${esc(T[lang].cheapest)}</em>`:''}</span></a>`).join('')+'</div>';
+   rows.map((r,i)=>`<a class="road3d" style="--i:${i};--tilt:${(i-2)*7}deg" href="results.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="road3d-surface" aria-hidden="true"></span><span class="road3d-card"><span class="road3d-icon" aria-hidden="true">${r.icon}</span><b>${esc(r.name)}</b><strong class="road3d-price">${esc(r.priceText||(r.fare===null?T[lang].unknown:(r.fare===0?T[lang].free:r.fare+' DH')))}</strong>${r.label?`<small>${esc(r.label)}</small>`:''}${r.note?`<small class="road3d-note">${esc(r.note)}</small>`:''}${i===0&&r.fare!==null?`<em class="badge">${esc(T[lang].cheapest)}</em>`:''}</span></a>`).join('')+'</div>';
   if(!scene.dataset.wired){scene.dataset.wired='1';from.onchange=renderRoads;to.onchange=renderRoads;
     const sw=$('road-swap');if(sw)sw.onclick=()=>{const v=from.value;from.value=to.value;to.value=v;renderRoads()}}}
 function showNearestHubs(origin){
