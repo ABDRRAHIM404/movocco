@@ -546,6 +546,26 @@ function renderPlanForm(){
 // Map picker. Tapping anywhere snaps to the nearest stop we hold, shows the walk leg with its
 // distance and walking time, and confirms that stop into From or To. It always uses the bundled
 // still map, so it behaves the same with or without WebGL, and it never asks for location.
+// Chips on the still map are measured at their real size and then pushed apart until no two
+// boxes touch, so no label hides behind another and none is cut short.
+function separateLabels(el){
+  const pins=[...el.querySelectorAll('.smpin')].filter(p=>!p.classList.contains('out'));
+  if(!pins.length) return;
+  pins.forEach(p=>p.style.setProperty('--dy','0px'));
+  const H=Math.round(pins[0].getBoundingClientRect().height)||22;
+  const step=H+4;
+  pins.sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+  const placed=[];
+  for(const p of pins){
+    let b=p.getBoundingClientRect();
+    const tries=[0,step,-step,2*step,-2*step,3*step,-3*step,4*step,-4*step];
+    let dy=tries.find(t=>!placed.some(o=>Math.abs(o.x-b.left)<Math.min(o.w,b.width)-2&&Math.abs(o.y-(b.top+t))<H+2));
+    if(dy===undefined)dy=0;
+    p.style.setProperty('--dy',dy+'px');
+    b=p.getBoundingClientRect();
+    placed.push({x:b.left,y:b.top,w:b.width});
+  }
+}
 function openMapPicker(which){
   const box=$('pickmap'), canvas=$('pickmap-canvas'), out=$('pickmap-out'), ok=$('pickmap-ok');
   if(!box||!canvas) return;
@@ -563,9 +583,17 @@ function openMapPicker(which){
   const pcx=med(px.map(p=>p.x)),pcy=med(px.map(p=>p.y));
   const win={x:Math.min(Math.max(pcx-pw/2,0),Math.max(STILL_MAP.w-pw,0)),
              y:Math.min(Math.max(pcy-ph/2,0),Math.max(STILL_MAP.h-ph,0)),w:pw,h:ph};
-  const pins=D.places.map(p=>({lat:p.lat,lon:p.lon,label:p[lang]}));
+  // The picker's chips carry the place name only: the readout under the map and the field note
+  // both give the full name, and the short chip leaves room for its neighbours.
+  const short=p=>p[lang].replace(/\s*\([^)]*\)\s*$/,'');
+  const pins=D.places.map(p=>({lat:p.lat,lon:p.lon,label:short(p)}));
   canvas.innerHTML=stillMapHtml(pins,canvas,{win:win,aria:T[lang].pickTitle});
   box.hidden=false;
+  // The panel animates in, so a first measurement can be taken at a transitional size. Measure
+  // again on the next frame and once more after the panel has settled.
+  separateLabels(canvas);
+  requestAnimationFrame(()=>separateLabels(canvas));
+  setTimeout(()=>separateLabels(canvas),180);
   const title=$('pickmap-title'); if(title) title.textContent=T[lang].pickTitle;
   const hint=$('pickmap-hint'); if(hint) hint.textContent=T[lang].pickHint;
   const cancel=$('pickmap-cancel'); if(cancel) cancel.textContent=T[lang].pickCancel;

@@ -337,3 +337,8 @@ body[data-page=home] .road-phase[open] summary::after{content:"–"}
  body[data-page=home] .signin{padding:8px 11px}
  body[data-page=home] .road-controls .swap-btn{margin-inline:auto}
 }
+
+/* Picker map: a chip never truncates, and on a phone the map is small, so the chips are set a
+   little tighter and the JS separation pass nudges them apart. */
+#pickmap-canvas .smpin b{max-width:none;overflow:visible;text-overflow:clip}
+@media (max-width:750px){#pickmap-canvas .smpin{font-size:.62rem;padding:3px 7px 3px 5px}}
