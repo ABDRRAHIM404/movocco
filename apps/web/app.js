@@ -338,11 +338,11 @@ function renderHome(){
   if(dl) dl.innerHTML=D.places.map(p=>`<option value="${esc(p[lang])}">`).join('');
   const strip=$('home-strip');
   if(strip){
-    const items=[['mode-alsa','🚌','alsa'],['mode-amalway','🚊','amalway'],['mode-petit','🚕','petit'],['mode-grand','🚐','grand'],['mode-airport','🚍','airport']];
-    strip.innerHTML=items.map(([id,emoji,key])=>{
+    const items=[['mode-alsa','alsa','ALSA city bus in Agadir','Bus urbain ALSA à Agadir'],['mode-amalway','amalway','Amalway Trambus station in Agadir','Station du Trambus Amalway à Agadir'],['mode-petit','petit','Orange-red petit taxi in Agadir','Petit taxi orange-rouge à Agadir'],['mode-grand','grand','Grand taxi in Agadir','Grand taxi à Agadir'],['mode-airport','airport','Agadir Al Massira airport, for the airport shuttle','Aéroport Agadir Al Massira, pour la navette aéroport']];
+    strip.innerHTML=items.map(([id,key,altEn,altFr])=>{
       const m=D.modes.find(x=>x.id===key);
-      return `<a href="transport.html#${id}"><span aria-hidden="true">${emoji}</span>${esc(m?m[lang]:key)}</a>`;
-    }).join('')+`<a href="transport.html"><span aria-hidden="true">＋</span>${esc(T[lang].navTransport)}</a>`;
+      return `<a href="transport.html#${id}"><img src="assets/transport/${key}.jpg" alt="${esc(lang==='fr'?altFr:altEn)}" width="640" height="420" loading="lazy"><span>${esc(m?m[lang]:key)}</span></a>`;
+    }).join('')+`<a href="transport.html"><img src="assets/transport/guide.jpg" alt="${esc(lang==='fr'?'Gare routière d\'Agadir':'Agadir bus station')}" width="640" height="420" loading="lazy"><span>${esc(T[lang].navTransport)}</span></a>`;
   }
   const feat=$('featured-destinations');
   if(feat){

@@ -383,3 +383,10 @@ body[data-page=home] .hero{min-height:0}
 body[data-page=home] .hero-inner{padding-bottom:64px}
 body[data-page=home] .below-hero{padding-top:56px}
 @media(max-width:750px){body[data-page=home] .hero{min-height:0}body[data-page=home] .hero-inner{padding-bottom:48px}body[data-page=home] .below-hero{padding-top:40px}}
+
+/* Real transport photos (Wikimedia Commons, credits in index.html). */
+body[data-page=home] .transport-strip a{padding:0 0 14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+body[data-page=home] .transport-strip img{width:100%;aspect-ratio:640/420;object-fit:cover;border-bottom:3px solid var(--orange)}
+body[data-page=home] .transport-strip a span{font-size:.82rem;padding:0 8px}
+body[data-page=home] .photo-credits{font-size:.72rem;color:var(--muted);margin:-8px 0 26px;line-height:1.6}
+body[data-page=home] .photo-credits a{text-decoration:underline}
