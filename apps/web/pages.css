@@ -458,3 +458,41 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
    in the flow instead of over the last line. */
 .road3d-card{min-height:0;padding-bottom:16px}
 .road3d-card .badge{align-self:flex-start;margin-top:6px}
+
+/* The Five roads stage: origin dot, the hub it snaps to, five roads drawn out of it, each one
+   ending in a card with the mode, its price and where that price came from. CSS only. */
+.road-stage{position:relative;padding:6px 0 2px}
+.rs-origin{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;position:relative}
+.rs-origin b{font-size:1rem;color:#fff}
+.rs-origin small{color:#ffd9c4;font-size:.8rem;font-weight:700}
+.rs-dot{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(243,109,60,.45);flex:0 0 auto}
+.rs-ring{position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:2px solid var(--orange);opacity:0}
+.rs-play .rs-dot{animation:rsPulse .9s ease-out 2}
+.rs-play .rs-ring{animation:rsRing .8s ease-out .25s 1 both}
+@keyframes rsPulse{0%{box-shadow:0 0 0 0 rgba(243,109,60,.5)}70%{box-shadow:0 0 0 12px rgba(243,109,60,0)}100%{box-shadow:0 0 0 0 rgba(243,109,60,0)}}
+@keyframes rsRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.4)}}
+.rs-roads{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.rs-roads:before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(243,109,60,.65),rgba(243,109,60,.12));transform-origin:top;transform:scaleY(0)}
+.rs-play .rs-roads:before{animation:rsGrow .5s ease-out .15s both}
+@keyframes rsGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.rs-road{display:grid;grid-template-columns:46px minmax(0,660px);align-items:center;gap:0;position:relative}
+.rs-link{position:relative;height:3px;background:linear-gradient(90deg,var(--orange),rgba(243,109,60,.35));transform-origin:left;transform:scaleX(0)}
+.rs-link:after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.rs-play .rs-link{animation:rsDraw .3s ease-out both;animation-delay:calc(260ms + var(--i,0) * 110ms)}
+@keyframes rsDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rs-card{max-width:660px;display:flex;gap:11px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:0 6px 16px rgba(12,40,80,.08);min-width:0}
+.rs-card:hover{border-color:var(--orange)}
+.rs-card:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.rs-icon{font-size:1.15rem;line-height:1.2}
+.rs-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rs-name{font-size:.88rem;font-weight:800;color:var(--navy)}
+.rs-price{font-size:.95rem;color:var(--orange-deep)}
+.rs-src{font-size:.74rem;color:#6b7890;line-height:1.35}
+.rs-dest{margin:12px 0 0;font-size:.82rem;color:#c3d2e6}
+.rs-dest b{color:#fff}
+.rs-play .rs-card{animation:rsIn .34s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(300ms + var(--i,0) * 110ms)}
+@keyframes rsIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rs-play .rs-dot,.rs-play .rs-ring,.rs-play .rs-roads:before,.rs-play .rs-link,.rs-play .rs-card{animation:none}
+  .rs-roads:before{transform:scaleY(1)}.rs-link{transform:scaleX(1)}
+}
