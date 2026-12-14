@@ -151,14 +151,14 @@ prices:[
 {en:"Petit taxi / grand taxi / car rental / scooter / transfers — unknown",fr:"Petit taxi / grand taxi / location / scooter / transferts — inconnu",note:{en:"Agree the price before, or check the app.",fr:"Convenez du prix avant, ou vérifiez l'app."}}
 ],
 phrases:[
-{fr:"Bonjour, où est l'arrêt de bus le plus proche ?",en:"Hello, where is the nearest bus stop?"},
-{fr:"Ce bus va-t-il à Souk El Had ?",en:"Does this bus go to Souk El Had?"},
-{fr:"Un ticket, s'il vous plaît. Combien ça coûte ?",en:"One ticket, please. How much is it?"},
-{fr:"Pouvez-vous mettre le compteur, s'il vous plaît ?",en:"Can you turn on the meter, please?"},
-{fr:"Combien pour aller à la Marina ?",en:"How much to go to the Marina?"},
-{fr:"Arrêtez-vous ici, s'il vous plaît.",en:"Please stop here."},
-{fr:"Où puis-je prendre la navette pour l'aéroport ?",en:"Where can I catch the airport shuttle?"},
-{fr:"Merci beaucoup, au revoir !",en:"Thank you very much, goodbye!"}
+{darija:"Salam, fin kayna a9rab ma7atta dyal l'bus?",ar:"سلام، فين كاينة أقرب محطة ديال الباص؟",en:"Hello, where is the nearest bus stop?",fr:"Bonjour, où est l'arrêt de bus le plus proche ?"},
+{darija:"Wach had l'bus kaymchi l Souk El Had?",ar:"واش هاد الباص كيمشي لسوق الأحد؟",en:"Does this bus go to Souk El Had?",fr:"Ce bus va au Souk El Had ?"},
+{darija:"Wa7ed ticket, afak. Bshhal?",ar:"واحد تيكي، عافاك. بشحال؟",en:"One ticket, please. How much is it?",fr:"Un ticket, s'il vous plaît. C'est combien ?"},
+{darija:"Afak, cha3el l'compteur.",ar:"عافاك، شعل الكونتور.",en:"Can you turn on the meter, please?",fr:"Mettez le compteur, s'il vous plaît."},
+{darija:"Bshhal bach nmchi l Marina?",ar:"بشحال باش نمشي للمارينا؟",en:"How much to go to the Marina?",fr:"C'est combien pour aller à la Marina ?"},
+{darija:"Hbes hna, afak.",ar:"حبس هنا، عافاك.",en:"Please stop here.",fr:"Arrêtez ici, s'il vous plaît."},
+{darija:"Fin n9der nakhod l'bus dyal l'matar?",ar:"فين نقدر ناخد الباص ديال المطار؟",en:"Where can I catch the bus to the airport?",fr:"Où je peux prendre le bus pour l'aéroport ?"},
+{darija:"Shukran bzzaf, bslama!",ar:"شكراً بزاف، بالسلامة!",en:"Thank you very much, goodbye!",fr:"Merci beaucoup, au revoir !"}
 ]};
 // Compatibility for concurrent backend (server.js): derived, no extra data invented.
 window.MOVOCCO.priceRows=window.MOVOCCO.prices;
