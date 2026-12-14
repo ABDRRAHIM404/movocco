@@ -299,7 +299,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const cssSrc = require('fs').readFileSync(__dirname + '/style.css', 'utf8');
   assert(cssSrc.includes('.mdet') && cssSrc.includes('.conf') && cssSrc.includes('.mnotv'), 'mode detail css present');
   // Tile-failure fallback (Instinct #review 596): error listener, EN/FR message, offline note suppressed.
-  assert(appSrc.includes("maperr:'The map could not load its tiles") && appSrc.includes('maperr:'), 'maperr strings present');
+  assert(appSrc.includes("maperr:'Still sketch of the two stops") && appSrc.includes("mapoff:'Still sketch of the two stops"), 'both fallback notes present');
   assert(appSrc.includes("_map.on('error'") && appSrc.includes("mapFallback(el,a,b,'tiles')"), 'tile error falls back to stop card');
   assert(appSrc.includes('mapCard(a,b,reason===\'tiles\')'), 'offline note suppressed on tile failure');
   // Every page and every local asset it references must be in the STATIC whitelist,
@@ -330,6 +330,15 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const panel = (chrome.match(/<div class="more-panel">([\s\S]*?)<\/div>/) || [])[1] || '';
   assert(panel.includes('href="account.html"') && panel.includes('href="saved.html"'), 'overflow panel holds account and saved');
   assert((panel.match(/<a /g) || []).length === 2, 'overflow panel holds nothing else');
+  // Hubs page: the map at the top, its bundled still-map fallback, and the card front
+  // that shows chips and hides everything else behind a Sources disclosure.
+  assert(STATIC_FILES.includes('assets/map-agadir-area.webp'), 'bundled still map is served');
+  assert(appSrc.includes("assets/map-agadir-area.webp"), 'app.js points at the bundled still map');
+  assert(appSrc.includes('stillMapHtml') && appSrc.includes('initHubsMap'), 'both maps fall back to the bundled image');
+  const hubsHtml = require('fs').readFileSync(__dirname + '/hubs.html', 'utf8');
+  assert(hubsHtml.includes('id="hubs-map"'), 'hubs page carries the map above the grid');
+  assert(appSrc.includes('hub-chips') && appSrc.includes('hub-sources-d'), 'hub cards show price chips and a sources disclosure');
+  assert(appSrc.includes('goHub'), 'a hub pin jumps to its card');
   server.close();
   console.log('ALL TESTS PASS');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

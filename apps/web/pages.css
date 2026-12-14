@@ -179,3 +179,42 @@ textarea.acc-field{min-height:110px;resize:vertical}
 .more-panel a:hover,.more-panel a.current{background:#f4f7fc;color:var(--orange)}
 @media(max-width:750px){.more-menu{display:none}}
 @media(min-width:751px){.nav-links a.navm{display:none}}
+
+/* ---- Still map: the bundled OSM image used wherever WebGL is missing, and the hubs map ---- */
+.stillmap{position:relative;width:100%;aspect-ratio:3.3;border-radius:18px;overflow:hidden;background:#dfe8ef;border:1px solid var(--line)}
+.stillmap-img{position:absolute;max-width:none;display:block}
+.stillmap-attr{position:absolute;right:6px;bottom:4px;background:rgba(255,255,255,.85);color:#33465c;font-size:.6rem;padding:2px 6px;border-radius:6px}
+.smpin{position:absolute;transform:translate(-50%,calc(-50% + var(--dy,0px)));display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px 5px 7px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;cursor:pointer;z-index:2;font-family:inherit}
+.smpin i{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(243,109,60,.25);display:inline-block;flex:0 0 auto}
+.smpin.b i{background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.22)}
+.smpin.out i,.hubpin.out i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--orange);border-radius:2px;box-shadow:none;background:none;transform:rotate(var(--a))}
+.smpin.is-current,.hubpin.is-current{outline:3px solid var(--orange);outline-offset:2px}
+#map.nogl{height:auto;padding:14px;background:#fff}
+.hubmap-wrap{padding-top:0;padding-bottom:34px}
+.hubmap{position:relative;height:360px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#dfe8ef}
+.hubmap .maplibregl-map{border-radius:20px}
+.hubmap.nogl{height:auto;padding:14px;background:#fff}
+.hubpin{margin-top:var(--dy,0px);display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px 5px 7px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;cursor:pointer;font-family:inherit}
+.hubpin i{width:10px;height:10px;border-radius:50%;background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.22);display:inline-block;flex:0 0 auto}
+/* Hub cards: scannable front, everything else behind a Sources disclosure. */
+.hub-card .hub-body{min-width:0}
+.hub-chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:12px 0 12px}
+.hub-chip{display:inline-flex;align-items:center;gap:7px;background:#f2f6fb;border:1px solid #e2e9f2;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:750;color:#12314f}
+.hub-chip span{color:#c2410c;font-weight:850}
+.hub-plan{display:inline-block;font-size:.85rem;font-weight:850;color:var(--orange-deep)}
+.hub-sources-d{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.hub-sources-d summary{cursor:pointer;font-size:.8rem;font-weight:850;color:#4b6078}
+.hub-sources-d summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.hub-src-body{padding-top:10px}
+.guide-card.is-current{outline:2px solid var(--orange);outline-offset:3px;box-shadow:0 12px 34px rgba(243,109,60,.18)}
+@media (max-width:750px){
+  .hubmap{height:240px}
+  .transport-guides{gap:12px}
+  .hub-card{padding:14px;gap:12px;border-radius:16px}
+  .hub-card .guide-emoji{width:40px;height:40px;font-size:1.15rem;border-radius:12px}
+  .hub-card h2{font-size:1.05rem;margin-bottom:6px}
+  .hub-chips{margin:8px 0 10px;gap:6px}
+  .hub-chip{font-size:.72rem;padding:5px 9px}
+  .smpin{font-size:.66rem;padding:4px 8px 4px 6px}
+  .stillmap{aspect-ratio:1.55}
+}
