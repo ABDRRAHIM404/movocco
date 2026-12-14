@@ -1066,17 +1066,20 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 .wis-tipk{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#ffb37a}
 .wis-tip p:last-child{margin:8px 0 0;font-size:1rem;line-height:1.55;color:#fff}
 .wisdom-tap{margin:36px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:#a9c6e8}
-.wisdom-phrases{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.wisdom .flip{min-height:44px;background:none;border:0;padding:0;cursor:pointer;perspective:600px;font:inherit}
-.wisdom .flip-inner{position:relative;display:block;transition:transform .5s;transform-style:preserve-3d}
-.wisdom .flip.flipped .flip-inner,.wisdom .flip:hover .flip-inner,.wisdom .flip:focus-visible .flip-inner{transform:rotateX(180deg)}
-.wisdom .flip-face{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:10px 16px;font-size:.9rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;white-space:nowrap}
-.wisdom .flip-face span{color:#a9c6e8}
-.wisdom .flip-back{position:absolute;inset:0;justify-content:center;transform:rotateX(180deg);background:var(--orange,#ff761c);border-color:transparent;color:#0a2547;font-weight:700}
+.wisdom-phrases{margin-top:52px;margin-bottom:52px;display:flex;flex-wrap:wrap;gap:52px 8px}
+.wisdom .flip{position:relative;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:inherit;z-index:1}
+.wisdom .flip:hover,.wisdom .flip.flipped,.wisdom .flip:focus-visible{z-index:6}
+.wisdom .flip-face{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:10px 16px;font-size:.9rem;white-space:nowrap}
+.wisdom .flip-copy{position:absolute;left:50%;display:flex;align-items:center;gap:7px;white-space:nowrap;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.25,1.2),opacity .3s;backface-visibility:hidden}
+.wisdom .flip-copy small{font-family:ui-monospace,Menlo,monospace;font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.wisdom .flip-up{bottom:calc(100% + 8px);background:var(--orange,#ff761c);color:#0a2547;transform:translate(-50%,10px) rotateX(90deg);transform-origin:bottom}
+.wisdom .flip-down{top:calc(100% + 8px);background:#fff;color:#0a2547;transform:translate(-50%,-10px) rotateX(-90deg);transform-origin:top}
+.wisdom .flip-copy span{color:inherit;opacity:.8}
+.wisdom .flip:hover .flip-copy,.wisdom .flip.flipped .flip-copy,.wisdom .flip:focus-visible .flip-copy{opacity:1;transform:translate(-50%,0) rotateX(0)}
 .wisdom-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .wis-img{margin:0;overflow:hidden;border-radius:999px 999px 20px 20px;will-change:transform}
 .wis-img img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block}
 .wis-img2{margin-top:80px}
 @media(min-width:1024px){.wisdom{padding:64px 0}.wisdom-inner{padding:0 40px}.wisdom-grid{grid-template-columns:1fr 1fr;gap:64px}}
 @media(max-width:640px){.wisdom{padding:44px 0}.wis-img2{margin-top:40px}.wisdom-label span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){.wisdom .flip-inner{transition:none}.wis-img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.wisdom .flip-copy{transition:none}.wis-img{transform:none!important}}
