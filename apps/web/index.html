@@ -1,16 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081c33">
+<meta name="theme-color" content="#FAF9F6">
 <title>Movocco — Travel · Plan · Explore Morocco</title><meta name="description" content="Plan trips in Agadir: bus, Amalway Trambus, taxi, walking and ride apps. Verified prices with sources.">
-<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+</head><body>
 <a class="skip" href="#plan" data-i="skip">Skip to trip planner</a>
-<header><a class="brand" href="#"><img src="logo-dark.png" alt="Movocco — Travel Plan Explore Morocco"></a>
+<header><a class="brand" href="#"><img src="logo-dark.png" alt="Movocco — Travel Plan Explore Morocco" width="720" height="157" fetchpriority="high"></a>
 <nav aria-label="Primary" data-i-aria="navprimary"><a href="#plan" data-i="plan">Plan</a><a href="destinations.html" data-i="destAll">All destinations</a><a href="#guide" data-i="guide">Guide</a><a href="#prices" data-i="prices">Prices</a><a href="#phrases" data-i="phrases">French phrases</a><a href="#account" data-i="account">Account</a></nav>
 <button id="lang" aria-label="Switch to French">FR</button></header>
 <main>
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">AGADIR · MOROCCO</p>
 <h1 data-i="h1">Travel · Plan ·<br><em>Explore Morocco.</em></h1>
 <p class="sub" data-i="sub">Bus, Trambus, taxi, walking and ride apps — compared with verified prices, sources and checked dates. No invented fares.</p>
-<div class="chips"><span>🚌 <span data-i="chipTransport">Transport</span></span><span>📍 <span data-i="chipDest">Destinations</span></span><span>🗓 <span data-i="chipPlanner">Trip Planner</span></span></div><div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span data-i="statStations">Amalway stations</span></div><div><b>41</b><span data-i="statLines">Alsa lines</span></div></div><p class="photo-note" data-i="photonote">No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.</p></div>
+<div class="chips"><span data-i="chipTransport">Transport</span><span data-i="chipDest">Destinations</span><span data-i="chipPlanner">Trip Planner</span></div><div class="stats"><div><b>5 DH</b><span data-i="s1">city bus & Trambus</span></div><div><b>34</b><span data-i="statStations">Amalway stations</span></div><div><b>41</b><span data-i="statLines">Alsa lines</span></div></div><p class="photo-note" data-i="photonote">No photograph here on purpose: the previous background was a design mockup of another screen, not a picture of Agadir, so it has been removed rather than replaced with a stock image.</p></div>
 <div class="planner" id="plan"><h2 data-i="plan2">Plan your trip</h2>
 <label class="field field-wide"><span data-i="search">Search places</span><input id="search" type="search" placeholder="Souk, Marina, airport…" data-i-ph="searchph" autocomplete="off"></label>
 <div class="pairs">
@@ -23,6 +28,7 @@
 
 <section class="mapwrap"><div class="maphead"><h2 data-i="map">Agadir map</h2><span data-i="mapnote">OpenStreetMap · pins are ALSA bus stops from the dataset</span></div>
 <div id="map" role="region" aria-label="Map of Agadir with ALSA bus stop pins" data-i-aria="maplabel" aria-live="polite"></div><div id="results" aria-live="polite"></div></section>
+<figure class="band"><img src="agadir-hero.jpg" alt="" width="1748" height="634" loading="lazy" decoding="async"></figure>
 
 <section id="guide"><h2 data-i="guide2">Guide — popular trips</h2><div id="trips" class="grid"></div>
 <h2 data-i="modes">Ways to move</h2><div id="modes" class="grid"></div></section>

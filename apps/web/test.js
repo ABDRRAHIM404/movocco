@@ -188,11 +188,14 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const noCsrf = await fetch(base + '/api/auth/signin', { method: 'POST',
     headers: { 'Content-Type': 'application/json' }, body: '{}' });
   assert([403, 503].includes(noCsrf.status), 'POST without CSRF header rejected (or auth unconfigured)');
-  // Web storage holds the saved-journeys list and nothing else: no token or session
-  // material may reach it (the original blanket ban was a proxy for exactly that).
+  // Web storage may hold the saved-journeys list and the language preference, and
+  // nothing else: no token or session material can reach it.
   const storageLines = appJs.split('\n').filter(l => /localStorage|sessionStorage/.test(l));
-  assert(storageLines.length > 0 && storageLines.every(l => l.includes('SAVED_KEY')), 'web storage only for the saved list');
-  assert(!/token|session|auth|password/i.test(storageLines.join(' ')), 'no token or session material in web storage');
+  assert(storageLines.length > 0 && storageLines.every(l => /SAVED_KEY|movocco-lang/.test(l)), 'web storage only for the saved list and language');
+  assert(!/sessionStorage/.test(appJs), 'no sessionStorage');
+  const storageCode = storageLines.map(l => l.replace(/\/\/.*$/, '')).join(' ');
+  assert(!/token|session|auth|password/i.test(storageCode), 'no token or session material in web storage');
+  assert(appJs.includes("localStorage.getItem('movocco-lang')"), 'language persists across reload');
   assert(appJs.includes('X-Movocco-Auth') && appJs.includes('/api/auth/me'), 'UI uses cookie session endpoints');
   assert(appJs.includes('esc(i.payload') && appJs.includes('esc(i.reason)'), 'contribution/report text escaped (XSS)');
   assert(index.includes('id="account"') && index.includes('id="contribform"') && index.includes('id="reportform"'), 'account UI present');
