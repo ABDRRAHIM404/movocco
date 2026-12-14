@@ -309,7 +309,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
       const lab = m.fareLabel.en;
       assert(/2 DH start/.test(lab) && /2 DH\/km/.test(lab) && /3 DH\/km/.test(lab), 'petit owner meter rates');
       assert(m.showLabel === true, 'petit shows the rate, not a computed fare');
-      assert(typeof m.source === 'object' && /checked locally/i.test(m.source.en) && /v[ée]rification locale|localement/i.test(m.source.fr), 'petit source neutral checked-locally EN and FR');
+      assert(typeof m.source === 'object' && /14 Dec 2026/.test(m.source.en) && /14 déc\. 2026/.test(m.source.fr), 'petit source is a simple date EN and FR');
     }
     else assert(!/\b\d+\s?DH\b/.test(m.detail.en + m.notverified.en), id + ' no invented fare figure');
   }
