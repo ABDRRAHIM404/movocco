@@ -1002,3 +1002,39 @@ body[data-page="home"] .how-phone .ph-row,body[data-page="home"] .how-phone-m .p
  body[data-page="home"] .how-phone{margin:0;width:290px}
 }
 @media(prefers-reduced-motion:reduce){.how-step,.how-progress i{transition:none}.how-step{opacity:1}}
+
+/* Compact homepage sections: less empty space (owner 2026-12-14) */
+body[data-page="home"] main>section.container{padding-top:56px;padding-bottom:56px}
+body[data-page="home"] .section-heading{padding-top:20px;margin-bottom:28px}
+body[data-page="home"] .below-hero{padding-top:48px}
+.arrival{padding:56px 0}
+.arrival-grid{margin-top:36px;gap:40px}
+.arrival-copy p{margin-top:20px}
+@media(min-width:1024px){.arrival{padding:64px 0}.arrival-grid{gap:56px}}
+.every-way{padding:48px 0 56px}
+.every-head{margin:32px 0 32px}
+.every-head p{margin-top:16px}
+@media(min-width:1024px){.every-way{padding:56px 0 64px}}
+.how-sec{padding:48px 0 56px}
+.how-head h2{margin:18px 0 4px}
+.how-step{padding:32px 0 32px 40px}
+@media(min-width:1024px){
+ .how-sec{padding:56px 0 64px}
+ .how-grid{gap:48px}
+ .how-step{min-height:52vh;padding:28px 0 28px 48px}
+ .how-sticky{top:96px;height:calc(100vh - 120px)}
+}
+body[data-page="home"] .cta-wrap{padding-bottom:56px}
+body[data-page="home"] .cta-band{padding:36px}
+body[data-page="home"] .footer{padding:48px 0 28px}
+body[data-page="home"] .faq{padding:18px 22px}
+body[data-page="home"] .faq-list{gap:10px;margin-bottom:20px}
+@media(max-width:750px){
+ body[data-page="home"] main>section.container{padding-top:44px;padding-bottom:44px}
+ body[data-page="home"] .section-heading{margin-bottom:22px}
+ .arrival{padding:44px 0}.arrival-grid{margin-top:28px;gap:28px}
+ .every-way{padding:40px 0 48px}.every-head{margin:24px 0}
+ .how-sec{padding:40px 0 48px}.how-step{padding:26px 0 26px 32px}
+ body[data-page="home"] .cta-band{padding:26px}
+ body[data-page="home"] .footer{padding:40px 0 24px}
+}
