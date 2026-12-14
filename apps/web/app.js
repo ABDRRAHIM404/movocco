@@ -347,7 +347,8 @@ function renderHome(){
   const feat=$('featured-destinations');
   if(feat){
     const picks=['souk','marina','taghazout','oufella'].map(id=>place(id)).filter(Boolean);
-    feat.innerHTML=picks.map(p=>`<a class="destination-card" href="destination.html?place=${encodeURIComponent(p.id)}"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3>${esc(p[lang])} ↗</h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p></div></a>`).join('');
+    const destAlt={souk:['Souk El Had entrance in Agadir','Entrée du Souk El Had à Agadir'],marina:['Agadir Marina entrance','Entrée de la Marina d\'Agadir'],taghazout:['Fishing boats on the beach at Taghazout','Barques de pêche sur la plage de Taghazout'],oufella:['Walls of Agadir Oufella Kasbah','Murailles de la Kasbah Agadir Oufella']};
+    feat.innerHTML=picks.map(p=>`<a class="destination-card" href="destination.html?place=${encodeURIComponent(p.id)}"><img src="assets/destinations/${p.id}.jpg" alt="${esc(destAlt[p.id][lang==='fr'?1:0])}" width="640" height="420" loading="lazy"><div class="destination-card-body"><small>${esc(T[lang]['kind'+p.kind]||p.kind)}</small><h3>${esc(p[lang])} ↗</h3><p>${esc(T[lang].destDetailStop)}: ${esc(p.stop)}</p></div></a>`).join('');
   }
   const form=$('home-search'), from=$('home-from'), to=$('home-to');
   if(from&&!from.value){const start=place('talborjt');if(start)from.value=start[lang]}

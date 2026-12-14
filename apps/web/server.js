@@ -31,6 +31,8 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
   'assets/agadir.jpg', 'assets/agadir-hero.webp', 'assets/agadir-destinations.webp', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png', 'assets/map-agadir-area.webp',
+  'assets/transport/alsa.jpg', 'assets/transport/amalway.jpg', 'assets/transport/petit.jpg', 'assets/transport/grand.jpg', 'assets/transport/airport.jpg', 'assets/transport/guide.jpg',
+  'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
 function headers(res, type) {

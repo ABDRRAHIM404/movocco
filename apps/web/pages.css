@@ -390,3 +390,6 @@ body[data-page=home] .transport-strip img{width:100%;aspect-ratio:640/420;object
 body[data-page=home] .transport-strip a span{font-size:.82rem;padding:0 8px}
 body[data-page=home] .photo-credits{font-size:.72rem;color:var(--muted);margin:-8px 0 26px;line-height:1.6}
 body[data-page=home] .photo-credits a{text-decoration:underline}
+
+body[data-page=home] .destination-card{flex-direction:column;overflow:hidden}
+body[data-page=home] .destination-card img{width:100%;aspect-ratio:640/420;object-fit:cover}
