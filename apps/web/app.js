@@ -50,10 +50,11 @@ function stillWindow(pts,aspect,minSpan){
 function stillPos(win,p){
   const q=stillPx(p),cx=win.x+win.w/2,cy=win.y+win.h/2;
   let x=(q.x-win.x)/win.w*100,y=(q.y-win.y)/win.h*100;
-  const out=!(x>=5&&x<=95&&y>=9&&y<=91);
+  const out=!(x>=7&&x<=93&&y>=12&&y<=88);
   if(out){const dx=q.x-cx,dy=q.y-cy;
-    const k=Math.min(Math.abs((win.w*0.40)/(dx||1e-9)),Math.abs((win.h*0.33)/(dy||1e-9)));
-    x=50+dx*k/win.w*100;y=50+dy*k/win.h*100;}
+    const k=Math.min(Math.abs((win.w*0.42)/(dx||1e-9)),Math.abs((win.h*0.36)/(dy||1e-9)));
+    x=50+dx*k/win.w*100;y=50+dy*k/win.h*100;
+    x=Math.min(96,Math.max(4,x));y=Math.min(92,Math.max(8,y));}
   const deg=Math.atan2((q.y-cy)/win.h,(q.x-cx)/win.w)*180/Math.PI;
   return {x,y,out,deg};
 }
@@ -65,15 +66,15 @@ function stillMapHtml(pins,el,opt){
   const win=opt.win||stillWindow(pins,aspect,opt.minSpan);
   // Labels that land on top of each other are nudged apart vertically, so a cluster of
   // city stations stays readable.
-  const placed=[];const dyOf=[];const ROWS=[0,-28,28,-56,56];
+  const placed=[];const dyOf=[];const ROWS=[0,-30,30,-60,60];
   pins.forEach((p,i)=>{const q=stillPos(win,p);
-    const xr=q.out?24:11,yr=q.out?14:7;
-    let k=0;for(const o of placed){if(Math.abs(o.x-q.x)<xr&&Math.abs(o.y-q.y)<yr)k++}
-    const dy=ROWS[k]||0;
+    let k=0;for(const o of placed){if(Math.abs(o.x-q.x)<16&&Math.abs(o.y-q.y)<9)k++}
+    const dy=q.out?0:(ROWS[k]||0);
     placed.push({x:q.x,y:q.y,dy});dyOf[i]=dy});
   const marks=pins.map((p,i)=>{
     const q=stillPos(win,p);
-    return `<button type="button" class="smpin${p.cls?' '+p.cls:''}${q.out?' out':''}" style="left:${q.x.toFixed(2)}%;top:${q.y.toFixed(2)}%;--a:${q.deg.toFixed(0)}deg;--dy:${dyOf[i]}px"${p.id?` data-hub="${esc(p.id)}"`:''}><i aria-hidden="true"></i><b>${esc(p.label)}</b></button>`}).join('');
+    const anchor=q.out?'':(q.x<20?' anchor-left':q.x>80?' anchor-right':'');
+    return `<button type="button" class="smpin${p.cls?' '+p.cls:''}${q.out?' out':''}${anchor}" style="left:${q.x.toFixed(2)}%;top:${q.y.toFixed(2)}%;--a:${q.deg.toFixed(0)}deg;--dy:${dyOf[i]}px"${p.id?` data-hub="${esc(p.id)}"`:''}><i aria-hidden="true"></i><b>${q.out?esc(p.num||''):esc(p.label)}</b></button>`}).join('');
   return `<div class="stillmap" role="img" aria-label="${esc(opt.aria||T[lang].maplabel)}">
 <img class="stillmap-img" src="${STILL_MAP.src}" alt="" width="${STILL_MAP.w}" height="${STILL_MAP.h}" decoding="async" style="width:${(STILL_MAP.w/win.w*100).toFixed(2)}%;height:${(STILL_MAP.h/win.h*100).toFixed(2)}%;left:${(-win.x/win.w*100).toFixed(2)}%;top:${(-win.y/win.h*100).toFixed(2)}%">
 ${marks}<span class="stillmap-attr">© OpenStreetMap contributors</span></div>`;
@@ -381,6 +382,13 @@ function goHub(id){
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');
   if(b&&b.tagName!=='ARTICLE'){e.preventDefault();goHub(b.dataset.hub)}});
+function hubLegend(win,pts){
+  const box=$('hubs-map-legend');if(!box)return;
+  const outs=pts.map(p=>({p,q:stillPos(win,p)})).filter(o=>o.q.out);
+  const base=place('talborjt')||pts[0];
+  box.innerHTML=outs.length?outs.map((o,i)=>`<li><span class="lg-n">${i+1}</span>${esc(o.p.label)} <b class="lg-arrow" style="--a:${o.q.deg.toFixed(0)}deg" aria-hidden="true">➜</b><span class="lg-dist">${Math.round(kmBetween(base,o.p))} km</span></li>`).join(''):'';
+  box.hidden=!outs.length;
+}
 function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
   const pts=hubsWithCoords();if(!pts.length)return;
@@ -390,6 +398,8 @@ function initHubsMap(){
   const near=pts.filter(p=>kmBetween(centre,p)<=9);
   const aspect=innerWidth<750?1.55:3.3;
   const win=stillWindow(near.length?near:pts,aspect,400);
+  let nOut=0;for(const p of pts){if(stillPos(win,p).out)p.num=String(++nOut)}
+  hubLegend(win,pts);
   if(window.maplibregl&&webglOK()){
     const sw=stillLatLon(win.x,win.y+win.h),ne=stillLatLon(win.x+win.w,win.y);
     try{
@@ -407,11 +417,11 @@ function initHubsMap(){
           done.push({x:q.x,y:q.y,dy});
           const ll=q.out?stillLatLon(win.x+q.x/100*win.w,win.y+q.y/100*win.h):{lat:p.lat,lon:p.lon};
           const b=document.createElement('button');
-          b.type='button';b.className='hubpin'+(q.out?' out':'');b.dataset.hub=p.id;
+          b.type='button';b.className='hubpin'+(q.out?' out':'')+(q.out?'':(q.x<20?' anchor-left':q.x>80?' anchor-right':''));b.dataset.hub=p.id;
           b.style.setProperty('--a',q.deg.toFixed(0)+'deg');
           b.style.setProperty('--dy',dy+'px');
           const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-          const s=document.createElement('b');s.textContent=p.label;
+          const s=document.createElement('b');s.textContent=q.out?(p.num||''):p.label;
           b.append(i,s);
           new maplibregl.Marker({element:b,anchor:'left'}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
         }

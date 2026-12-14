@@ -218,3 +218,17 @@ textarea.acc-field{min-height:110px;resize:vertical}
   .smpin{font-size:.66rem;padding:4px 8px 4px 6px}
   .stillmap{aspect-ratio:1.55}
 }
+
+/* Map labels: chips clamp inside the panel, edge stations become numbered dots with a legend. */
+.smpin.anchor-left{transform:translate(0,calc(-50% + var(--dy,0px)))}
+.smpin.anchor-right{transform:translate(-100%,calc(-50% + var(--dy,0px)))}
+.smpin.out,.hubpin.out{width:22px;height:22px;padding:0;border-radius:50%;justify-content:center;border:2px solid #fff;background:var(--orange);box-shadow:0 3px 10px rgba(12,40,80,.28);color:#fff}
+.smpin.out b,.hubpin.out b{display:block;font-size:.66rem;font-weight:900;color:#fff;line-height:1}
+.smpin.out i,.hubpin.out i{display:none}
+.hubpin.anchor-left{margin-left:0}.hubpin.anchor-right{margin-left:-100%}
+.hubmap-legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:12px 4px 0;margin:0;font-size:.76rem;font-weight:750;color:#33465c}
+.hubmap-legend li{display:inline-flex;align-items:center;gap:6px}
+.lg-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#fff;font-size:.66rem;font-weight:900}
+.lg-arrow{display:inline-block;transform:rotate(var(--a));color:var(--orange);font-size:.8rem}
+.lg-dist{color:#6b7c92;font-weight:700}
+@media (max-width:750px){.hubmap-legend{font-size:.72rem;gap:6px 12px}}
