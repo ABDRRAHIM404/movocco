@@ -38,7 +38,10 @@ function stillWindow(pts,aspect,minSpan){
   const y0=Math.min(...P.map(p=>p.y)),y1=Math.max(...P.map(p=>p.y));
   const ms=minSpan||260;
   let w=Math.max((x1-x0)*1.7,ms),h=Math.max((y1-y0)*1.7,ms/aspect);
-  if(w/h>aspect)h=w/aspect;else w=h*aspect;
+  // Keep the window inside the bundled image, so a wide spread of points cannot shrink the
+  // picture to a stamp in the middle of the panel.
+  w=Math.min(w,STILL_MAP.w); h=Math.min(h,STILL_MAP.h);
+  if(w/h>aspect){h=Math.min(w/aspect,STILL_MAP.h);w=h*aspect;}else{w=Math.min(h*aspect,STILL_MAP.w);h=w/aspect;}
   const cx=(x0+x1)/2,cy=(y0+y1)/2;
   let wx=cx-w/2,wy=cy-h/2;
   wx=w>=STILL_MAP.w?(STILL_MAP.w-w)/2:Math.min(Math.max(wx,0),STILL_MAP.w-w);
@@ -547,7 +550,19 @@ function openMapPicker(which){
   const box=$('pickmap'), canvas=$('pickmap-canvas'), out=$('pickmap-out'), ok=$('pickmap-ok');
   if(!box||!canvas) return;
   const aspect=innerWidth<750?1.3:3.3;
-  const win=stillWindow(D.places,aspect,900);
+  // The picker zooms in on the stops themselves, so the labels stay apart and a tap lands
+  // within a few hundred metres of the stop it snaps to.
+  // A fixed zoom around the middle of the stops, not a fit to all of them: the stops we hold
+  // are clustered in town, so fitting every one of them would squeeze the town into a corner.
+  // Stops outside the window sit on its edge with their bearing, so nothing is lost.
+  const px=D.places.map(stillPx);
+  const med=a=>{const s=[...a].sort((m,n)=>m-n);return s[Math.floor(s.length/2)]};
+  let pw=aspect<2?560:1000, ph=pw/aspect;
+  pw=Math.min(pw,STILL_MAP.w); ph=Math.min(ph,STILL_MAP.h);
+  if(pw/ph>aspect){ph=Math.min(pw/aspect,STILL_MAP.h);pw=ph*aspect;}else{pw=Math.min(ph*aspect,STILL_MAP.w);ph=pw/aspect;}
+  const pcx=med(px.map(p=>p.x)),pcy=med(px.map(p=>p.y));
+  const win={x:Math.min(Math.max(pcx-pw/2,0),Math.max(STILL_MAP.w-pw,0)),
+             y:Math.min(Math.max(pcy-ph/2,0),Math.max(STILL_MAP.h-ph,0)),w:pw,h:ph};
   const pins=D.places.map(p=>({lat:p.lat,lon:p.lon,label:p[lang]}));
   canvas.innerHTML=stillMapHtml(pins,canvas,{win:win,aria:T[lang].pickTitle});
   box.hidden=false;
@@ -580,7 +595,7 @@ function openMapPicker(which){
     ln.setAttribute('x1',tx.toFixed(2));ln.setAttribute('y1',ty.toFixed(2));ln.setAttribute('x2',sx.toFixed(2));ln.setAttribute('y2',sy.toFixed(2));
     ln.setAttribute('vector-effect','non-scaling-stroke');svg.appendChild(ln);canvas.appendChild(svg);
     const tp=document.createElement('span');tp.className='picktap';tp.style.left=tx+'%';tp.style.top=ty+'%';canvas.appendChild(tp);
-    const sp=document.createElement('span');sp.className='pickstop';sp.style.left=sx+'%';sp.style.top=sy+'%';sp.textContent=best[lang];canvas.appendChild(sp);
+    const sp=document.createElement('span');sp.className='pickstop';sp.style.left=sx+'%';sp.style.top=sy+'%';sp.textContent='';canvas.appendChild(sp); // the stop's own pin label is already on the map
     const mins=Math.max(1,Math.round(bd/4.5*60));
     const dist=bd<1?Math.round(bd*1000)+' m':bd.toFixed(1)+' km';
     const far=bd>3?T[lang].pickFar.replace('{km}',bd<10?bd.toFixed(1):Math.round(bd))+' ':'';
