@@ -933,13 +933,15 @@ body[data-page="home"] .ph-say{padding:13px}
 .arrival-copy h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;color:var(--orange)}
 .arrival-copy p{margin:32px 0 0;max-width:28rem;font-size:1.125rem;line-height:1.65;color:var(--muted)}
 .arrival-cards{display:flex;flex-direction:column;gap:16px}
-.arr-card{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #f0ddc9;background:#fff;padding:24px;box-shadow:0 24px 48px -24px rgba(8,29,59,.25);transform:rotate(var(--rot)) translateX(var(--x));transition:transform 1.2s cubic-bezier(.22,1,.36,1) var(--d),border-color .2s}
-.arr-card.in{transform:rotate(0) translateX(0)}
+.arr-card{display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #f0ddc9;background:#fff;padding:24px;box-shadow:0 24px 48px -24px rgba(8,29,59,.25);transform:rotate(var(--rot)) translateX(var(--x));transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .2s}
+.arr-card.in{transform:rotate(0) translateX(0);animation:arrStraighten 1.2s cubic-bezier(.22,1,.36,1) var(--d) backwards}
+@keyframes arrStraighten{from{transform:rotate(var(--rot)) translateX(var(--x))}to{transform:rotate(0) translateX(0)}}
 .arr-card:hover,.arr-card:focus-visible{border-color:var(--orange);outline:none}
+.arr-card.in:hover,.arr-card.in:focus-visible{transform:rotate(var(--rot)) translateX(var(--x))}
 .arr-card p{margin:0;font-size:1.125rem;font-weight:550;color:var(--navy)}
 .arr-check{display:flex;height:36px;width:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;background:var(--orange);color:#fff;font-size:15px;font-weight:700;transform:scale(.4);opacity:.25;transition:transform .5s ease calc(var(--d) + .7s),opacity .5s ease calc(var(--d) + .7s)}
 .arr-card.in .arr-check{transform:scale(1);opacity:1}
 .arrival-answers{margin:8px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:#7a6a5c}
 @media(min-width:1024px){.arrival{padding:160px 0}.arrival-inner{padding:0 40px}.arrival-grid{grid-template-columns:1.2fr 1fr;gap:96px}}
-@media(max-width:640px){.arrival-coords{display:none}.arr-card{transform:rotate(calc(var(--rot)/2))}}
-@media(prefers-reduced-motion:reduce){.arr-card,.arr-check{transition:none;transform:none;opacity:1}}
+@media(max-width:640px){.arrival-coords{display:none}.arr-card{transform:rotate(calc(var(--rot)/2)) translateX(calc(var(--x)/2))}.arr-card.in:hover,.arr-card.in:focus-visible{transform:rotate(calc(var(--rot)/2)) translateX(calc(var(--x)/2))}@keyframes arrStraighten{from{transform:rotate(calc(var(--rot)/2)) translateX(calc(var(--x)/2))}to{transform:rotate(0) translateX(0)}}}
+@media(prefers-reduced-motion:reduce){.arr-card,.arr-check{transition:none;transform:none;opacity:1}.arr-card.in{animation:none}.arr-card.in:hover,.arr-card.in:focus-visible{transform:none}}
