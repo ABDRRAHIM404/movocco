@@ -46,3 +46,11 @@
 /* Home hero: demo.css points it at assets/agadir-hero.jpg; the same picture is
    served as WebP at 1280 wide from here (demo.css stays byte-identical). */
 .hero{background-image:url('assets/agadir-hero.webp')}
+
+/* Hubs page: a guide card carrying a short list of services. Structure only, in the
+   demo's own card vocabulary, so nothing about the visual language changes. */
+.hub-kind{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:.68rem;font-weight:850;color:var(--orange);margin-bottom:6px}
+.hub-leaves{font-size:.9rem;margin:14px 0 8px}
+.hub-services{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.hub-services li{border-top:1px solid var(--line);padding-top:10px;font-size:.9rem}
+.hub-services li .src{display:block;margin-top:4px;font-size:.76rem;color:var(--muted)}

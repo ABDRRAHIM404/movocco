@@ -4,6 +4,28 @@
 // price_current 5 DH = what the owner reports paying on the ground, 13 Dec 2026. Not a published
 // tariff and not a check we ran: no operator publishes the current fare, and alsa.ma is stale.
 window.MOVOCCO={
+// Hubs: the interchanges where a traveller changes between modes. Every service and
+// fare below is read from the mode data above, so nothing is restated or invented.
+// The three taxi stands' coordinates are the owner's, from his project overview
+// (14 Dec 2026); everything we do not hold is left unsaid rather than filled in.
+hubs:[
+ {id:"gare",place:"gare",kind:"busStation",services:["alsa","grand"],
+  note:{en:"Agadir's bus station: the city bus stops outside and grand taxis wait here. We hold no intercity timetable, so none is shown.",fr:"La gare routière d'Agadir : le bus urbain s'arrête devant et les grands taxis attendent ici. Nous n'avons pas d'horaires interurbains, donc aucun n'est affiché."}},
+ {id:"airport",place:"airport",kind:"airport",services:["airport","petit","grand"],
+  note:{en:"The airport shuttle L-AE ends at P.E. Vallée des oiseaux, not at the centre; allow for the extra distance at that end.",fr:"La navette L-AE termine à P.E. Vallée des oiseaux, pas au centre ; prévoyez la distance supplémentaire à ce bout."}},
+ {id:"talborjt",place:"talborjt",kind:"centre",services:["alsa","petit","walk"],
+  note:{en:"The centre, where most trips start. Every journey on this site is planned from here.",fr:"Le centre, d'où partent la plupart des trajets. Chaque trajet de ce site est planifié depuis ici."}},
+ {id:"port",kind:"tramEnd",en:"Amalway terminus — Port",fr:"Terminus Amalway — Port",services:["amalway"],
+  note:{en:"The Amalway Trambus terminus at the Port. We hold the station name, the line's fare and its frequency, not its coordinates.",fr:"Le terminus du Trambus Amalway au Port. Nous avons le nom de la station, le tarif et la fréquence de la ligne, pas ses coordonnées."}},
+ {id:"elhajeb",place:"elhajeb",kind:"tramEnd",services:["amalway"],
+  note:{en:"The Amalway Trambus terminus at El Hajeb, Tikiouine.",fr:"Le terminus du Trambus Amalway à El Hajeb, Tikiouine."}},
+ {id:"belfaa",kind:"taxiStand",en:"Belfaa taxi stand",fr:"Station de taxis de Belfaa",lat:30.0497902,lon:-9.5648788,coordOwner:true,services:["grand"],
+  note:{en:"A grand taxi stand at Belfaa. We hold no verified grand taxi fare, so no price is shown.",fr:"Une station de grands taxis à Belfaa. Nous n'avons aucun tarif de grand taxi vérifié, donc aucun prix n'est affiché."}},
+ {id:"inezgane",kind:"taxiStand",en:"Inezgane — Route de la Gare taxi area",fr:"Inezgane — zone de taxis, route de la Gare",lat:30.3593,lon:-9.528376,coordOwner:true,services:["grand"],
+  note:{en:"A grand taxi area in Inezgane. We hold no verified grand taxi fare, so no price is shown.",fr:"Une zone de grands taxis à Inezgane. Nous n'avons aucun tarif de grand taxi vérifié, donc aucun prix n'est affiché."}},
+ {id:"battoir",kind:"taxiStand",en:"Battoir — Gare Battoir des Taxis",fr:"Battoir — Gare Battoir des Taxis",lat:30.4099919,lon:-9.5886479,coordOwner:true,services:["grand"],
+  note:{en:"A taxi station at Battoir. We hold no verified grand taxi fare, so no price is shown.",fr:"Une station de taxis à Battoir. Nous n'avons aucun tarif de grand taxi vérifié, donc aucun prix n'est affiché."}}
+],
 checked:"2026-12-13",
 // q = Google Maps place-name query (central map). lat/lon/stop = real ALSA stop coordinates
 // from Instinct data.js v3.1 (DevSquad #files attachment 18, read 2026-12-13): pin is a bus
