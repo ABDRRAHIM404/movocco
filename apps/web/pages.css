@@ -253,3 +253,23 @@ textarea.acc-field{min-height:110px;resize:vertical}
 @media(max-width:900px){.road-line,.road-phases{grid-template-columns:repeat(2,1fr)}.road-line::before{display:none}}
 @media(max-width:560px){.road-line,.road-phases{grid-template-columns:1fr}.road-step small{min-height:0}}
 @media(prefers-reduced-motion:reduce){.road-step a{transition:none}.road-step a:hover{transform:none}}
+
+/* Roadmap v2: 3D roads, nearest hub, contact */
+.road-wide{grid-column:1/-1}.road-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.road-panel>strong{display:block;font-size:1.25rem;margin-bottom:6px}.road-panel>small{display:block;color:var(--muted);line-height:1.5}
+.road-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}.road-controls .field{flex:1 1 200px}
+.road-controls select,.road-controls input,.road-panel textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:inherit}
+.roads-scene{perspective:900px;background:linear-gradient(180deg,#081d3b,#0d2c57);border-radius:18px;padding:22px 16px 26px;overflow:hidden}
+.roads-origin{color:#fff;text-align:center;margin-bottom:18px}.roads-origin b{display:block;font-size:1.1rem}.roads-origin small{color:#ffb27a;font-weight:800}
+.roads-fan{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;transform:rotateX(8deg);transform-style:preserve-3d}
+.road3d{position:relative;text-decoration:none;color:#081d3b;transform:rotateY(var(--tilt));transition:transform .2s ease}
+.road3d:hover,.road3d:focus-visible{transform:rotateY(0) translateY(-6px) scale(1.03);outline:none}
+.road3d-surface{position:absolute;inset:auto 18% -14px;height:70%;background:repeating-linear-gradient(180deg,#f36d3c 0 10px,transparent 10px 22px),linear-gradient(180deg,#26364f,#101c2e);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);border-radius:6px;opacity:.95}
+.road3d-card{position:relative;display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:16px;padding:14px;min-height:190px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.road3d-icon{font-size:1.6rem}.road3d-price{color:#f36d3c;font-size:1.25rem}.road3d-card small{color:var(--muted);line-height:1.4}.road3d-note{font-size:.78rem}
+.hub-near-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hub-near-list a{display:flex;justify-content:space-between;gap:12px;background:rgba(8,29,59,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;min-height:44px}
+.hub-near-list span{color:#f36d3c;font-weight:900;white-space:nowrap}
+.road-phase summary{cursor:pointer;min-height:44px}.road-phase summary strong{display:block;font-size:1.35rem}
+@media(max-width:900px){.roads-fan{grid-template-columns:repeat(2,1fr);transform:none}.road3d{transform:none}}
+@media(max-width:560px){.roads-fan{grid-template-columns:1fr}.road3d-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.road3d{transition:none}.road3d:hover{transform:none}}
