@@ -412,12 +412,12 @@ body[data-page=home] .destination-card img{width:100%;aspect-ratio:640/420;objec
 @media(prefers-reduced-motion:reduce){.plan-results.plan-in,.plan-results.plan-fade{animation:none}.plan-results.plan-in .result-card,.plan-results.plan-fade .result-card{animation:none}}
 
 /* Transport photo cards (user 14 Dec): 4 columns, last two span 2. Mobile 2 cols, then 1. */
-body[data-page=home] .transport-strip{grid-template-columns:repeat(4,1fr);gap:18px}
+body[data-page=home] .transport-strip{grid-template-columns:repeat(12,1fr);gap:18px}body[data-page=home] .transport-strip a{grid-column:span 3}
 body[data-page=home] .transport-strip a{display:flex;flex-direction:column;align-items:stretch}
-body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6){grid-column:span 2}
+body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6),body[data-page=home] .transport-strip a:nth-child(7){grid-column:span 4}
 body[data-page=home] .transport-strip img{width:100%;height:190px;aspect-ratio:16/10;object-fit:cover}
 body[data-page=home] .transport-strip a span{padding:12px 8px 2px}
-@media(max-width:900px){body[data-page=home] .transport-strip{grid-template-columns:repeat(2,1fr)}body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6){grid-column:span 1}body[data-page=home] .transport-strip img{height:170px}}
+@media(max-width:900px){body[data-page=home] .transport-strip{grid-template-columns:repeat(2,1fr)}body[data-page=home] .transport-strip a,body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6){grid-column:span 1}body[data-page=home] .transport-strip a:nth-child(7){grid-column:span 2}body[data-page=home] .transport-strip img{height:170px}}
 @media(max-width:480px){body[data-page=home] .transport-strip{grid-template-columns:1fr}body[data-page=home] .transport-strip img{height:200px}}
 /* The from and to boxes: a long place name must not run under the select's own arrow, and the
    pair gets enough room at desktop width to show a normal long name in full. */

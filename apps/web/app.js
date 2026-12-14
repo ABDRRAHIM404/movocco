@@ -348,7 +348,7 @@ function renderHome(){
     strip.innerHTML=items.map(([id,key,altEn,altFr])=>{
       const m=D.modes.find(x=>x.id===key);
       return `<a href="transport.html#${id}"><img src="assets/transport/${key}.jpg?v=20261214h16" alt="${esc(lang==='fr'?altFr:altEn)}" width="640" height="420" loading="lazy"><span>${esc(m?m[lang]:key)}</span></a>`;
-    }).join('')+`<a href="transport.html"><img src="assets/transport/guide.jpg?v=20261214h19" alt="${esc(lang==='fr'?'Gare routière d\'Agadir':'Agadir bus station')}" width="640" height="420" loading="lazy"><span>${esc(lang==='fr'?'Transport touristique':'Transport touristic')}</span></a>`;
+    }).join('')+`<a href="transport.html"><img src="assets/transport/guide.jpg?v=20261214h19" alt="${esc(lang==='fr'?'Gare routière d\'Agadir':'Agadir bus station')}" width="640" height="420" loading="lazy"><span>${esc(lang==='fr'?'Transport touristique':'Transport touristic')}</span></a>`+`<a href="transport.html"><img src="assets/transport/rental.jpg?v=20261214h20" alt="${esc(lang==='fr'?'Location de voitures à Agadir':'Rented cars in Agadir')}" width="640" height="420" loading="lazy"><span>${esc(lang==='fr'?'Location de voitures':'Location / rented cars')}</span></a>`;
   }
   const feat=$('featured-destinations');
   if(feat){
