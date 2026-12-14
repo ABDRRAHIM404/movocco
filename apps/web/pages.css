@@ -816,3 +816,40 @@ body[data-page="home"] .phone-row:nth-child(3) b,body[data-page="home"] .phone-r
 @keyframes mv-card-text{0%,38%,100%{color:inherit}7%,30%{color:var(--ink)}}
 body[data-page="home"] .phone-row em{color:#c8d5e4}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .phone-row b,body[data-page="home"] .phone-row em,body[data-page="home"] .phone-row i{animation:none}}
+
+/* Hero phone: 3 cycling screens Search/Compare/Guide, navy/orange (owner code 14 Dec 2026) */
+body[data-page="home"] .phone{width:min(300px,100%);border:1px solid rgba(255,255,255,.14)}
+body[data-page="home"] .phone-screen{background:#f4f7fb;color:#0a2547;min-height:560px;padding:0;display:block}
+body[data-page="home"] .phone-screen::before{background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(10,37,71,.05) 34px 35px),repeating-linear-gradient(90deg,transparent 0 34px,rgba(10,37,71,.05) 34px 35px)}
+body[data-page="home"] .phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;z-index:3;background:#0a1424}
+body[data-page="home"] .ph-screen{position:absolute;inset:0;padding:48px 18px 34px;opacity:0;transition:opacity .7s ease;pointer-events:none;display:flex;flex-direction:column;gap:10px}
+body[data-page="home"] .ph-screen.on{opacity:1}
+body[data-page="home"] .ph-screen small{color:#7a8798}
+body[data-page="home"] .ph-title{font-size:1.55rem;font-weight:850;line-height:1.12;letter-spacing:-.02em;margin:0 0 4px;color:#0a2547}
+body[data-page="home"] .ph-searchbar{background:#fff;border:1px solid #dbe4ef;border-radius:999px;padding:12px 16px;font-size:.85rem;color:#5b6b7f}
+body[data-page="home"] .ph-land{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:13px 14px;font-size:.85rem;font-weight:650}
+body[data-page="home"] .ph-land span{color:#98a6b8}
+body[data-page="home"] .ph-land.on{background:#0a2547;color:#fff}
+body[data-page="home"] .ph-land.on span{color:var(--orange)}
+body[data-page="home"] .ph-route{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:14px;font-size:.9rem;font-weight:700}
+body[data-page="home"] .ph-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:9px}
+body[data-page="home"] .ph-pin{color:var(--orange);margin-right:7px}
+body[data-page="home"] .ph-dash{height:14px;border-left:2px dashed #c3d0df;margin-left:4px}
+body[data-page="home"] .ph-cards{display:grid;gap:10px}
+body[data-page="home"] .ph-row{background:rgba(255,255,255,.65);border:1.5px solid #dbe4ef;border-radius:16px;padding:14px;transition:border-color .5s,background .5s,box-shadow .5s}
+body[data-page="home"] .ph-row.active{background:#fff;border-color:var(--orange);box-shadow:0 10px 24px rgba(255,118,28,.18)}
+body[data-page="home"] .ph-rowtop{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+body[data-page="home"] .ph-row i{font-style:normal;font-size:.58rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#c2510a;background:rgba(255,118,28,.16);border-radius:999px;padding:4px 8px}
+body[data-page="home"] .ph-row em{font-style:normal;color:#66788d;font-size:.78rem;display:block;margin-top:5px}
+body[data-page="home"] .phone-note{color:#66788d}
+body[data-page="home"] .ph-step{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:13px 14px;font-size:.85rem;font-weight:650}
+body[data-page="home"] .ph-check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.75rem}
+body[data-page="home"] .ph-check.empty{background:none;border:1.5px solid #c3d0df}
+body[data-page="home"] .ph-say{margin-top:6px;background:#0a2547;color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}
+body[data-page="home"] .ph-say small{color:#ffb27a}
+body[data-page="home"] .ph-say strong{font-size:1.05rem;margin:0}
+body[data-page="home"] .ph-say em{font-style:normal;color:#c8d5e4;font-size:.8rem}
+body[data-page="home"] .ph-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+body[data-page="home"] .ph-dots span{width:7px;height:7px;border-radius:50%;background:#c3d0df;transition:background .4s}
+body[data-page="home"] .ph-dots span.on{background:var(--orange)}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-screen{transition:none}}
