@@ -577,3 +577,5 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
 .plan-search .plan-field select{margin-top:3px}
 .plan-search .plan-go{flex:0 0 auto}
 @media(max-width:900px){.plan-search .plan-go{flex:1 1 100%}}
+
+.sort-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.sort-lab{font-weight:700;font-size:.9rem}.sort-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#d8dee9);background:#fff;font:inherit;font-weight:600;cursor:pointer}.sort-chip[aria-pressed=true]{background:#f97316;border-color:#f97316;color:#fff}.sort-chip:focus-visible{outline:3px solid #081d3b;outline-offset:2px}
