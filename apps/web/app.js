@@ -459,7 +459,22 @@ function hubsWithCoords(){return D.hubs.map(h=>{
   const p=h.place?place(h.place):null;
   return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en)};}).filter(Boolean)}
 let _hubsMap=null;
+// Hubs grouped by transport type; every type gets a tab, even when empty.
+// A hub serving several types appears under each; airport shuttle counts as bus.
+const HUB_GROUPS=[
+  ['bus',['alsa','airport'],{en:'Bus',fr:'Bus'}],
+  ['amalway',['amalway'],{en:'Amalway Trambus',fr:'Trambus Amalway'}],
+  ['petit',['petit'],{en:'Petit taxi',fr:'Petit taxi'}],
+  ['grand',['grand'],{en:'Grand taxi',fr:'Grand taxi'}],
+  ['touristic',['touristic'],{en:'Transport touristic',fr:'Transport touristique'}],
+  ['rental',['rental'],{en:'Location / rented cars',fr:'Location de voitures'}],
+  ['app',['app'],{en:'inDrive / Uber apps',fr:'Applications inDrive / Uber'}]];
+let _hubTab='bus';
 function goHub(id){
+  // Pin jump: switch to the first transport tab holding this hub first.
+  const hub=D.hubs.find(h=>h.id===id);
+  const group=hub&&HUB_GROUPS.find(([,services])=>hub.services.some(s=>services.includes(s)));
+  if(group&&group[0]!==_hubTab){_hubTab=group[0];renderHubs()}
   const card=document.querySelector(`[data-hub-card="${id}"]`);if(!card)return;
   document.querySelectorAll('.guide-card.is-current').forEach(c=>c.classList.remove('is-current'));
   document.querySelectorAll('.smpin.is-current,.hubpin.is-current').forEach(c=>c.classList.remove('is-current'));
@@ -735,21 +750,34 @@ function renderHubs(){
     const behind=`<p class="src hub-note">${esc(h.note[lang]||h.note.en)}</p>${stopLine}${coordLine}<h3 class="hub-leaves">${esc(T[lang].hubLeaves)}</h3><ul class="hub-services">${services}</ul>${destsLine}${srcsLine}`;
     return `<article class="guide-card hub-card" id="hub-${esc(group)}-${esc(h.id)}" data-hub-card="${esc(h.id)}"><span class="guide-emoji" aria-hidden="true">${emoji}</span><div class="hub-body"><small class="hub-kind">${esc(kind)}</small><h2>${esc(name)}</h2>${statusLine}<ul class="hub-chips">${chips}</ul>${plan}<details class="hub-sources-d"><summary>${esc(T[lang].hubSources)}</summary><div class="hub-src-body">${behind}</div></details></div></article>`;
   };
-  // Grouped by transport type, every group shown even when empty. A hub serving
-  // several types appears under each; the airport shuttle counts as bus.
-  const groups=[
-    ['bus',['alsa','airport'],{en:'Bus',fr:'Bus'}],
-    ['amalway',['amalway'],{en:'Amalway Trambus',fr:'Trambus Amalway'}],
-    ['petit',['petit'],{en:'Petit taxi',fr:'Petit taxi'}],
-    ['grand',['grand'],{en:'Grand taxi',fr:'Grand taxi'}],
-    ['touristic',['touristic'],{en:'Transport touristic',fr:'Transport touristique'}],
-    ['rental',['rental'],{en:'Location / rented cars',fr:'Location de voitures'}],
-    ['app',['app'],{en:'inDrive / Uber apps',fr:'Applications inDrive / Uber'}]];
+  // One line of transport tabs; clicking one shows only its hubs underneath.
   const empty=lang==='fr'?'Aucun pôle détenu pour ce transport pour l’instant.':'No hubs held for this transport yet.';
-  el.innerHTML=groups.map(([gid,services,label])=>{
-    const hubs=D.hubs.filter(h=>h.services.some(s=>services.includes(s)));
-    return `<section class="hub-group" aria-label="${esc(label[lang])}"><h2 class="hub-group-title">${esc(label[lang])}</h2>${hubs.length?`<div class="hub-group-grid">${hubs.map(h=>card(h,gid)).join('')}</div>`:`<p class="hub-group-empty">${esc(empty)}</p>`}</section>`;
+  if(!HUB_GROUPS.some(([gid])=>gid===_hubTab))_hubTab='bus';
+  const hubsOf=services=>D.hubs.filter(h=>h.services.some(s=>services.includes(s)));
+  const tabs=HUB_GROUPS.map(([gid,services,label])=>{
+    const n=hubsOf(services).length,active=gid===_hubTab;
+    return `<button type="button" class="hub-tab${active?' active':''}" role="tab" id="hub-tab-${gid}" aria-selected="${active}" aria-controls="hub-panel" tabindex="${active?'0':'-1'}" data-hub-tab="${gid}">${esc(label[lang])}<span class="hub-tab-count">${n}</span></button>`;
   }).join('');
+  const [gid,services,label]=HUB_GROUPS.find(([g])=>g===_hubTab);
+  const hubs=hubsOf(services);
+  el.innerHTML=`<div class="hub-tabs" role="tablist" aria-label="${lang==='fr'?'Types de transport':'Transport types'}">${tabs}</div><section class="hub-panel" role="tabpanel" id="hub-panel" aria-labelledby="hub-tab-${gid}" aria-label="${esc(label[lang])}">${hubs.length?`<div class="hub-group-grid">${hubs.map(h=>card(h,gid)).join('')}</div>`:`<p class="hub-group-empty">${esc(empty)}</p>`}</section>`;
+  const tablist=el.querySelector('.hub-tabs');
+  const select=(id,focus)=>{
+    if(id===_hubTab)return;
+    _hubTab=id;renderHubs();
+    if(focus){const t=el.querySelector(`[data-hub-tab="${id}"]`);if(t)t.focus()}
+  };
+  tablist.addEventListener('click',e=>{
+    const t=e.target.closest('[data-hub-tab]');if(t)select(t.dataset.hubTab,false);
+  });
+  tablist.addEventListener('keydown',e=>{
+    const ids=HUB_GROUPS.map(([g])=>g),i=ids.indexOf(_hubTab);let next=null;
+    if(e.key==='ArrowRight')next=ids[(i+1)%ids.length];
+    else if(e.key==='ArrowLeft')next=ids[(i-1+ids.length)%ids.length];
+    else if(e.key==='Home')next=ids[0];
+    else if(e.key==='End')next=ids[ids.length-1];
+    if(next){e.preventDefault();select(next,true)}
+  });
 }
 function render(){renderChrome();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();if($('from')&&$('to')&&$('results')){applyQueryPair();results()}}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

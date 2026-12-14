@@ -352,6 +352,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes('goHub'), 'a hub pin jumps to its card');
   assert(!appSrc.includes('hubLegend') && !hubsHtml.includes('hubs-map-legend'), 'no hardcoded hub distance list under the map');
   assert(appSrc.includes('hub-group-empty') && appSrc.includes('No hubs held for this transport yet.') && ['bus','amalway','petit','grand','touristic','rental','app'].every(g=>appSrc.includes(`['${g}',`)), 'hub list grouped by transport type, empty groups shown');
+  assert(appSrc.includes('hub-tabs') && appSrc.includes('role="tablist"') && appSrc.includes('data-hub-tab') && appSrc.includes('ArrowRight') && appSrc.includes('hub-panel'), 'hub transport types are one line of keyboard tabs, hubs underneath');
   assert(!appSrc.includes('✈') && !require('fs').readFileSync(__dirname + '/data.js', 'utf8').includes('kind:"airport"'), 'airport is a normal place, no highlighted hub card or plane icon');
   // The nav calls destinations.html "Plan your trip", and that page plans: the route
   // search sits above the grid and each card plans the journey to that place.

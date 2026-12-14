@@ -497,9 +497,25 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .rs-roads:before{transform:scaleY(1)}.rs-link{transform:scaleX(1)}
 }
 
-/* Hub list grouped by transport type; empty groups keep their heading. */
-.hub-group{grid-column:1/-1}
-.hub-group-title{font-size:1.35rem;margin:10px 0 14px}
-.hub-group-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.hub-group-empty{background:#fff;border:1px dashed #d5deea;border-radius:16px;padding:20px;color:var(--muted);font-size:.9rem;margin:0}
-@media (max-width:750px){.hub-group-grid{grid-template-columns:1fr;gap:12px}}
+/* Hubs: transport types in one line of tabs, hubs underneath, compact cards. */
+#hub-grid{display:block}
+.hub-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:4px 2px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.hub-tab{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#33465c;font:inherit;font-size:.85rem;font-weight:850;white-space:nowrap;cursor:pointer}
+.hub-tab:hover{border-color:#c9d6e6}
+.hub-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.hub-tab:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.hub-tab-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#eef3f9;color:#4b6078;font-size:.7rem;font-weight:900}
+.hub-tab.active .hub-tab-count{background:var(--orange);color:#fff}
+.hub-panel{min-width:0}
+.hub-group-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub-group-empty{background:#fff;border:1px dashed #d5deea;border-radius:14px;padding:14px 16px;color:var(--muted);font-size:.88rem;margin:0}
+.hub-card{padding:14px;gap:11px;border-radius:16px}
+.hub-card .guide-emoji{width:38px;height:38px;font-size:1.1rem;border-radius:11px}
+.hub-card h2{font-size:1rem;margin-bottom:4px}
+.hub-card .hub-kind{margin-bottom:3px}
+.hub-card .hub-chips{margin:7px 0 8px;gap:5px}
+.hub-card .hub-chip{padding:4px 8px;font-size:.72rem}
+.hub-card .hub-plan{font-size:.8rem}
+.hub-card .hub-sources-d{margin-top:8px;padding-top:7px}
+@media (max-width:1000px){.hub-group-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.hub-group-grid{grid-template-columns:1fr;gap:10px}.hub-tab{padding:8px 12px;font-size:.8rem}}
