@@ -162,7 +162,7 @@ const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,
 const note=d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'';
 return{rows,note}}
 catch(e){const l=localRows(a,b);return{rows:l.rows,note:l.note}}}
-async function results(){const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){$('results').innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
+async function results(){const el=$('results');if(!el)return;const a=place($('from').value),b=place($('to').value);if(!a||!b||a===b){el.innerHTML=`<div class="empty" role="status"><b>${T[lang].sameplace}</b>${T[lang].sameplace2}</div>`;return}
 if($('map')&&window.maplibregl)drawMap(a,b);
 const{rows,note}=await planData(a,b);
 (document.body.dataset.page==='journey'||document.body.dataset.page==='results')?renderRowsDemo(a,b,rows,note):renderRows(a,b,rows,note)}
@@ -726,8 +726,18 @@ function renderHubs(){
 function render(){renderChrome();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();if($('from')&&$('to')&&$('results')){applyQueryPair();results()}}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let _searchTimer=null;function search(){clearTimeout(_searchTimer);if(reducedMotion()){results();return}if($('results'))$('results').innerHTML=`<div class="skel" role="status" aria-label="${T[lang].searching}"><div></div><div></div><div></div></div>`;_searchTimer=setTimeout(results,180)}
-if($('go'))$('go').onclick=search;if($('from'))$('from').onchange=search;if($('to'))$('to').onchange=search;
-if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;search()};
+// On the plan page the options render in place, so the pair controls must not call the
+// results-page path: it writes into #results, which that page does not have.
+function planSearch(){
+  if($('plan-results')){
+    const w=$('plan-results-wrap'), a=place($('from').value), b=place($('to').value);
+    if(w&&!w.hidden&&a&&b&&a!==b) renderPlanInline(a,b);
+    return;
+  }
+  search();
+}
+if($('go'))$('go').onclick=planSearch;if($('from'))$('from').onchange=planSearch;if($('to'))$('to').onchange=planSearch;
+if($('swap'))$('swap').onclick=()=>{const v=$('from').value;$('from').value=$('to').value;$('to').value=v;planSearch()};
 if($('search'))$('search').oninput=options;
 if($('destsearch'))$('destsearch').oninput=renderDestinations;
 if($('destination-search'))$('destination-search').oninput=renderDemoDestinations;
