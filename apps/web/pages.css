@@ -885,3 +885,25 @@ body[data-page="home"] .ph-q:nth-child(3){animation-delay:2.5s}
 body[data-page="home"] .ph-q:nth-child(4){animation-delay:3.75s}
 @keyframes phQuery{0%,8.33%,100%{opacity:0}1%,7.3%{opacity:1}}
 @media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-land,body[data-page="home"] .ph-q{animation:none}body[data-page="home"] .ph-q:last-child{position:static;opacity:1}}
+
+/* Hero phone cursor: moves + clicks highlighted item before each screen change */
+body[data-page="home"] .ph-cursor{position:absolute;z-index:6;width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(10,37,71,.45));animation:phCursor 15s ease-in-out infinite}
+body[data-page="home"] .ph-cursor svg{display:block;transform-origin:5px 3px;animation:phCursorPress 15s ease-in-out infinite}
+body[data-page="home"] .ph-click-ring{position:absolute;left:5px;top:3px;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--orange);border-radius:50%;opacity:0;animation:phClickRing 15s ease-out infinite}
+@keyframes phCursor{
+0%{left:58%;top:25%;opacity:0}
+3%,18%{left:60%;top:30%;opacity:1}
+26%,31%{left:69%;top:63%;opacity:1}
+36%{left:60%;top:52%;opacity:1}
+44%,61%{left:69%;top:36%;opacity:1}
+69%{left:62%;top:55%;opacity:1}
+82%,94%{left:72%;top:75%;opacity:1}
+98%,100%{left:72%;top:75%;opacity:0}}
+@keyframes phCursorPress{
+0%,28.5%,32%,61.5%,65%,94.5%,98%,100%{transform:scale(1)}
+30%,63.5%,96%{transform:scale(.78)}}
+@keyframes phClickRing{
+0%,29.5%,34%,62.5%,67%,95.5%,100%{opacity:0;transform:scale(.25)}
+30.5%,63.5%,96.5%{opacity:.95;transform:scale(.45)}
+33%,66%,99%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .ph-cursor{display:none}}
