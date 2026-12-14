@@ -1084,37 +1084,37 @@ body[data-page="home"] .how-sec .eyebrow{color:#c2510a}
 @media(prefers-reduced-motion:reduce){.wisdom .flip-copy{transition:none}.wis-img{transform:none!important}}
 
 /* 05 Destinations — white, marquee cards (design script, navy/orange) */
-.dest5{background:#fff;color:#0a2547;padding:56px 0 48px;overflow:hidden}
+.dest5{background:#fff;color:#0a2547;padding:36px 0 32px;overflow:hidden}
 .dest5-inner{max-width:1280px;margin:0 auto;padding:0 24px}
 .dest5-label{display:flex;justify-content:space-between;gap:16px;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6b82;border-top:1px solid rgba(10,37,71,.14);padding-top:16px}
-.dest5-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:28px 0 36px}
-.dest5-head h2{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.03em;font-weight:650;color:#0a2547;max-width:680px;margin:0}
+.dest5-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:18px 0 22px}
+.dest5-head h2{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em;font-weight:650;color:#0a2547;max-width:680px;margin:0}
 .dest5-head h2 em{font-style:normal;color:#f2762e}
-.dest5-head p{color:#43536b;font-size:1.05rem;line-height:1.55;max-width:320px;margin:0}
+.dest5-head p{color:#43536b;font-size:.95rem;line-height:1.55;max-width:320px;margin:0}
 .dest5-marquee{overflow:hidden}
-.dest5-track{display:flex;gap:24px;width:max-content;padding:0 24px;animation:dest5scroll 55s linear infinite}
+.dest5-track{display:flex;gap:16px;width:max-content;padding:0 24px;animation:dest5scroll 55s linear infinite}
 .dest5-marquee:hover .dest5-track{animation-play-state:paused}
-@keyframes dest5scroll{to{transform:translateX(calc(-50% - 12px))}}
-.dest5-card{width:320px;flex:0 0 auto}
+@keyframes dest5scroll{to{transform:translateX(calc(-50% - 8px))}}
+.dest5-card{width:238px;flex:0 0 auto}
 .dest5-card a{text-decoration:none;color:inherit;display:block}
 .dest5-img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#eef2f7}
 .dest5-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
 .dest5-card:hover .dest5-img img{transform:scale(1.05)}
 .dest5-num{position:absolute;left:16px;top:16px;background:rgba(8,29,59,.72);color:#fff;border-radius:999px;padding:4px 12px;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;letter-spacing:.12em;backdrop-filter:blur(6px)}
-.dest5-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:16px}
-.dest5-meta h3{font-size:1.5rem;font-weight:550;letter-spacing:-.02em;color:#0a2547;margin:0}
+.dest5-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px}
+.dest5-meta h3{font-size:1.15rem;font-weight:550;letter-spacing:-.02em;color:#0a2547;margin:0}
 .dest5-scripts{color:#5b6b82;font-size:.95rem;white-space:nowrap}
 .dest5-tf{margin-left:8px}
 .dest5-by{margin:6px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#5b6b82}
-.dest5-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:40px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6b82}
+.dest5-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:24px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#5b6b82}
 .dest5-city{color:#8a97ab}
 @media(max-width:767px){
- .dest5{padding:44px 0 40px}
+ .dest5{padding:32px 0 28px}
  .dest5-head{flex-direction:column;align-items:flex-start;gap:14px}
  .dest5-marquee{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  .dest5-marquee::-webkit-scrollbar{display:none}
  .dest5-track{animation:none}
- .dest5-card{width:78vw;scroll-snap-align:start}
+ .dest5-card{width:min(66vw,238px);scroll-snap-align:start}
  .dest5-card[aria-hidden="true"]{display:none}
 }
 @media(prefers-reduced-motion:reduce){.dest5-track{animation:none}.dest5-img img{transition:none}}

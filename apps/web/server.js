@@ -192,7 +192,11 @@ async function handler(req, res) {
   // Vendored basemap tiles for the plan band: one folder, flat names, no traversal.
   // WebP keeps the full z13-15 box under 2 MB.
   const isTile = /^tiles\/(13|14|15)\/\d{1,5}\/\d{1,5}\.webp$/.test(file);
-  if (!STATIC.has(file) && !isTile) return json(res, 404, { error: 'not found' });
+  // Any picture under assets/ is public: pattern-allow images so adding a
+  // photo never breaks on a stale explicit allowlist (no traversal: flat
+  // lowercase names only, image extensions only).
+  const isAssetImage = /^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:jpg|png|webp)$/.test(file);
+  if (!STATIC.has(file) && !isTile && !isAssetImage) return json(res, 404, { error: 'not found' });
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');
