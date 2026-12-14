@@ -1364,3 +1364,17 @@ body:not([data-page="home"]){padding-top:96px}
 .ex-list{padding-left:20px;line-height:1.9;color:#24344a}.exd-map{height:420px;border-radius:20px;overflow:hidden}
 .ex-pin{text-decoration:none}
 @media(max-width:800px){.ex-feat,.exd-grid{grid-template-columns:1fr}.ex-card.big img{height:220px}.exd-map{height:320px}}
+
+/* Local Wisdom */
+.lw-hero{padding-bottom:34px}.lw-clock{font-family:ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#ffb37e}
+.lw-note{color:#dbe7f5}.lw-card small{text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;font-weight:850;color:#c2531a}
+.lw-save{margin-top:10px;border:1px solid #0b2f5e;background:#fff;color:#0b2f5e;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lw-phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.lw-phrase{background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:16px}
+.lw-flip{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0}
+.lw-mean{display:block;font-size:1.15rem;font-weight:800}
+.lw-say{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .35s ease;color:#ffb37e;font-weight:700;line-height:1.7}
+.lw-flip.open .lw-say,.lw-flip:hover .lw-say{max-height:120px;opacity:1;margin-top:8px}
+.lw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lw-actions button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+@media(max-width:640px){.lw-phgrid{grid-template-columns:1fr}}
