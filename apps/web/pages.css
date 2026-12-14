@@ -517,3 +517,4 @@ body[data-page=home] .destination-card-body p{margin:0;color:var(--muted);font-s
   .rs-dest{position:absolute;right:0;bottom:-4px}
 }
 @media (prefers-reduced-motion:reduce){.rs-play .rs-wire{animation:none;stroke-dashoffset:0}}
+.saved-open{font-weight:700;margin-right:auto}
