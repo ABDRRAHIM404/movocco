@@ -165,3 +165,17 @@ textarea.acc-field{min-height:110px;resize:vertical}
 /* Six nav items (the account page was added to the demo's nav) need a tighter gap
    before the demo's 1050px breakpoint, or the longer French labels wrap inside the bar. */
 @media(min-width:751px) and (max-width:1400px){.nav-links{gap:20px}}
+
+/* Header overflow: Account is not in the horizontal bar. On desktop it sits behind
+   the ⋯ trigger in the actions; under 750px the hamburger opens the same links, so
+   the bar's account entry is marked .navm and shown only there. */
+.more-menu{position:relative}
+.more-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.15rem;font-weight:800;line-height:1}
+.more-menu>summary::-webkit-details-marker{display:none}
+.more-menu>summary::marker{content:""}
+.more-menu>summary:hover{background:rgba(255,255,255,.12)}
+.more-panel{position:absolute;right:0;top:46px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(21,40,75,.18);padding:8px;display:flex;flex-direction:column;z-index:60}
+.more-panel a{padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:700;text-decoration:none}
+.more-panel a:hover,.more-panel a.current{background:#f4f7fc;color:var(--orange)}
+@media(max-width:750px){.more-menu{display:none}}
+@media(min-width:751px){.nav-links a.navm{display:none}}
