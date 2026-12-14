@@ -410,3 +410,13 @@ body[data-page=home] .destination-card img{width:100%;aspect-ratio:640/420;objec
 @keyframes cardFade{from{opacity:0}to{opacity:1}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){.plan-results.plan-in,.plan-results.plan-fade{animation:none}.plan-results.plan-in .result-card,.plan-results.plan-fade .result-card{animation:none}}
+
+/* Transport photo cards 4x2 (user 14 Dec): 4 columns, last two span 2,
+   landscape crop, not 6 tall narrow. Mobile 2 cols, then 1. */
+body[data-page=home] .transport-strip{grid-template-columns:repeat(4,1fr);gap:18px}
+body[data-page=home] .transport-strip a{display:flex;flex-direction:column;align-items:stretch}
+body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6){grid-column:span 2}
+body[data-page=home] .transport-strip img{width:100%;height:190px;aspect-ratio:16/10;object-fit:cover}
+body[data-page=home] .transport-strip a span{padding:12px 8px 2px}
+@media(max-width:900px){body[data-page=home] .transport-strip{grid-template-columns:repeat(2,1fr)}body[data-page=home] .transport-strip a:nth-child(5),body[data-page=home] .transport-strip a:nth-child(6){grid-column:span 1}body[data-page=home] .transport-strip img{height:170px}}
+@media(max-width:480px){body[data-page=home] .transport-strip{grid-template-columns:1fr}body[data-page=home] .transport-strip img{height:200px}}
