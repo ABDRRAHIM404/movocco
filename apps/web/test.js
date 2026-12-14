@@ -298,7 +298,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
       const lab = m.fareLabel.en;
       assert(/2 DH start/.test(lab) && /2 DH\/km/.test(lab) && /3 DH\/km/.test(lab), 'petit owner meter rates');
       assert(m.showLabel === true, 'petit shows the rate, not a computed fare');
-      assert(typeof m.source === 'object' && /owner/i.test(m.source.en) && /propri[eé]taire/i.test(m.source.fr), 'petit source attributes the owner in EN and FR');
+      assert(typeof m.source === 'object' && /checked locally/i.test(m.source.en) && /localement/i.test(m.source.fr), 'petit source neutral checked-locally EN and FR');
     }
     else assert(!/\b\d+\s?DH\b/.test(m.detail.en + m.notverified.en), id + ' no invented fare figure');
   }
@@ -348,7 +348,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(appSrc.includes('stillMapHtml') && appSrc.includes('initHubsMap'), 'both maps fall back to the bundled image');
   const hubsHtml = require('fs').readFileSync(__dirname + '/hubs.html', 'utf8');
   assert(hubsHtml.includes('id="hubs-map"'), 'hubs page carries the map above the grid');
-  assert(appSrc.includes('hub-chips') && appSrc.includes('hub-sources-d'), 'hub cards show price chips and a sources disclosure');
+  assert(appSrc.includes('hub-chips') && !appSrc.includes('hub-sources-d'), 'hub cards show chips and no sources disclosure');
   assert(appSrc.includes('goHub'), 'a hub pin jumps to its card');
   assert(!appSrc.includes('hubLegend') && !hubsHtml.includes('hubs-map-legend'), 'no hardcoded hub distance list under the map');
   assert(appSrc.includes('hub-group-empty') && appSrc.includes('No hubs held for this transport yet.') && ['bus','amalway','petit','grand','touristic','rental','app'].every(g=>appSrc.includes(`['${g}',`)), 'hub list grouped by transport type, empty groups shown');
