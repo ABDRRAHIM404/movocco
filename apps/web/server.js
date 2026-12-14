@@ -32,7 +32,6 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'assets/agadir.jpg', 'assets/agadir-hero.webp', 'assets/agadir-destinations.webp', 'assets/taghazout.jpg', 'assets/essaouira.jpg', 'assets/marrakech.jpg',
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png', 'assets/map-agadir-area.webp', 'assets/step-1.webp', 'assets/step-2.webp', 'assets/step-3.webp', 'assets/step-3-m.webp', 'assets/step-2-m.webp', 'assets/step-1-m.webp',
   'assets/transport/alsa.jpg', 'assets/transport/amalway.jpg', 'assets/transport/petit.jpg', 'assets/transport/grand.jpg', 'assets/transport/app.jpg', 'assets/transport/guide.jpg', 'assets/transport/rental.jpg',
-  'assets/hero-phone.webm', 'assets/hero-phone.mp4', 'assets/hero-phone.jpg',
   'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg',
   'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
 
