@@ -33,6 +33,8 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png', 'assets/map-agadir-area.webp', 'assets/step-1.webp', 'assets/step-2.webp', 'assets/step-3.webp',
   'assets/transport/alsa.jpg', 'assets/transport/amalway.jpg', 'assets/transport/petit.jpg', 'assets/transport/grand.jpg', 'assets/transport/app.jpg', 'assets/transport/guide.jpg', 'assets/transport/rental.jpg',
   'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg', 'assets/destinations/imsouane.jpg', 'assets/destinations/tiznit.jpg', 'assets/destinations/taroudant.jpg', 'assets/destinations/paradise.jpg', 'assets/destinations/massa.jpg',
+  'assets/audio/phrase1.mp3', 'assets/audio/phrase2.mp3', 'assets/audio/phrase3.mp3', 'assets/audio/phrase4.mp3',
+  'assets/audio/phrase5.mp3', 'assets/audio/phrase6.mp3', 'assets/audio/phrase7.mp3', 'assets/audio/phrase8.mp3',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css']);
 
 function headers(res, type) {
