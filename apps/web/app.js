@@ -1287,7 +1287,7 @@ function lwSaved(){try{return JSON.parse(localStorage.getItem('movocco.savedWisd
 function lwCard(item,i,sec,label){const u=LW_UI[lang],c=item[lang],id=sec+i,saved=lwSaved().includes(id);
  return `<article class="tg-card lw-card${saved?' is-saved':''}" data-lw-text="${esc((item.en.join(' ')+' '+item.fr.join(' ')).toLowerCase())}"><small>${esc(label||(u.tip+' 0'+(i+1)))}</small><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><button type="button" class="lw-save" data-lw-save="${id}">${saved?'♥ '+esc(u.saved):'♡ '+esc(u.save)}</button></article>`}
 function lwPhrase(p,i){const u=LW_UI[lang],mean=lang==='fr'?p[2]:p[1],id='ph'+i,saved=lwSaved().includes(id);
- return `<article class="lw-phrase${saved?' is-saved':''}" data-lw-text="${esc((p[1]+' '+p[2]+' '+p[3]+' '+p[5]).toLowerCase())}"><button type="button" class="lw-flip" aria-pressed="false"><span class="lw-say">${esc(p[3])} <span lang="ar" dir="rtl">${esc(p[4])}</span></span>${p[5]?`<span class="lw-tam">${esc(p[5])} <span lang="zgh">${esc(p[6])}</span></span>`:''}<span class="lw-mean">${esc(mean)}</span></button><div class="lw-actions"><button type="button" data-lw-copy="${esc(p[3])}">⧉ ${esc(u.copy)}</button><button type="button" data-lw-listen="${esc(p[4]||p[3])}">▶ ${esc(u.listen)}</button><button type="button" data-lw-save="${id}">${saved?'♥ '+esc(u.saved):'♡ '+esc(u.save)}</button></div></article>`}
+ return `<article class="lw-phrase${saved?' is-saved':''}" style="--fill:0%" data-lw-text="${esc((p[1]+' '+p[2]+' '+p[3]+' '+p[5]).toLowerCase())}"><button type="button" class="lw-flip" aria-pressed="false"><span class="lw-say">${esc(p[3])} <span lang="ar" dir="rtl">${esc(p[4])}</span></span>${p[5]?`<span class="lw-tam">${esc(p[5])} <span lang="zgh">${esc(p[6])}</span></span>`:''}<span class="lw-mean">${esc(mean)}</span></button><button type="button" class="lw-listen" data-lw-audio="${i+1}" aria-label="${esc(u.listen)}: ${esc(p[3])}">▶ ${esc(u.listen)}</button><div class="lw-actions"><button type="button" data-lw-copy="${esc(p[3])}">⧉ ${esc(u.copy)}</button><button type="button" data-lw-save="${id}">${saved?'♥ '+esc(u.saved):'♡ '+esc(u.save)}</button></div></article>`}
 function renderWisdom(){const root=$('lw-tips');if(!root)return;const u=LW_UI[lang];
  document.querySelectorAll('[data-lw]').forEach(n=>{const k=n.dataset.lw;if(u[k])n.textContent=u[k]});
  const search=$('lw-search');if(search)search.placeholder=u.searchPh;
@@ -1311,12 +1311,21 @@ function renderWisdom(){const root=$('lw-tips');if(!root)return;const u=LW_UI[la
  const mode=$('lw-mode');
  if(mode){const cur=mode.value||'grand';mode.innerHTML=Object.keys(LW_JOURNEY).map(k=>`<option value="${k}">${esc(u.modes[k])}</option>`).join('');mode.value=LW_JOURNEY[cur]?cur:'grand';
   const j=LW_JOURNEY[mode.value],t=LW_TIPS[j.tip][lang],p=LW_PHRASES[j.phrase];
-  $('lw-journey').innerHTML=`<div class="tg-cards lw-journey-grid"><article class="tg-card lw-card"><small>${esc(u.modes[mode.value])}</small><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><a class="ex-go" href="${j.href}">${esc(u.guideBtn)}</a></article><article class="tg-card lw-card"><small>${esc(u.say)}</small><h3>${esc(p[3])} <span lang="ar" dir="rtl">${esc(p[4])}</span></h3><p>${esc(lang==='fr'?p[2]:p[1])}${p[5]?' · '+esc(p[5]):''}</p><button type="button" class="lw-save" data-lw-copy="${esc(p[3])}">${esc(u.copy)}</button></article></div>`;
+  $('lw-journey').innerHTML=`<div class="tg-cards lw-journey-grid"><article class="tg-card lw-card"><small>${esc(u.modes[mode.value])}</small><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><a class="ex-go" href="${j.href}">${esc(u.guideBtn)}</a></article><article class="tg-card lw-card lw-journey-phrase" style="--fill:0%"><small>${esc(u.say)}</small><h3>${esc(p[3])} <span lang="ar" dir="rtl">${esc(p[4])}</span></h3><p>${esc(lang==='fr'?p[2]:p[1])}${p[5]?' · '+esc(p[5]):''}</p><button type="button" class="lw-listen" data-lw-audio="${j.phrase+1}" aria-label="${esc(u.listen)}: ${esc(p[3])}">▶ ${esc(u.listen)}</button><button type="button" class="lw-save" data-lw-copy="${esc(p[3])}">${esc(u.copy)}</button></article></div>`;
   if(!mode.dataset.wired){mode.dataset.wired=1;mode.onchange=renderWisdom}}
  if(search&&!search.dataset.wired){search.dataset.wired=1;search.oninput=renderWisdom;$('lw-loc').onchange=renderWisdom}
  document.querySelectorAll('.lw-flip').forEach(b=>b.onclick=()=>{const f=b.classList.toggle('open');b.setAttribute('aria-pressed',String(f))});
  document.querySelectorAll('[data-lw-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.lwCopy);b.textContent=u.copied}catch(e){const t=$('toast');if(t){t.textContent=b.dataset.lwCopy;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}}});
- document.querySelectorAll('[data-lw-listen]').forEach(b=>b.onclick=()=>{try{const s=new SpeechSynthesisUtterance(b.dataset.lwListen);s.lang='ar-MA';speechSynthesis.cancel();speechSynthesis.speak(s)}catch(e){}});
+ document.querySelectorAll('[data-lw-audio]').forEach(btn=>{btn.onclick=()=>{const card=btn.closest('.lw-phrase,.lw-journey-phrase');
+  if(phraseBtn===btn&&phraseAudio&&!phraseAudio.paused){phraseAudio.pause();return}
+  if(phraseAudio){phraseAudio.pause();phraseAudio.currentTime=0}
+  if(phraseBtn&&phraseBtn!==btn){const c=phraseBtn.closest('.lw-phrase,.lw-journey-phrase,.phrase-card');if(c)c.style.setProperty('--fill','0%');phraseBtn.textContent='▶ '+u.listen}
+  phraseAudio=new Audio('assets/audio/wisdom'+btn.dataset.lwAudio+'.mp3');phraseBtn=btn;
+  phraseAudio.ontimeupdate=()=>{if(phraseAudio.duration&&card)card.style.setProperty('--fill',(phraseAudio.currentTime/phraseAudio.duration*100)+'%')};
+  phraseAudio.onplay=()=>{btn.textContent='❚❚ Pause'};
+  phraseAudio.onpause=()=>{btn.textContent='▶ '+u.listen};
+  phraseAudio.onended=()=>{if(card)card.style.setProperty('--fill','0%');btn.textContent='▶ '+u.listen};
+  phraseAudio.play().catch(()=>{})}});
  document.querySelectorAll('[data-lw-save]').forEach(b=>b.onclick=()=>{let l=lwSaved();const id=b.dataset.lwSave;l=l.includes(id)?l.filter(x=>x!==id):l.concat(id);try{localStorage.setItem('movocco.savedWisdom',JSON.stringify(l))}catch(e){}renderWisdom()});}
 
 render();
