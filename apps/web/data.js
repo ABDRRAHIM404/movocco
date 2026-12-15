@@ -111,7 +111,7 @@ modes:[
 // Supported routes only (content pack v1). Key = sorted place ids. walkKm = pack km.
 routes:{
 "airport|talborjt":{options:[{mode:"airport",fare:50,note:{en:"L-AE Al Massira → P.E. Vallée des oiseaux, the city-centre interchange beside Bank Al-Maghrib (about 27 km, 10 stops, roughly hourly). The operator lists ~50 min for the run.",fr:"L-AE Al Massira → pôle d'échange Vallée des oiseaux, l'échangeur du centre-ville à côté de Bank Al-Maghrib (environ 27 km, 10 arrêts, environ toutes les heures). L'opérateur indique ~50 min de trajet."},time:{en:"~50 min",fr:"~50 min"}}]},
-"marina|talborjt":{walkKm:1.96,note:{en:"No direct bus Talborjt→Marina (only L12 from Gare Routière, 4.9 km round the bay — walking is shorter), so no bus row is shown.",fr:"Pas de bus direct Talborjt→Marina (seul le L12 depuis la Gare Routière, 4,9 km par la baie), donc aucune ligne bus affichée."},options:[]},
+"marina|talborjt":{walkKm:1.96,options:[{mode:"alsa",fare:5,note:{en:"City bus Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Bus de ville Talborjt ↔ Marina / Le Port, 5 DH."},time:{en:"",fr:""}}]},
 "souk|talborjt":{walkKm:2.0,options:[{mode:"alsa",fare:5,note:{en:"Five Alsa lines serve Souk El Had. L26: 06:30–21:00, every 30 min.",fr:"Cinq lignes Alsa desservent Souk El Had. L26 : 06h30–21h00, toutes les 30 min."},time:{en:"",fr:""}}]},
 "oufella|talborjt":{options:[{mode:"alsa",fare:5,note:{en:"L24 one-stop shuttle from Pied Oufela (0.76 km), 5 DH. Reach Pied Oufela on foot (~2.1 km) or by taxi.",fr:"L24 navette un arrêt depuis Pied Oufela (0,76 km), 5 DH. Pied Oufela à pied (~2,1 km) ou en taxi."},time:{en:"",fr:""}}]},
 "corniche|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Corniche→Kasbah. Walk/taxi to Pied Oufela, then L24 one stop up, 5 DH.",fr:"Pas de bus direct Corniche→Kasbah. À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."},time:{en:"",fr:""}}]},
@@ -132,7 +132,7 @@ routes:{
 },
 trips:[
 {from:"airport",to:"talborjt",en:"Airport → City centre",fr:"Aéroport → Centre-ville",note:{en:"L-AE shuttle 50 DH single, 80 DH return valid 15 days, to the P.E. Vallée des oiseaux interchange in the centre, beside Bank Al-Maghrib.",fr:"Navette L-AE 50 DH aller, 80 DH aller-retour valable 15 jours, jusqu'au pôle d'échange Vallée des oiseaux, au centre, à côté de Bank Al-Maghrib."}},
-{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"No direct bus. Walk 1.96 km, or L12 from Gare Routière round the bay.",fr:"Pas de bus direct. 1,96 km à pied à vol d'oiseau, ou L12 depuis la Gare Routière par la baie."}},
+{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"City bus Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Bus de ville Talborjt ↔ Marina / Le Port, 5 DH."}},
 {from:"talborjt",to:"souk",en:"Centre → Souk El Had",fr:"Centre → Souk El Had",note:{en:"Five Alsa lines, 5 DH. L26 every 30 min.",fr:"Cinq lignes Alsa, 5 DH. L26 toutes les 30 min."}},
 {from:"talborjt",to:"oufella",en:"Centre → Kasbah Oufella",fr:"Centre → Kasbah Oufella",note:{en:"Walk/taxi to Pied Oufela, then L24 one stop, 5 DH.",fr:"À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."}},
 {from:"talborjt",to:"taghazout",en:"Centre → Taghazout",fr:"Centre → Taghazout",note:{en:"L32/L33 from Anezi V. Price unknown — the 5 DH city fare does not apply.",fr:"L32/L33 depuis Anezi V. Prix inconnu — le 5 DH urbain ne s'applique pas."}},
