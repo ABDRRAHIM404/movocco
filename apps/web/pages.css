@@ -1875,3 +1875,22 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .site-footer .footer-bottom{border-top:1px solid #ffffff24;margin-top:38px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9fb1c7;font-size:.8rem}
 @media(max-width:820px){.site-footer{padding:44px 0 24px}.site-footer .footer-grid{grid-template-columns:1fr 1fr}.site-footer .footer-brand{grid-column:1/-1}}
 @media(max-width:460px){.site-footer .footer-grid{gap:26px}.site-footer .footer-bottom{flex-direction:column;gap:6px}}
+
+/* Hamburger / more-menu extra links: About…Changelog + Support & Legal dropdown. */
+.nav-extra{display:none}
+.more-panel{max-height:min(78vh,640px);overflow-y:auto;min-width:230px}
+.more-extra{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.nav-legal>summary{list-style:none;cursor:pointer;font-weight:700}
+.nav-legal>summary::-webkit-details-marker{display:none}
+.nav-legal>summary::marker{content:""}
+.nav-legal-links{display:flex;flex-direction:column}
+.more-panel .nav-legal>summary{padding:10px 12px;border-radius:10px;color:var(--ink)}
+.more-panel .nav-legal>summary:hover{background:#f4f7fc;color:var(--orange)}
+.more-panel .nav-legal-links a{padding-left:24px;font-size:.92rem}
+@media(max-width:750px){
+ .nav-links{max-height:calc(100vh - 96px);overflow-y:auto}
+ .nav-extra{display:flex;flex-direction:column;gap:3px;border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:10px}
+ .nav-extra>a{padding:13px 0}
+ .nav-extra .nav-legal>summary{padding:13px 0;color:#e8f2ff}
+ .nav-extra .nav-legal-links a{padding:10px 0 10px 18px;color:#c8d5e4;font-size:.92rem}
+}
