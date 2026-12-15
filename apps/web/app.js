@@ -167,12 +167,12 @@ function drawMap(a,b){
 function options(){if(!$('from')||$('from').tagName!=='SELECT')return;const q=($('search')?.value||'').toLowerCase();const list=D.places.filter(p=>!q||p.en.toLowerCase().includes(q)||p.fr.toLowerCase().includes(q)||p.kind.toLowerCase().includes(q));for(const sel of [$('from'),$('to')]){const v=sel.value;sel.innerHTML=list.length?list.map(p=>`<option value="${esc(p.id)}">${esc(p[lang])}</option>`).join(''):`<option value="" disabled selected>${T[lang].nomatch}</option>`;if(v)sel.value=v}
 if(!$('from').value)$('from').value='talborjt';if(!$('to').value||$('to').value===$('from').value)$('to').value='souk'}
 
-// Planner sort options: price / closest / comfortable / fastest (default fastest).
+// Planner sort options: recommended (default) / lowest price / fastest / fewest transfers.
 // Closest = least walking to board (door-to-door first). Comfortable = private car first,
 // walking last. Fastest uses a published time when held, else a plain speed ordering by
 // mode over the straight-line distance -- used only to order rows, never shown as a time.
 const SORTS=['recommended','price','fastest','transfers','closest','comfort'];const PLAN_SORTS=['recommended','price','fastest','transfers'];
-let sortBy=(()=>{try{const q=new URLSearchParams(location.search).get('sort');if(PLAN_SORTS.includes(q))return q;const v=localStorage.getItem('movocco-sort');return PLAN_SORTS.includes(v)?v:'recommended'}catch(e){return 'recommended'}})();
+let sortBy=(()=>{try{const q=new URLSearchParams(location.search).get('sort');if(PLAN_SORTS.includes(q))return q;const v=localStorage.getItem('movocco-sort-v2');return PLAN_SORTS.includes(v)?v:'recommended'}catch(e){return 'recommended'}})();
 const CLOSE_RANK={app:0,petit:0,rental:1,scooter:1,grand:2,amalway:3,alsa:3,airport:3,walk:4};
 const COMFORT_RANK={app:0,rental:0,petit:1,scooter:2,grand:3,amalway:4,airport:5,alsa:5,walk:6};
 const SPEED_KMH={walk:4.5,alsa:18,airport:35,amalway:22,grand:28,petit:30,app:30,rental:32,scooter:25};
@@ -193,21 +193,21 @@ function renderSortChips(onPick){
     const lab=$('plan-sort-lab');if(lab)lab.textContent=T[lang].sortBy;
     sel.setAttribute('aria-label',T[lang].sortBy);
     sel.innerHTML=PLAN_SORTS.map(k=>`<option value="${k}"${k===sortBy?' selected':''}>${esc(k==='price'?T[lang].sortLowest:T[lang]['sort'+k[0].toUpperCase()+k.slice(1)])}</option>`).join('');
-    sel.onchange=()=>{sortBy=sel.value;try{localStorage.setItem('movocco-sort',sortBy)}catch(e){}if(onPick)onPick()};
+    sel.onchange=()=>{sortBy=sel.value;try{localStorage.setItem('movocco-sort-v2',sortBy)}catch(e){}if(onPick)onPick()};
     return;
   }
   document.querySelectorAll('.sort-row').forEach(el=>{
   el.innerHTML=`<span class="sort-lab">${esc(T[lang].sortBy)}</span>`+SORTS.map(k=>
    `<button type="button" class="sort-chip" data-sort="${k}" aria-pressed="${k===sortBy}">${esc(T[lang]['sort'+k[0].toUpperCase()+k.slice(1)]||k)}</button>`).join('');
   el.querySelectorAll('.sort-chip').forEach(c=>c.onclick=()=>{sortBy=c.dataset.sort;
-    try{localStorage.setItem('movocco-sort',sortBy)}catch(e){}
+    try{localStorage.setItem('movocco-sort-v2',sortBy)}catch(e){}
     renderSortChips(onPick);if(onPick)onPick()})})}
 // Step 9: planner reads live fares from /api/plan (Supabase via server).
 // If the API is unreachable (offline/file), fall back to bundled data.js rows.
 function localRows(a,b){const route=D.routes[[a.id,b.id].sort().join('|')];let rows=[];
 if(route&&route.walkKm){const m=mode('walk');rows.push({...m,fare:0,note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`,time:`~${Math.round(route.walkKm/4.5*60)} min (est.)`})}
 if(route)for(const o of route.options){const m=mode(o.mode);rows.push({...m,fare:o.fare,fareLabel:o.fareLabel||m.fareLabel,note:o.note[lang],time:o.time?o.time[lang]:''})}
-for(const id of ['petit','grand','app']){const m=mode(id);rows.push({...m,note:'',time:T[lang].timenotpub})}
+for(const id of ['petit','grand','app']){if(id==='grand'&&(a.id==='talborjt'||b.id==='talborjt'))continue;const m=mode(id);rows.push({...m,note:'',time:T[lang].timenotpub})}
 return{rows:sortRows(rows,a,b),note:route&&route.note?route.note[lang]:route?'':T[lang].nodirect}}
 function renderRows(a,b,rows,note){rows=sortRows(rows,a,b);$('results').innerHTML=`<h3>${esc(a[lang])} → ${esc(b[lang])}</h3>`+(note?`<p class="src">${esc(note)}</p>`:'')+rows.map((r,i)=>`
 <article class="result${i===0&&r.fare!==null?' best':''}" data-key="${esc(r.id||r.mode||i)}" style="--i:${i}"><div class="icon" aria-hidden="true">${r.icon}</div><div><h3>${esc(r[lang])} ${i===0&&r.fare!==null?`<span class="badge">${esc(sortLabel())}</span>`:''} ${r.fare===null?`<span class="badge warn">${T[lang].unknown}</span>`:''}</h3>
@@ -219,7 +219,7 @@ function renderRows(a,b,rows,note){rows=sortRows(rows,a,b);$('results').innerHTM
 async function planData(a,b){
 try{const r=await fetch(`/api/plan?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}`);
 if(!r.ok)throw new Error('plan api '+r.status);const d=await r.json();
-const rows=d.options.map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,fareLabel:o.fareLabel,showLabel:!!o.showLabel,note:o.note?o.note[lang]:'',time:o.time?o.time[lang]:T[lang].timenotpub,source:src(o.source),checked:o.checked}));
+const rows=d.options.filter(o=>!(o.mode==='grand'&&(a.id==='talborjt'||b.id==='talborjt'))).map(o=>({id:o.mode,icon:o.icon,en:o.en,fr:o.fr,fare:o.fare,fareLabel:o.fareLabel,showLabel:!!o.showLabel,note:o.note?o.note[lang]:'',time:o.time?o.time[lang]:T[lang].timenotpub,source:src(o.source),checked:o.checked}));
 const note=d.routeNote?d.routeNote[lang]:d.noDirectBus?T[lang].nodirect:'';
 return{rows,note}}
 catch(e){const l=localRows(a,b);return{rows:l.rows,note:l.note}}}
@@ -597,7 +597,7 @@ function roadRows(a,b){
     if(id==='alsa'||id==='amalway')return{id,icon:m.icon,name:m[lang],fare:null,label:'',note:T[lang].roadNoLine};
     if(m.fare===null)return{id,icon:m.icon,name:m[lang],fare:null,label:m.fareLabel[lang],note:'',priceText:m.showLabel?T[lang].metered:T[lang].unknown};
     return{id,icon:m.icon,name:m[lang],fare:m.fare,label:'',note:''}};
-  let rows=[mk('alsa'),mk('amalway'),mk('petit'),mk('grand')];
+  let rows=[mk('alsa'),mk('amalway'),mk('petit')];if(a.id!=='talborjt'&&b.id!=='talborjt')rows.push(mk('grand'));
   if(route&&route.walkKm){const m=mode('walk');rows.push({id:'walk',icon:m.icon,name:m[lang],fare:0,label:'',note:`${route.walkKm} km ${T[lang].walkest.replace('{m}',Math.round(route.walkKm/4.5*60))}`})}
   else rows.push(mk('app'));
   return sortRows(rows,a,b)}

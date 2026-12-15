@@ -142,7 +142,7 @@ function plan(fromId, toId, live) {
       fr: `${route.walkKm} km à vol d'oiseau, environ ${Math.round(route.walkKm / 4.5 * 60)} min à 4,5 km/h (estimation)` },
     { en: `~${Math.round(route.walkKm / 4.5 * 60)} min (est.)`, fr: `~${Math.round(route.walkKm / 4.5 * 60)} min (est.)` });
   if (route) for (const o of route.options) push(o.mode, o.fare, o.fareLabel, o.note, o.time);
-  for (const id of ['petit', 'grand', 'app']) { const m = D.modes.find(x => x.id === id); push(id, m.fare); }
+  for (const id of ['petit', 'grand', 'app']) { if (id === 'grand' && (a.id === 'talborjt' || b.id === 'talborjt')) continue; const m = D.modes.find(x => x.id === id); push(id, m.fare); }
   rows.sort((x, y) => (x.fare ?? 999) - (y.fare ?? 999));
   return { from: a.id, to: b.id, walkKm: route ? route.walkKm || null : null,
     routeNote: route && route.note ? route.note : null,
