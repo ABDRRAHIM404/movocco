@@ -922,6 +922,7 @@ function wireAutocomplete(which){
 }
 function renderPlanForm(){
   const form=$('plan-form'); if(!form) return;
+  const tick=()=>{const t=$('plan-time');if(t)t.textContent=new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Casablanca'}).format(new Date())};tick();if(window._planClock)clearInterval(window._planClock);window._planClock=setInterval(tick,30000);
   const a=$('from'), b=$('to'), msg=$('plan-msg');
   wireAutocomplete('from');wireAutocomplete('to');syncPlanText();
   document.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>openMapPicker(btn.dataset.pick));
@@ -1281,7 +1282,7 @@ petit:{tip:3,phrase:14,href:'transport.html#mode-petit'},
 bus:{tip:4,phrase:13,href:'transport.html#mode-bus'},
 station:{tip:0,phrase:10,href:'hubs.html'},
 souk:{tip:1,phrase:15,href:'explore.html'}};
-let lwCat='all',lwClock=null;
+let lwCat='all';
 function lwSaved(){try{return JSON.parse(localStorage.getItem('movocco.savedWisdom')||'[]')}catch(e){return[]}}
 function lwCard(item,i,sec,label){const u=LW_UI[lang],c=item[lang],id=sec+i,saved=lwSaved().includes(id);
  return `<article class="tg-card lw-card${saved?' is-saved':''}" data-lw-text="${esc((item.en.join(' ')+' '+item.fr.join(' ')).toLowerCase())}"><small>${esc(label||(u.tip+' 0'+(i+1)))}</small><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><button type="button" class="lw-save" data-lw-save="${id}">${saved?'♥ '+esc(u.saved):'♡ '+esc(u.save)}</button></article>`}
@@ -1290,8 +1291,6 @@ function lwPhrase(p,i){const u=LW_UI[lang],mean=lang==='fr'?p[2]:p[1],id='ph'+i,
 function renderWisdom(){const root=$('lw-tips');if(!root)return;const u=LW_UI[lang];
  document.querySelectorAll('[data-lw]').forEach(n=>{const k=n.dataset.lw;if(u[k])n.textContent=u[k]});
  const search=$('lw-search');if(search)search.placeholder=u.searchPh;
- const tick=()=>{const t=$('lw-time');if(t)t.textContent=new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Casablanca'}).format(new Date())};
- tick();if(lwClock)clearInterval(lwClock);lwClock=setInterval(tick,30000);
  const chips=$('lw-chips');
  if(chips){chips.innerHTML=['all','tips','phrases','culture','practical','places','journey'].map(k=>`<button type="button" class="tg-chip${lwCat===k?' on':''}" aria-pressed="${lwCat===k}" data-lw-cat="${k}">${esc(k==='all'?u.all:u.cats[k])}</button>`).join('');
   chips.querySelectorAll('[data-lw-cat]').forEach(b=>b.onclick=()=>{lwCat=b.dataset.lwCat;renderWisdom()})}
