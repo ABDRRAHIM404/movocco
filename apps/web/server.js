@@ -22,9 +22,10 @@ const PORT = process.env.PORT || 4173;
 const db = createDb();
 const auth = createAuth();
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'saved.html', 'transport.html', 'hubs.html', 'explore.html', 'wisdom.html', 'account.html',
+  '404.html', '500.html', 'about.html', 'access-denied.html', 'accessibility.html', 'changelog.html', 'coming-soon.html', 'contact.html', 'contributions.html', 'cookies.html', 'data-deletion.html', 'disclaimer.html', 'forgot-password.html', 'help.html', 'how-it-works.html', 'maintenance.html', 'notifications.html', 'offline.html', 'privacy.html', 'report.html', 'reset-password.html', 'search.html', 'session-expired.html', 'suggest.html', 'terms.html', 'support.css', 'support.js', 'robots.txt', 'sitemap.xml',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
@@ -77,6 +78,8 @@ const AUTH_POST = {
   '/api/auth/signup': (b, req) => auth.signup(b, req),
   '/api/auth/signin': (b, req) => auth.signin(b, req),
   '/api/auth/signout': (b, req) => auth.signout(req),
+  '/api/auth/recover': (b, req) => auth.recover(b, req),
+  '/api/auth/reset': (b, req) => auth.resetPassword(b, req),
   '/api/auth/profile': (b, req) => auth.updateProfile(b, req),
   '/api/contributions': (b, req) => auth.submitContribution(b, req),
   '/api/reports': (b, req) => auth.submitReport(b, req),
@@ -97,7 +100,7 @@ async function handleAuth(req, res, p) {
         try { host = new URL(origin).host; } catch { /* invalid origin rejected below */ }
         if (host !== req.headers.host) return json(res, 403, { error: 'csrf_check_failed' });
       }
-      if ((p === '/api/auth/signup' || p === '/api/auth/signin') &&
+      if ((p === '/api/auth/signup' || p === '/api/auth/signin' || p === '/api/auth/recover' || p === '/api/auth/reset') &&
           auth.rateLimited(req.socket.remoteAddress || 'unknown')) {
         return json(res, 429, { error: 'rate_limited' });
       }
@@ -198,7 +201,15 @@ async function handler(req, res) {
   // photo never breaks on a stale explicit allowlist (no traversal: flat
   // lowercase names only, image extensions only).
   const isAssetImage = /^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:jpg|png|webp|mp3)$/.test(file);
-  if (!STATIC.has(file) && !isTile && !isAssetImage) return json(res, 404, { error: 'not found' });
+  if (!STATIC.has(file) && !isTile && !isAssetImage) {
+    if (file.endsWith('.html') || !file.includes('.')) {
+      return fs.readFile(path.join(ROOT, '404.html'), (err, buf) => {
+        if (err) return json(res, 404, { error: 'not found' });
+        headers(res, MIME['.html']); res.writeHead(404); res.end(req.method === 'HEAD' ? undefined : buf);
+      });
+    }
+    return json(res, 404, { error: 'not found' });
+  }
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');

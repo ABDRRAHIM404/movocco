@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /notifications.html
+Disallow: /contributions.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+Sitemap: https://movocco.vercel.app/sitemap.xml
