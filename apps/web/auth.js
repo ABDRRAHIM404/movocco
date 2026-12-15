@@ -187,6 +187,25 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
     await ensureProfile(s, null);
     return { status: 200, body: { ok: true, user: await profile(s) }, setCookie: cookie(id, req, body.remember) };
   }
+  async function recover(body, req) {
+    const email = String((body && body.email) || '').trim().toLowerCase();
+    if (!EMAIL_RE.test(email) || email.length > 254) return { status: 400, error: 'invalid_email' };
+    const origin = (req && req.headers && req.headers.origin) || '';
+    const redirect = /^https?:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(origin) ? origin + '/reset-password.html' : undefined;
+    // Always answer ok: never reveal whether an account exists.
+    await call('/auth/v1/recover' + (redirect ? '?redirect_to=' + encodeURIComponent(redirect) : ''),
+      { method: 'POST', body: { email } }).catch(() => {});
+    return { status: 200, body: { ok: true } };
+  }
+  async function resetPassword(body) {
+    const token = String((body && body.accessToken) || '');
+    const password = String((body && body.password) || '');
+    if (!token || token.length > 4096) return { status: 400, error: 'invalid_link' };
+    if (password.length < 8 || password.length > 128) return { status: 400, error: 'weak_password' };
+    const r = await call('/auth/v1/user', { method: 'PUT', token, body: { password } });
+    if (!r.ok) return { status: 400, error: 'invalid_link' };
+    return { status: 200, body: { ok: true } };
+  }
   async function signout(req) {
     const s = await session(req);
     if (s) {
@@ -251,7 +270,7 @@ function createAuth({ fetchImpl = fetch, env = process.env, log = console } = {}
     return { status: 200, body: { items: r.data } };
   }
 
-  return { configured: !!anonKey, rateLimited, signup, signin, signout, me,
+  return { configured: !!anonKey, rateLimited, signup, signin, signout, recover, resetPassword, me,
     updateProfile, submitContribution, listContributions, submitReport, listReports };
 }
 
