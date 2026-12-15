@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 4173;
 const db = createDb();
 const auth = createAuth();
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.md': 'text/markdown', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'saved.html', 'transport.html', 'hubs.html', 'explore.html', 'wisdom.html', 'account.html',
   'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
@@ -194,7 +194,7 @@ async function handler(req, res) {
   // Any picture under assets/ is public: pattern-allow images so adding a
   // photo never breaks on a stale explicit allowlist (no traversal: flat
   // lowercase names only, image extensions only).
-  const isAssetImage = /^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:jpg|png|webp)$/.test(file);
+  const isAssetImage = /^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:jpg|png|webp|mp3)$/.test(file);
   if (!STATIC.has(file) && !isTile && !isAssetImage) return json(res, 404, { error: 'not found' });
   fs.readFile(path.join(ROOT, file), (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });

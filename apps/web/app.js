@@ -395,8 +395,27 @@ function renderModes(){
 }
 function renderPrices(){const el=$('priceList'); if(!el) return; el.innerHTML=D.prices.map(p=>`<div class="prow"><b>${esc(p[lang])}</b><br><span class="src">${esc(p.note[lang])}</span></div>`).join('')}
 function renderPhrases(){const el=$('phrase-list')||$('phraseList'); if(!el) return;
-  if(el.id==='phrase-list'){el.innerHTML=D.phrases.map(p=>`<article class="result-card"><div class="result-top"><div class="result-type"><div><h3>${esc(p.darija)}</h3><span class="subtitle" lang="ar" dir="rtl">${esc(p.ar)}</span><br><span class="subtitle">${esc(p[lang]||p.en)}</span></div></div></div></article>`).join('');return}
+  if(el.id==='phrase-list'){el.innerHTML=D.phrases.map((p,i)=>`<article class="result-card phrase-card" style="--fill:0%"><div class="result-top"><div class="result-type"><div><h3>${esc(p.darija)}</h3><span class="subtitle" lang="ar" dir="rtl">${esc(p.ar)}</span><br><span class="subtitle">${esc(p[lang]||p.en)}</span><button type="button" class="phrase-listen" data-phrase-audio="${i+1}" aria-label="${lang==='fr'?'Écouter':'Listen'}: ${esc(p.darija)}">▶ ${lang==='fr'?'Écouter':'Listen'}</button></div></div></div></article>`).join('');bindPhraseAudio(el);return}
   el.innerHTML=D.phrases.map(p=>`<div class="prow"><b>${esc(p.darija)}</b> <span lang="ar" dir="rtl">${esc(p.ar)}</span><br><span class="src">${esc(p[lang]||p.en)}</span></div>`).join('')}
+
+let phraseAudio=null,phraseBtn=null;
+function bindPhraseAudio(el){
+  el.querySelectorAll('[data-phrase-audio]').forEach(btn=>{
+    btn.onclick=()=>{
+      const card=btn.closest('.phrase-card');
+      if(phraseBtn===btn&&phraseAudio&&!phraseAudio.paused){phraseAudio.pause();return}
+      if(phraseAudio){phraseAudio.pause();phraseAudio.currentTime=0}
+      if(phraseBtn&&phraseBtn!==btn){const c=phraseBtn.closest('.phrase-card');if(c)c.style.setProperty('--fill','0%');phraseBtn.textContent='▶ '+(lang==='fr'?'Écouter':'Listen')}
+      phraseAudio=new Audio('assets/audio/phrase'+btn.dataset.phraseAudio+'.mp3');
+      phraseBtn=btn;
+      phraseAudio.ontimeupdate=()=>{if(phraseAudio.duration)card.style.setProperty('--fill',(phraseAudio.currentTime/phraseAudio.duration*100)+'%')};
+      phraseAudio.onplay=()=>{btn.textContent='❚❚ '+(lang==='fr'?'Pause':'Pause')};
+      phraseAudio.onpause=()=>{btn.textContent='▶ '+(lang==='fr'?'Écouter':'Listen')};
+      phraseAudio.onended=()=>{card.style.setProperty('--fill','0%');btn.textContent='▶ '+(lang==='fr'?'Écouter':'Listen')};
+      phraseAudio.play().catch(()=>{});
+    };
+  });
+}
 function renderStations(){const el=$('stations'); if(!el) return; el.innerHTML=D.amalwayStations.map(s=>`<li>${esc(s)}</li>`).join('')}
 
 function renderDestinations(){
