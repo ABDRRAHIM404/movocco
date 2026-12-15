@@ -1692,3 +1692,10 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 [data-page="transport"] .tg-actions{padding-top:10px;gap:8px}
 @media(max-width:700px){[data-page="transport"] .tg-card img{height:130px}}
 @media(max-width:640px){[data-page="transport"] .tg-flip,.tg-flip-inner,.tg-face-front{min-height:410px}}
+
+/* Useful words audio: card fills while listening (h147). */
+[data-page="transport"] .tg-phrases .phrase-card{position:relative;overflow:hidden;isolation:isolate}
+[data-page="transport"] .tg-phrases .phrase-card::before{content:"";position:absolute;inset:0;width:var(--fill,0%);background:linear-gradient(90deg,rgba(242,133,0,.45),rgba(242,133,0,.22));z-index:-1;transition:width .15s linear}
+.phrase-listen{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:#f28500;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem;cursor:pointer;min-height:40px}
+.phrase-listen:hover{background:#ff9a2e}
+.phrase-listen:focus-visible{outline:3px solid #ffd9bd;outline-offset:2px}
