@@ -1399,3 +1399,26 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .band-leaflet{background:#0A2C4A}
 .band-leaflet .leaflet-tile{filter:saturate(.55) contrast(1.08) brightness(.8) hue-rotate(185deg)}
 .leaflet-marker-icon .bandpin{position:static}
+
+/* Map dots: name only on hover/tap/focus, dot colour = transport type. */
+.hubpin,.smpin{background:none;border:0;box-shadow:none;padding:0;gap:0}
+.hubpin i,.smpin i{width:14px;height:14px;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(8,28,51,.45)}
+.hubpin b,.smpin b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:5}
+.hubpin{position:relative}
+.hubpin:hover b,.hubpin:focus-visible b,.hubpin:active b,.hubpin.is-current b,
+.smpin:hover b,.smpin:focus-visible b,.smpin:active b,.smpin.is-current b{opacity:1;transform:translate(-50%,0)}
+.hubpin.t-bus i,.smpin.t-bus i{background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.25)}
+.hubpin.t-amalway i,.hubpin.t-dest i{background:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.25)}
+.hubpin.t-petit i{background:#d99a00;box-shadow:0 0 0 3px rgba(217,154,0,.25)}
+.hubpin.t-grand i{background:#7c4dff;box-shadow:0 0 0 3px rgba(124,77,255,.25)}
+.hubpin.t-intercity i{background:#0e9f6e;box-shadow:0 0 0 3px rgba(14,159,110,.25)}
+.hubpin.t-airport i{background:#d64570;box-shadow:0 0 0 3px rgba(214,69,112,.25)}
+.hubpin.t-railway i{background:#5b6b80;box-shadow:0 0 0 3px rgba(91,107,128,.25)}
+.hubpin.is-current{background:none}
+.stopdot.t-bus:after{background:#0b6ea8}
+.stopdot.t-amalway:after{background:#f2762e}
+.stopdot.t-airport:after{background:#d64570}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:10px 4px 0;margin:0;font-size:.76rem;font-weight:750;color:#33465c}
+.map-legend li{display:inline-flex;align-items:center;gap:6px}
+.map-legend i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(8,28,51,.4);display:inline-block}
+#pickmap-glink{margin:8px 0 0}

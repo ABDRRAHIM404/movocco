@@ -36,6 +36,13 @@ function leafletMap(el,opts){
 function pinMarker(map,el,lat,lon){
   return L.marker([lat,lon],{icon:L.divIcon({className:'mv-divicon',html:el,iconSize:null,iconAnchor:[0,0]}),
     keyboard:false,riseOnHover:true}).addTo(map)}
+const PIN_COLORS={bus:'#0b6ea8',amalway:'#f2762e',petit:'#d99a00',grand:'#7c4dff',intercity:'#0e9f6e',airport:'#d64570',railway:'#5b6b80',dest:'#f2762e'};
+const PIN_LABELS={en:{bus:'City bus',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Intercity bus',airport:'Airport bus',railway:'Railway',dest:'Destination'},fr:{bus:'Bus de ville',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Bus entre villes',airport:"Bus de l'aéroport",railway:'Train',dest:'Destination'}};
+function placeTransport(p){return p.id==='airport'?'airport':p.amalway?'amalway':'bus'}
+function mapLegend(anchorId,types){const anchor=$(anchorId);if(!anchor)return;
+  let el=document.getElementById(anchorId+'-legend');
+  if(!el){el=document.createElement('ul');el.id=anchorId+'-legend';el.className='map-legend';anchor.insertAdjacentElement('afterend',el)}
+  el.innerHTML=[...new Set(types)].map(t=>`<li><i style="background:${PIN_COLORS[t]}"></i>${esc(PIN_LABELS[lang][t]||t)}</li>`).join('')}
 function mapCredit(el,id){
   if(id&&document.getElementById(id))return;
   const cred=document.createElement('span');cred.className='stillmap-attr';if(id)cred.id=id;
@@ -123,7 +130,7 @@ function drawMap(a,b){
   }
   _stopPins.forEach(m=>m.remove());_stopPins=[];
   for(const p of D.places){
-    const dot=document.createElement('button');dot.type='button';dot.className='stopdot';
+    const dot=document.createElement('button');dot.type='button';dot.className='stopdot t-'+placeTransport(p);
     dot.setAttribute('aria-label',`${T[lang].stoplabel}: ${p.stop}`);
     const pop=document.createElement('div');pop.className='stoppop';
     const strong=document.createElement('strong');strong.textContent=p.stop;pop.appendChild(strong);
@@ -142,6 +149,7 @@ function drawMap(a,b){
   const padX=innerWidth<600?40:120,padY=innerWidth<600?46:70;
   _map.invalidateSize();
   _map.fitBounds(llBounds([a,b]),{paddingTopLeft:[padX,padY],paddingBottomRight:[padX,padY],maxZoom:14,animate:false});
+  mapLegend('map',D.places.map(placeTransport));
   let gl=$('glink');if(!gl){gl=document.createElement('p');gl.id='glink';el.insertAdjacentElement('afterend',gl)}
   gl.innerHTML=`<a class="mapcard-link" href="${gmap(a,b,'alsa')}" target="_blank" rel="noopener">${T[lang].openin}</a>`;
 }
@@ -628,17 +636,17 @@ const HB_ICON={bus:'🚌',petit:'🚕',grand:'🚐',intercity:'🧳',railway:'�
 function hubsWithCoords(){return hbAll().filter(h=>typeof hbCat==='undefined'||hbCat==='all'||hbCats(h).includes(hbCat)).map(h=>{
   const c=h.coords||(h.lat!==undefined?{lat:h.lat,lon:h.lon}:null);if(!c)return null;
   const p=h.place?place(h.place):null;
-  return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en),icon:HB_ICON[hbCats(h)[0]]||'📍'};}).filter(Boolean)}
+  return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en),icon:HB_ICON[hbCats(h)[0]]||'📍',cat:hbCats(h)[0]||'bus'};}).filter(Boolean)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');
   if(b&&b.tagName!=='ARTICLE'){e.preventDefault();goHub(b.dataset.hub)}});
 let _hubsMap=null,_hubMarkers=[];
 function hubPinEl(p){
-  const b=document.createElement('button');b.type='button';b.className='hubpin';b.dataset.hub=p.id;
+  const b=document.createElement('button');b.type='button';b.className='hubpin t-'+(p.cat||'bus');b.dataset.hub=p.id;b.setAttribute('aria-label',p.label);
   const i=document.createElement('i');i.setAttribute('aria-hidden','true');
   const s2=document.createElement('b');s2.textContent=(p.icon?p.icon+' ':'')+p.label;b.append(i,s2);return b}
 function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
-  const pts=hubsWithCoords();if(!pts.length)return;
+  const pts=hubsWithCoords();if(!pts.length)return;mapLegend('hubs-map',pts.map(p=>p.cat));
   if(_hubsMap&&leafletOK()){
     _hubMarkers.forEach(m=>m.remove());_hubMarkers=[];
     for(const p of pts)_hubMarkers.push(pinMarker(_hubsMap,hubPinEl(p),p.lat,p.lon));
@@ -774,7 +782,7 @@ function openMapPicker(which){
   const hint=$('pickmap-hint'); if(hint) hint.textContent=T[lang].pickHint;
   const cancel=$('pickmap-cancel'); if(cancel) cancel.textContent=T[lang].pickCancel;
   ok.disabled=true; ok.textContent=T[lang].pickConfirm;
-  out.textContent='';
+  out.textContent='';document.getElementById('pickmap-glink')?.remove();
   let chosen=null;
   box.hidden=false;
   const close=()=>{box.hidden=true;document.removeEventListener('keydown',onKey)};
@@ -800,6 +808,9 @@ function openMapPicker(which){
     const dist=bd<1?Math.round(bd*1000)+' m':bd.toFixed(1)+' km';
     const far=bd>3?T[lang].pickFar.replace('{km}',bd<10?bd.toFixed(1):Math.round(bd))+' ':'';
     out.textContent=far+T[lang].pickNearest+': '+best[lang]+' · '+dist+' '+T[lang].pickWalk+' · '+T[lang].pickAbout.replace('{m}',mins);
+    let gl2=document.getElementById('pickmap-glink');
+    if(!gl2){gl2=document.createElement('p');gl2.id='pickmap-glink';out.insertAdjacentElement('afterend',gl2)}
+    gl2.innerHTML=`<a class="mapcard-link" href="https://www.google.com/maps/search/?api=1&query=${best.lat},${best.lon}" target="_blank" rel="noopener">${lang==='fr'?'Voir cet arrêt sur Google Maps ↗':'See this stop on Google Maps ↗'}</a>`;
     ok.disabled=false;
   };
   if(leafletOK()){
@@ -821,12 +832,13 @@ function openMapPicker(which){
     if(_pickStop){_pickStop.remove();_pickStop=null}
     const short=p=>p[lang].replace(/\s*\([^)]*\)\s*$/,'');
     for(const p of D.places){
-      const b=document.createElement('button');b.type='button';b.className='hubpin pickpin';
+      const b=document.createElement('button');b.type='button';b.className='hubpin pickpin t-'+placeTransport(p);b.setAttribute('aria-label',short(p));
       const i=document.createElement('i');i.setAttribute('aria-hidden','true');
       const s2=document.createElement('b');s2.textContent=short(p);b.append(i,s2);
       b.addEventListener('click',ev=>{ev.stopPropagation();choose(p,{lat:p.lat,lon:p.lon})});
       _pickPins.push(pinMarker(_pickMap,b,p.lat,p.lon));
     }
+    mapLegend('pickmap-canvas',D.places.map(placeTransport));
     requestAnimationFrame(()=>{
       _pickMap.invalidateSize();
       _pickMap.fitBounds(llBounds(D.places),{padding:[42,42],maxZoom:13,animate:false});
@@ -958,8 +970,10 @@ let exCat='all',_exMap=null,_exdMap=null,_exMarkers=[],_exdMarkers=[];
 function exCard(d,big){const u=EX_UI[lang],c=d[lang];
  return `<article class="ex-card${big?' big':''}"><a href="destination.html?place=${d.id}"><img src="${d.img}?v=20261214h96" alt="${esc(c.n)}, Souss-Massa" loading="lazy"><div class="ex-card-b"><small>${esc(c.loc)} · ${d.cats.map(k=>esc(u.cats[k])).join(' · ')}</small><h3>${esc(c.n)}</h3><p>${esc(c.o)}</p><p class="ex-by"><span>${esc(u.by)}:</span> ${esc(c.by)}</p><span class="ex-go">${esc(u.explore)}</span></div></a></article>`}
 function exPinEl(p){
-  const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin';if(p.href)b.href=p.href;
-  const s2=document.createElement('b');s2.textContent='📍 '+p.label;b.append(s2);return b}
+  const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin t-'+(p.cat||'dest');if(p.href)b.href=p.href;
+  b.setAttribute('aria-label',p.label);
+  const i=document.createElement('i');i.setAttribute('aria-hidden','true');
+  const s2=document.createElement('b');s2.textContent=p.label;b.append(i,s2);return b}
 function exMap(elId,pts,zoom){const el=$(elId);if(!el)return;
   const existing=elId==='ex-map'?_exMap:_exdMap;
   if(existing&&leafletOK()){
@@ -998,7 +1012,7 @@ function renderExplore(){const grid=$('ex-grid');if(!grid)return;const u=EX_UI[l
  const empty=$('ex-empty');if(empty){empty.hidden=list.length>0;empty.textContent=u.empty}
  if(search&&!search.dataset.wired){search.dataset.wired=1;search.oninput=renderExplore;
   $('ex-area').onchange=renderExplore;$('ex-sort').onchange=renderExplore}
- exMap('ex-map',list.map(d=>({lat:d.lat,lon:d.lon,label:d[lang].n,href:'destination.html?place='+d.id})),8)}
+ exMap('ex-map',list.map(d=>({lat:d.lat,lon:d.lon,label:d[lang].n,cat:'dest',href:'destination.html?place='+d.id})),8);mapLegend('ex-map',['dest'])}
 function renderExploreDetail(){const el=$('exd');if(!el)return;const u=EX_UI[lang];
  const id=new URLSearchParams(location.search).get('place')||new URLSearchParams(location.search).get('id');
  const d=EXP.find(x=>x.id===id);
@@ -1016,7 +1030,7 @@ function renderExploreDetail(){const el=$('exd');if(!el)return;const u=EX_UI[lan
   <h2>${esc(u.prac)}</h2><p>${esc(c.prac)}</p><p class="src">${esc(u.checked)}</p></div>
   <div><div id="exd-map" class="hubmap exd-map" role="region" aria-label="Map of ${esc(c.n)}"></div><p class="hb-note">${esc(u.mapNote)}</p></div></section>
  <section class="tg-band light"><div class="container tg-sec"><span class="eyebrow">03 / ${esc(u.near)}</span><h2>${esc(u.near)}</h2><div class="ex-grid">${near.map(x=>exCard(x)).join('')}</div></div></section>`;
- const hubPts=(D.hubs||[]).filter(h=>h.coords).map(h=>({lat:h.coords.lat,lon:h.coords.lon,label:(h.place&&place(h.place)?place(h.place)[lang]:(h[lang]||h.en)),href:'hubs.html'}));
+ const hubPts=(D.hubs||[]).filter(h=>h.coords).map(h=>({lat:h.coords.lat,lon:h.coords.lon,label:(h.place&&place(h.place)?place(h.place)[lang]:(h[lang]||h.en)),cat:(hbCats(h)[0]||'bus'),href:'hubs.html'}));
  exMap('exd-map',[{lat:d.lat,lon:d.lon,label:c.n}].concat(hubPts.filter(p=>kmBetween(d,p)<40)),10)}
 
 // Local Wisdom: Learn -> Understand -> Connect. Agadir + Souss-Massa first.
