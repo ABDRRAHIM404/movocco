@@ -1442,11 +1442,11 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan-control select:focus{outline:0}
 .plan-note{margin:0 0 14px}
 .journeys{display:flex;flex-direction:column;gap:12px}
-.journey{display:grid;grid-template-columns:210px 1fr 190px;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:none;transition:border-color .2s,box-shadow .2s}
-.journey:hover{border-color:#c8d3e2;box-shadow:0 10px 30px rgba(8,29,59,.07)}
-.journey.selected{border-color:var(--orange);box-shadow:0 10px 30px rgba(255,118,28,.12)}
+.journey{display:grid;grid-template-columns:210px 1fr 190px;gap:24px;align-items:center;background:#fff;border:2px solid var(--mode-color,var(--line));border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px color-mix(in srgb,var(--mode-color,#c8d3e2) 22%,transparent);transition:border-color .2s,box-shadow .2s}
+.journey:hover{border-color:var(--mode-color,#c8d3e2);box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-color,#c8d3e2) 20%,transparent),0 10px 30px rgba(8,29,59,.07)}
+.journey.selected{border-color:var(--mode-color,var(--orange));box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-color,var(--orange)) 28%,transparent),0 10px 30px rgba(8,29,59,.10)}
 .journey-mode{display:flex;gap:12px;align-items:flex-start;min-width:0}
-.journey-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;background:#f1f5fa;border-radius:12px;font-size:1.45rem}
+.journey-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;background:color-mix(in srgb,var(--mode-color,#0b6ea8) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--mode-color,#0b6ea8) 45%,#fff);border-radius:12px;font-size:1.45rem}
 .journey-mode h3{margin:2px 0 6px;font-size:1.02rem;line-height:1.25;color:#081d3b}
 .journey-badge{display:inline-block;background:#fff3ea;color:#b34700;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:850}
 .journey-route{min-width:0}
@@ -1484,5 +1484,8 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
  body[data-page="home"] .every-way .transport-strip a span{padding:10px 8px 0;font-size:.88rem;line-height:1.3;overflow-wrap:normal;word-break:normal}
 }
 
+.result-card.mode-card{border:2px solid var(--mode-color,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--mode-color,#c8d3e2) 22%,transparent),0 8px 30px rgba(12,43,76,.05)}
+.result-card.mode-card:hover{border-color:var(--mode-color,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-color,#c8d3e2) 20%,transparent),0 10px 30px rgba(8,29,59,.07)}
+.result-card.mode-card .mode-symbol{background:color-mix(in srgb,var(--mode-color,#0b6ea8) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--mode-color,#0b6ea8) 45%,#fff)}
 .journey-fare-note{display:block;max-width:230px;color:var(--muted,#5b6b80);font-size:.78rem;line-height:1.35;text-align:right}
 @media(max-width:900px){.journey-fare-note{text-align:left;flex-basis:100%;max-width:none;order:5}}

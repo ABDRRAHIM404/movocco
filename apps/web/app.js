@@ -62,6 +62,8 @@ function pinTip(name,lat,lon){
   a.addEventListener('click',ev=>ev.stopPropagation());
   b.appendChild(a);return b}
 const PIN_COLORS={bus:'#0b6ea8',amalway:'#f2762e',petit:'#d99a00',grand:'#7c4dff',intercity:'#0e9f6e',airport:'#d64570',railway:'#5b6b80',dest:'#f2762e'};
+const MODE_COLORS={walk:'#0e7c86',alsa:PIN_COLORS.bus,bus:PIN_COLORS.bus,amalway:PIN_COLORS.amalway,petit:PIN_COLORS.petit,grand:PIN_COLORS.grand,app:'#2e5c8a',airport:PIN_COLORS.airport,intercity:PIN_COLORS.intercity,rental:PIN_COLORS.intercity,scooter:'#0e7c86'};
+const modeColor=id=>MODE_COLORS[id]||'#c8d3e2';
 const PIN_LABELS={en:{bus:'City bus',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Intercity bus',airport:'Airport bus',railway:'Railway',dest:'Destination'},fr:{bus:'Bus de ville',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Bus entre villes',airport:"Bus de l'aéroport",railway:'Train',dest:'Destination'}};
 function placeTransport(p){return p.id==='airport'?'airport':p.amalway?'amalway':'bus'}
 function mapLegend(anchorId,types){const anchor=$(anchorId);if(!anchor)return;
@@ -246,7 +248,7 @@ catch(e){const l=localRows(a,b);return{rows:l.rows,note:l.note}}}
 function renderRowsDemo(a,b,rows,note,target){
   const el=target||$('results'); if(!el) return; rows=sortRows(rows,a,b); renderSortChips(()=>renderRowsDemo(a,b,rows,note,target));
   const head=`<div class="section-heading mini"><h2>${esc(a[lang])} → ${esc(b[lang])}</h2><span class="tiny-tag">${esc(sortLabel())}</span></div>`;
-  const body=rows.map((r,i)=>`<article class="result-card" style="--i:${i}"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(r.icon||'')}</span><div><h3>${esc(r[lang])}</h3></div></div><div class="result-price">${esc(planFare(r,a,b))}</div></div><div class="result-meta"><span>◷ ${esc(journeyTime(r,a,b))}</span>${r.note?`<span>⌖ ${esc(r.note)}</span>`:''}</div><div class="result-footer"><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(r.id||r.mode)}">${esc(T[lang].saveBtn)}</button><a href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`).join('');
+  const body=rows.map((r,i)=>`<article class="result-card mode-card mode-${esc(r.id||r.mode)}" style="--i:${i};--mode-color:${modeColor(r.id||r.mode)}"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(r.icon||'')}</span><div><h3>${esc(r[lang])}</h3></div></div><div class="result-price">${esc(planFare(r,a,b))}</div></div><div class="result-meta"><span>◷ ${esc(journeyTime(r,a,b))}</span>${r.note?`<span>⌖ ${esc(r.note)}</span>`:''}</div><div class="result-footer"><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(r.id||r.mode)}">${esc(T[lang].saveBtn)}</button><a href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`).join('');
   el.innerHTML=head+(note?`<p class="src">${esc(note)}</p>`:'')+body;
   wireSaveButtons();
 }
@@ -328,7 +330,7 @@ function renderWays(a,b,rows,note,target){
   const cards=shown.map((r,i)=>{const key=String(r.id||r.mode||i),fare=planFare(r,a,b);
    const board=['alsa','amalway','airport'].includes(key)?(key==='amalway'&&a.amalway?a.amalway:a.stop):a[lang];
    const off=['alsa','amalway','airport'].includes(key)?(key==='amalway'&&b.amalway?b.amalway:b.stop):b[lang];
-   return `<article data-way="${esc(key)}" class="journey${_planGuide&&_planGuide.r===r?' selected':''}" style="--i:${i}">
+   return `<article data-way="${esc(key)}" class="journey mode-${esc(key)}${_planGuide&&_planGuide.r===r?' selected':''}" style="--i:${i};--mode-color:${modeColor(key)}">
    <div class="journey-mode"><span class="journey-icon" aria-hidden="true">${esc(r.icon||'')}</span><div><h3>${esc(r[lang]||r.en||key)}</h3>${i===0&&sortBy==='recommended'?`<span class="journey-badge">${esc(t.sortRecommended)}</span>`:''}</div></div>
    <div class="journey-route">
      <div class="journey-leg"><span class="journey-dot start" aria-hidden="true"></span><div><strong>${esc(board)}</strong><small>${esc(a[lang])}</small></div></div>
@@ -575,7 +577,7 @@ async function renderSaved(){
     const price=row?(row.fare===null&&!row.showLabel?T[lang].unknown:(row.fareLabel&&typeof row.fareLabel==='object'?(row.fareLabel[lang]||row.fareLabel.en):row.fareLabel)):T[lang].savedGone;
     const rt=row?(typeof row.time==='string'?row.time:(row.time&&row.time[lang])||T[lang].timenotpub):'';
     const meta=row?`<span>◷ ${esc(rt)}</span>`:'';
-    cards.push(`<article class="result-card"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><a class="saved-open" href="destinations.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].tripgo)} →</a><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="${gmap(a,b,s.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`);
+    cards.push(`<article class="result-card mode-card mode-${esc(s.mode)}" style="--mode-color:${modeColor(s.mode)}"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(row&&row.icon?row.icon:'')}</span><div><h3>${title}</h3><span class="subtitle">${esc(row?row[lang]:'')}</span></div></div><div class="result-price">${esc(price)}</div></div><div class="result-meta">${meta}</div><div class="result-footer"><a class="saved-open" href="destinations.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}">${esc(T[lang].tripgo)} →</a><button class="save-btn" type="button" data-from="${esc(s.from)}" data-to="${esc(s.to)}" data-mode="${esc(s.mode)}">${esc(T[lang].removeBtn)}</button><a href="${gmap(a,b,s.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`);
   }
   list.innerHTML=cards.join('');
   list.querySelectorAll('.save-btn').forEach(btn=>{btn.onclick=()=>{toggleSaved(btn.dataset.from,btn.dataset.to,btn.dataset.mode);renderSaved()}});
