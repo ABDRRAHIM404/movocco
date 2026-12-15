@@ -1635,3 +1635,29 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 [data-page="transport"] .tg-table thead{display:none}[data-page="transport"] .tg-table,[data-page="transport"] .tg-table tbody,[data-page="transport"] .tg-table tr,[data-page="transport"] .tg-table td{display:block;width:100%}[data-page="transport"] .tg-table tr{padding:8px 0}[data-page="transport"] .tg-table td{border:0;padding:7px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px}[data-page="transport"] .tg-table td::before{content:attr(data-label);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#68778c;padding-top:3px}
 [data-page="transport"] .tg-foot .tg-btn{flex:1 1 calc(50% - 12px);text-align:center}}
 @media(prefers-reduced-motion:reduce){[data-page="transport"] .tg-card,[data-page="transport"] .tg-card img{transition:none}[data-page="transport"] .tg-card:hover{transform:none}[data-page="transport"] .tg-card:hover img{transform:none}}
+
+
+/* Transport guide flip cards (h141): guide lives on the back of its own card. */
+[data-page="transport"] .tg-flip{background:transparent;border:0;box-shadow:none;overflow:visible;perspective:1200px;min-height:560px}
+[data-page="transport"] .tg-flip:hover{border-color:transparent;box-shadow:none}
+.tg-flip-inner{position:relative;width:100%;height:100%;min-height:560px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.tg-flip.is-flipped .tg-flip-inner{transform:rotateY(180deg)}
+.tg-face{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e3eaf3;border-radius:18px;box-shadow:0 8px 28px rgba(12,40,80,.06);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tg-face-front{position:relative;min-height:560px}
+.tg-face-back{transform:rotateY(180deg);padding:20px}
+.tg-flip:hover .tg-face{border-color:#f2b28c;box-shadow:0 16px 38px rgba(12,40,80,.11)}
+.tg-read{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 0;border:0;background:none;color:#c2531a;font:inherit;font-weight:850;cursor:pointer;text-align:left}
+.tg-read:hover{color:#9c3f0d;text-decoration:underline;text-underline-offset:4px}
+.tg-guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #e7edf4}
+.tg-guide-head small{display:block;margin-bottom:5px;color:#c2531a;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.tg-guide-head h3{margin:0;font-size:1.35rem;line-height:1.2;color:#081d3b}
+.tg-flip-close{flex:0 0 auto;width:44px;height:44px;border:1px solid #d7e0ec;border-radius:50%;background:#f6f8fc;color:#081d3b;font-size:1.55rem;line-height:1;cursor:pointer}
+.tg-flip-close:hover{background:#fff1e7;border-color:#f2b28c;color:#c2531a}
+.tg-guide-scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 8px 16px 0;scrollbar-gutter:stable}
+.tg-guide-scroll h4{margin:16px 0 4px;font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;color:#6b7a8d}
+.tg-guide-scroll p{margin:0;line-height:1.58;color:#33465f}
+.tg-back{margin-top:12px;padding-top:12px;border-top:1px solid #e7edf4;width:100%}
+@media(max-width:640px){[data-page="transport"] .tg-flip,.tg-flip-inner,.tg-face-front{min-height:540px}}
+@media(prefers-reduced-motion:reduce){.tg-flip-inner{transition:none}}
+
+[data-page="transport"] .tg-flip .tg-actions{margin-top:0}
