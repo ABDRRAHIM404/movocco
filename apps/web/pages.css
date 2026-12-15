@@ -1841,9 +1841,17 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 @media(prefers-reduced-motion:reduce){[data-page="wisdom"] .lw-card,[data-page="wisdom"] .lw-phrase{transition:none}[data-page="wisdom"] .lw-card:hover,[data-page="wisdom"] .lw-phrase:hover{transform:none}}
 
 /* Local Wisdom phrase audio: listen on the right, card fills while playing */
-[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{position:relative;overflow:hidden;isolation:isolate;padding-right:126px}
+[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{position:relative;overflow:hidden;isolation:isolate;padding-right:144px}
 [data-page="wisdom"] .lw-phrase::before,[data-page="wisdom"] .lw-journey-phrase::before{content:"";position:absolute;inset:0;width:var(--fill,0%);background:linear-gradient(90deg,rgba(242,133,0,.45),rgba(242,133,0,.22));z-index:-1;transition:width .15s linear}
 [data-page="wisdom"] .lw-listen{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;background:#f28500;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;min-height:40px;white-space:nowrap}
 [data-page="wisdom"] .lw-listen:hover{background:#ff9a2e}
 [data-page="wisdom"] .lw-listen:focus-visible{outline:3px solid #ffd9bd;outline-offset:2px}
 @media(max-width:420px){[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{padding-right:112px}[data-page="wisdom"] .lw-listen{right:12px;padding:8px 12px}}
+
+/* Local Wisdom: Listen / Copy / Save stacked in a right rail */
+[data-page="wisdom"] .lw-rail{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:112px;display:flex;flex-direction:column;gap:8px;z-index:1}
+[data-page="wisdom"] .lw-rail .lw-listen{position:static;transform:none;width:100%;justify-content:center}
+[data-page="wisdom"] .lw-rail .lw-actions{flex-direction:column;flex-wrap:nowrap;gap:8px;margin:0;padding:0;border-top:0}
+[data-page="wisdom"] .lw-rail .lw-actions button,[data-page="wisdom"] .lw-rail .lw-save{width:100%;margin:0;text-align:center;justify-content:center}
+[data-page="wisdom"] .lw-card .lw-save{align-self:flex-end}
+@media(max-width:420px){[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{padding-right:126px}[data-page="wisdom"] .lw-rail{right:12px;width:98px}}
