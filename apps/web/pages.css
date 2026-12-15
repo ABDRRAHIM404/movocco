@@ -1677,3 +1677,18 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 [data-page="transport"] .tg-phrases .subtitle[lang="ar"]{color:#ffd9bd;font-size:1rem;margin-bottom:2px}
 
 @media(max-width:700px){#tg-understand{display:flex;flex-direction:column}.tg-faq-col{display:contents}.tg-faq{order:var(--i)}}
+
+/* Transport cards compact (h145). */
+[data-page="transport"] .tg-grid{gap:16px}
+[data-page="transport"] .tg-card img{height:140px}
+[data-page="transport"] .tg-card-b{padding:16px}
+[data-page="transport"] .tg-card-b h3{margin:5px 0 6px;font-size:1.15rem}
+[data-page="transport"] .tg-card-desc{font-size:.92rem;line-height:1.45}
+[data-page="transport"] .tg-fare{margin:10px 0 2px;padding-top:10px;font-size:.95rem}
+[data-page="transport"] .tg-flip,.tg-flip-inner,.tg-face-front{min-height:430px}
+.tg-face-back{padding:16px}
+.tg-guide-head h3{font-size:1.15rem}
+.tg-guide-scroll p{font-size:.92rem;line-height:1.5}
+[data-page="transport"] .tg-actions{padding-top:10px;gap:8px}
+@media(max-width:700px){[data-page="transport"] .tg-card img{height:130px}}
+@media(max-width:640px){[data-page="transport"] .tg-flip,.tg-flip-inner,.tg-face-front{min-height:410px}}
