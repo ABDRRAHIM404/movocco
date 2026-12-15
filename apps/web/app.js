@@ -330,7 +330,7 @@ function renderWays(a,b,rows,note,target){
   const cards=shown.map((r,i)=>{const key=String(r.id||r.mode||i),fare=planFare(r,a,b);
    const board=['alsa','amalway','airport'].includes(key)?(key==='amalway'&&a.amalway?a.amalway:a.stop):a[lang];
    const off=['alsa','amalway','airport'].includes(key)?(key==='amalway'&&b.amalway?b.amalway:b.stop):b[lang];
-   return `<article data-way="${esc(key)}" class="journey mode-${esc(key)}${_planGuide&&_planGuide.r===r?' selected':''}" style="--i:${i};--mode-color:${modeColor(key)}">
+   return `<article data-way="${esc(key)}" tabindex="0" aria-label="${esc(t.plan2Details)}: ${esc(r[lang]||r.en||key)}" class="journey mode-${esc(key)}${_planGuide&&_planGuide.r===r?' selected':''}" style="--i:${i};--mode-color:${modeColor(key)}">
    <div class="journey-mode"><span class="journey-icon" aria-hidden="true">${esc(r.icon||'')}</span><div><h3>${esc(r[lang]||r.en||key)}</h3>${i===0&&sortBy==='recommended'?`<span class="journey-badge">${esc(t.sortRecommended)}</span>`:''}</div></div>
    <div class="journey-route">
      <div class="journey-leg"><span class="journey-dot start" aria-hidden="true"></span><div><strong>${esc(board)}</strong><small>${esc(a[lang])}</small></div></div>
@@ -342,7 +342,12 @@ function renderWays(a,b,rows,note,target){
    </article>`}).join('');
   el.innerHTML=(note?`<p class="src plan-note">${esc(note)}</p>`:'')+(shown.length?`<div class="journeys">${cards}</div>`:`<p class="empty-state">${esc(t.plan2NoFilter)}</p>`);
   wireSaveButtons();
-  el.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>{const r=rows.find(x=>String(x.id||x.mode)===c.dataset.open);if(r){renderPlanGuide(a,b,r);renderWays(a,b,rows,note,target);const g=$('plan-navigate');if(g)g.scrollIntoView({behavior:reduced()?'auto':'smooth'})}});
+  const openJourney=key=>{const r=rows.find(x=>String(x.id||x.mode)===key);if(r){renderPlanGuide(a,b,r);renderWays(a,b,rows,note,target);const g=$('plan-navigate');if(g)g.scrollIntoView({behavior:reduced()?'auto':'smooth'})}};
+  el.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>openJourney(c.dataset.open));
+  el.querySelectorAll('.journey[data-way]').forEach(card=>{
+    card.onclick=e=>{if(e.target.closest('button,a,select,input,textarea,label'))return;openJourney(card.dataset.way)};
+    card.onkeydown=e=>{if(e.target!==card)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openJourney(card.dataset.way)}};
+  });
   if(shown.length&&(!_planGuide||_planGuide.a!==a||_planGuide.b!==b))renderPlanGuide(a,b,shown[0]);
   else if(_planGuide)renderPlanGuide(_planGuide.a,_planGuide.b,_planGuide.r);
 }

@@ -1443,6 +1443,7 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan-note{margin:0 0 14px}
 .journeys{display:flex;flex-direction:column;gap:12px}
 .journey{display:grid;grid-template-columns:210px 1fr 190px;gap:24px;align-items:center;background:#fff;border:2px solid var(--mode-color,var(--line));border-radius:16px;padding:20px 22px;box-shadow:0 0 0 1px color-mix(in srgb,var(--mode-color,#c8d3e2) 22%,transparent);transition:border-color .2s,box-shadow .2s}
+.journey{cursor:pointer}.journey:focus-visible{outline:3px solid var(--mode-color,#ff761c);outline-offset:3px}
 .journey:hover{border-color:var(--mode-color,#c8d3e2);box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-color,#c8d3e2) 20%,transparent),0 10px 30px rgba(8,29,59,.07)}
 .journey.selected{border-color:var(--mode-color,var(--orange));box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-color,var(--orange)) 28%,transparent),0 10px 30px rgba(8,29,59,.10)}
 .journey-mode{display:flex;gap:12px;align-items:flex-start;min-width:0}
