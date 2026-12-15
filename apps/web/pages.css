@@ -1490,3 +1490,12 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .result-card.mode-card .mode-symbol{background:color-mix(in srgb,var(--mode-color,#0b6ea8) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--mode-color,#0b6ea8) 45%,#fff)}
 .journey-fare-note{display:block;max-width:230px;color:var(--muted,#5b6b80);font-size:.78rem;line-height:1.35;text-align:right}
 @media(max-width:900px){.journey-fare-note{text-align:left;flex-basis:100%;max-width:none;order:5}}
+/* Sign-in popup (send buttons, signed-out) */
+.signin-modal{position:fixed;inset:0;z-index:1400;background:rgba(6,24,49,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.signin-modal[hidden]{display:none}
+.signin-panel{position:relative;background:#fff;border-radius:20px;padding:26px;width:min(400px,100%);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(6,24,49,.35)}
+.signin-panel h2{margin:0 36px 6px 0;font-size:1.35rem;color:var(--ink,#0a2547)}
+.signin-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f7;color:var(--ink,#0a2547);font-size:1.3rem;line-height:1;cursor:pointer}
+.signin-close:hover{background:#e2eaf3}
+.signin-panel .authbtn{width:100%;margin-top:18px}
+.signin-switch{display:block;margin:14px auto 0}
