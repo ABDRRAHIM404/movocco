@@ -1861,3 +1861,17 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 [data-page="wisdom"] .lw-rail{right:14px;width:104px;gap:6px;box-sizing:border-box}
 [data-page="wisdom"] .lw-rail .lw-listen,[data-page="wisdom"] .lw-rail .lw-actions button,[data-page="wisdom"] .lw-rail .lw-save{box-sizing:border-box;width:100%;max-width:100%;min-height:34px;padding:6px 10px;font-size:.82rem;line-height:1.15}
 @media(max-width:420px){[data-page="wisdom"] .lw-rail{right:10px;width:92px}}
+
+/* Professional footer, all pages */
+.site-footer{background:linear-gradient(180deg,#0a2547,#06162e);color:#fff;padding:56px 0 26px;border-top:3px solid #f28500;margin-top:0}
+.site-footer .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.site-footer .footer-brand .brand-logo{width:210px}
+.site-footer .footer-brand p{color:#c8d5e4;font-size:.92rem;line-height:1.65;max-width:320px;margin:14px 0 16px}
+.footer-pill{display:inline-block;border:1px solid #ffffff3d;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:750;color:#ffd9bd}
+.site-footer h4{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:#ffb27a;margin:4px 0 16px}
+.site-footer nav a{display:block;color:#dbe7f5;font-size:.92rem;font-weight:650;padding:5px 0;transition:color .15s ease,transform .15s ease}
+.site-footer nav a:hover{color:#fff;transform:translateX(3px)}
+.site-footer nav a:focus-visible{outline:3px solid rgba(242,133,0,.65);outline-offset:3px;border-radius:4px}
+.site-footer .footer-bottom{border-top:1px solid #ffffff24;margin-top:38px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9fb1c7;font-size:.8rem}
+@media(max-width:820px){.site-footer{padding:44px 0 24px}.site-footer .footer-grid{grid-template-columns:1fr 1fr}.site-footer .footer-brand{grid-column:1/-1}}
+@media(max-width:460px){.site-footer .footer-grid{gap:26px}.site-footer .footer-bottom{flex-direction:column;gap:6px}}
