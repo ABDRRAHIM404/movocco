@@ -176,9 +176,11 @@ let sortBy=(()=>{try{const q=new URLSearchParams(location.search).get('sort');if
 const CLOSE_RANK={app:0,petit:0,rental:1,scooter:1,grand:2,amalway:3,alsa:3,airport:3,walk:4};
 const COMFORT_RANK={app:0,rental:0,petit:1,scooter:2,grand:3,amalway:4,airport:5,alsa:5,walk:6};
 const SPEED_KMH={walk:4.5,alsa:18,airport:35,amalway:22,grand:28,petit:30,app:30,rental:32,scooter:25};
-function rowMinutes(r,a,b){const m=String(r.time||'').match(/(\d+)\s*min/);if(m)return +m[1];
-  const km=(a&&b&&a.lat!==undefined&&b.lat!==undefined)?kmBetween(a,b):5;
-  return km/(SPEED_KMH[r.id||r.mode]||20)*60}
+const SPEED_RANGE={walk:[4,5],alsa:[14,22],airport:[28,42],amalway:[18,26],grand:[22,35],petit:[24,38],app:[24,38],rental:[26,40],scooter:[20,30]};
+const WAIT_RANGE={walk:[0,0],alsa:[3,10],airport:[3,10],amalway:[2,8],grand:[5,15],petit:[2,6],app:[2,6],rental:[0,3],scooter:[0,3]};
+function journeyEstimate(r,a,b){if(!a||!b||a.lat===undefined||b.lat===undefined)return null;const key=r.id||r.mode,sp=SPEED_RANGE[key]||[16,26],wait=WAIT_RANGE[key]||[0,5],straight=kmBetween(a,b),roadLow=straight*(key==='walk'?1.1:1.15),roadHigh=straight*(key==='walk'?1.3:1.45);const low=Math.max(1,Math.round(roadLow/sp[1]*60+wait[0])),high=Math.max(low+1,Math.round(roadHigh/sp[0]*60+wait[1]));return{low,high,mid:(low+high)/2}}
+function journeyTime(r,a,b){const raw=String(r.time||'').trim();const unpublished=!raw||raw===T.en.timenotpub||raw===T.fr.timenotpub||raw===T.en.plan2UnknownTime||raw===T.fr.plan2UnknownTime||/\(est\.\)/.test(raw);if(!unpublished)return raw;const e=journeyEstimate(r,a,b);if(!e)return T[lang].plan2UnknownTime;if(e.high<90)return `\u2248 ${e.low}\u2013${e.high} min`;const fmt=x=>{const v=(x/60).toFixed(1);return lang==='fr'?v.replace('.',','):v};return `\u2248 ${fmt(e.low)}\u2013${fmt(e.high)} h`}
+function rowMinutes(r,a,b){const raw=String(r.time||'');const m=raw.match(/(\d+)\s*min/);if(m&&!/\(est\.\)/.test(raw))return +m[1];const e=journeyEstimate(r,a,b);return e?e.mid:30}
 function sortRows(rows,a,b){const fare=r=>{if((r.id||r.mode)==='petit'&&a&&b){const e=petitEstimate(a,b);if(e)return e.mid}return r.fare??999},id=r=>r.id||r.mode;
   const by={recommended:(x,y)=>((x.transfers||0)-(y.transfers||0))||rowMinutes(x,a,b)-rowMinutes(y,a,b)||fare(x)-fare(y),price:(x,y)=>fare(x)-fare(y),
     closest:(x,y)=>((CLOSE_RANK[id(x)]??3)-(CLOSE_RANK[id(y)]??3))||fare(x)-fare(y),
@@ -211,7 +213,7 @@ for(const id of ['petit','grand','app']){if(id==='grand'&&(a.id==='talborjt'||b.
 return{rows:sortRows(rows,a,b),note:route&&route.note?route.note[lang]:route?'':T[lang].nodirect}}
 function renderRows(a,b,rows,note){rows=sortRows(rows,a,b);$('results').innerHTML=`<h3>${esc(a[lang])} → ${esc(b[lang])}</h3>`+(note?`<p class="src">${esc(note)}</p>`:'')+rows.map((r,i)=>`
 <article class="result${i===0&&r.fare!==null?' best':''}" data-key="${esc(r.id||r.mode||i)}" style="--i:${i}"><div class="icon" aria-hidden="true">${r.icon}</div><div><h3>${esc(r[lang])} ${i===0&&r.fare!==null?`<span class="badge">${esc(sortLabel())}</span>`:''} ${r.fare===null?`<span class="badge warn">${T[lang].unknown}</span>`:''}</h3>
-<p><b>${esc(r.fareLabel[lang])}</b>${r.note?' · '+esc(r.note):''}</p><p class="src">${r.time?T[lang].time+': '+esc(r.time)+' · ':''}${fmtDate(r.checked)}</p>
+<p><b>${esc(r.fareLabel[lang])}</b>${r.note?' · '+esc(r.note):''}</p><p class="src">${T[lang].time+': '+esc(journeyTime(r,a,b))+' · '}${fmtDate(r.checked)}</p>
 <a class="dirlink" href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${T[lang].dirs}</a></div>
 <div class="price">${r.showLabel?(r.fareLabel&&typeof r.fareLabel==='object'?(r.fareLabel[lang]||r.fareLabel.en):r.fareLabel):fmtFare(r.fare)}</div></article>`).join('')}
 // One place that fetches the options for a pair, so the results page and the in-place list on
@@ -229,7 +231,7 @@ catch(e){const l=localRows(a,b);return{rows:l.rows,note:l.note}}}
 function renderRowsDemo(a,b,rows,note,target){
   const el=target||$('results'); if(!el) return; rows=sortRows(rows,a,b); renderSortChips(()=>renderRowsDemo(a,b,rows,note,target));
   const head=`<div class="section-heading mini"><h2>${esc(a[lang])} → ${esc(b[lang])}</h2><span class="tiny-tag">${esc(sortLabel())}</span></div>`;
-  const body=rows.map((r,i)=>`<article class="result-card" style="--i:${i}"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(r.icon||'')}</span><div><h3>${esc(r[lang])}</h3></div></div><div class="result-price">${esc(r.fare===null&&!r.showLabel?T[lang].unknown:(r.fareLabel&&typeof r.fareLabel==='object'?(r.fareLabel[lang]||r.fareLabel.en):r.fareLabel))}</div></div><div class="result-meta"><span>◷ ${esc(r.time||T[lang].timenotpub)}</span>${r.note?`<span>⌖ ${esc(r.note)}</span>`:''}</div><div class="result-footer"><span class="tiny-tag">${esc(fmtDate(r.checked))}</span><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(r.id||r.mode)}">${esc(T[lang].saveBtn)}</button><a href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`).join('');
+  const body=rows.map((r,i)=>`<article class="result-card" style="--i:${i}"><div class="result-top"><div class="result-type"><span class="mode-symbol">${esc(r.icon||'')}</span><div><h3>${esc(r[lang])}</h3></div></div><div class="result-price">${esc(r.fare===null&&!r.showLabel?T[lang].unknown:(r.fareLabel&&typeof r.fareLabel==='object'?(r.fareLabel[lang]||r.fareLabel.en):r.fareLabel))}</div></div><div class="result-meta"><span>◷ ${esc(journeyTime(r,a,b))}</span>${r.note?`<span>⌖ ${esc(r.note)}</span>`:''}</div><div class="result-footer"><span class="tiny-tag">${esc(fmtDate(r.checked))}</span><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(r.id||r.mode)}">${esc(T[lang].saveBtn)}</button><a href="${gmap(a,b,r.id||r.mode)}" target="_blank" rel="noopener">${esc(T[lang].openin)}</a></div></article>`).join('');
   el.innerHTML=head+(note?`<p class="src">${esc(note)}</p>`:'')+body;
   wireSaveButtons();
 }
@@ -275,7 +277,7 @@ function renderPlanGuide(a,b,r){
   const steps=[t.plan2Start.replace('{place}',a[lang]),t.plan2Board.replace('{stop}',board),t.plan2Ride.replace('{mode}',r[lang]||r.en).replace('{place}',b[lang]),t.plan2GetOff.replace('{stop}',off),t.plan2Arrive.replace('{place}',b[lang])];
   if(key==='walk')steps.splice(1,3,t.plan2Walking+': '+planWalk(a,b,r));
   el.innerHTML=`<p class="plan2-sel">${esc(t.plan2Selected)}</p><h4>${esc(r.icon||'')} ${esc(r[lang]||r.en||'')} · ${esc(a[lang])} → ${esc(b[lang])}</h4>`
-  +`<div class="plan2-facts"><span><small>${esc(t.plan2Fare)}</small><b>${esc(fare)}</b></span><span><small>${esc(t.plan2Duration)}</small><b>${esc(r.time||t.plan2UnknownTime)}</b></span><span><small>${esc(t.plan2Transfers)}</small><b>${esc(t.plan2Direct)}</b></span></div>`
+  +`<div class="plan2-facts"><span><small>${esc(t.plan2Fare)}</small><b>${esc(fare)}</b></span><span><small>${esc(t.plan2Duration)}</small><b>${esc(journeyTime(r,a,b))}</b></span><span><small>${esc(t.plan2Transfers)}</small><b>${esc(t.plan2Direct)}</b></span></div>`
   +steps.map((x,i)=>`<div class="plan-guide-row"><span>${i+1}</span>${esc(x)}</div>`).join('')
   +(r.note?`<p class="src">${esc(r.note)}</p>`:'')
   +(key==='petit'?`<p class="src">${esc(petitEstNote(a,b))}</p>`:'')
@@ -313,9 +315,8 @@ function renderWays(a,b,rows,note,target){
    <div class="journey-mode"><span class="journey-icon" aria-hidden="true">${esc(r.icon||'')}</span><div><h3>${esc(r[lang]||r.en||key)}</h3>${i===0&&sortBy==='recommended'?`<span class="journey-badge">${esc(t.sortRecommended)}</span>`:''}</div></div>
    <div class="journey-route">
      <div class="journey-leg"><span class="journey-dot start" aria-hidden="true"></span><div><strong>${esc(board)}</strong><small>${esc(a[lang])}</small></div></div>
-     <div class="journey-line" aria-hidden="true"><span>${esc(r.time||t.plan2UnknownTime)}</span></div>
+     <div class="journey-line" aria-hidden="true"><span>${esc(journeyTime(r,a,b))}</span></div>
      <div class="journey-leg"><span class="journey-dot end" aria-hidden="true"></span><div><strong>${esc(off)}</strong><small>${esc(b[lang])}</small></div></div>
-     <p class="journey-meta">${esc(t.plan2Direct)} · ${esc(t.plan2Walking)}: ${esc(planWalk(a,b,r))} · ${esc(t.plan2Verified.replace('{d}',fmtDate(r.checked)))}</p>
      ${r.note?`<p class="journey-note">${esc(r.note)}</p>`:''}
    </div>
    <div class="journey-side"><strong class="journey-fare">${esc(fare)}</strong>${key==='petit'?`<small class="journey-fare-note">${esc(petitEstNote(a,b))}</small>`:``}<button type="button" class="journey-open" data-open="${esc(key)}">${esc(t.plan2Details)}</button><div class="journey-actions"><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(key)}">${esc(t.saveBtn)}</button><a href="${gmap(a,b,key)}" target="_blank" rel="noopener">${esc(t.wayDirs)}</a></div></div>
