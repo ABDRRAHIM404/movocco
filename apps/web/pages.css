@@ -1499,3 +1499,10 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .signin-close:hover{background:#e2eaf3}
 .signin-panel .authbtn{width:100%;margin-top:18px}
 .signin-switch{display:block;margin:14px auto 0}
+
+/* Moving nav underline */
+.nav-links{position:relative}
+.nav-links .nav-underline{position:absolute;left:0;top:0;width:0;height:3px;border-radius:3px;background:var(--orange,#f28500);opacity:0;pointer-events:none;transition:left .32s ease,width .32s ease,top .32s ease,opacity .2s ease}
+.nav-links .nav-underline.show{opacity:1}
+.nav-links.has-underline a.current:after{display:none}
+@media(max-width:750px){.nav-links .nav-underline{height:3px}}
