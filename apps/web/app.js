@@ -19,7 +19,28 @@ function mapCard(a,b,skipNote){const row=(p,cls)=>`<li class="stoprow"><span cla
 return `<div class="mapcard"><ul class="stoplist">${row(a,'a')}${row(b,'b')}</ul>${skipNote?'':`<p class="mapcard-note">${T[lang].cardnote}</p>`}<a class="mapcard-link" href="${gmap(a,b,'alsa')}" target="_blank" rel="noopener">${T[lang].openin}</a></div>`}
 
 let _map,_markers=[],_stopPins=[];
-function webglOK(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+const IS_FIREFOX=/Firefox\//.test(navigator.userAgent);
+let _webglCache=null,_mapDead=false;
+function mapOptedIn(){try{return sessionStorage.getItem('movocco-interactive-map')==='1'}catch(e){return false}}
+function webglOK(){
+  if(_mapDead)return false;
+  // Firefox on weak/old GPUs can crash the whole browser in MapLibre WebGL.
+  // Show the still map first there; interactive map only if the user asks for it.
+  if(IS_FIREFOX&&!mapOptedIn())return false;
+  if(_webglCache!==null)return _webglCache;
+  try{const c=document.createElement('canvas');
+    const gl=c.getContext('webgl2',{failIfMajorPerformanceCaveat:true})||c.getContext('webgl',{failIfMajorPerformanceCaveat:true});
+    _webglCache=!!gl;
+    if(gl){const ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext()}
+  }catch(e){_webglCache=false}
+  return _webglCache}
+const MAP_LIGHT={antialias:false,pixelRatio:1,fadeDuration:0,maxTileCacheSize:24,renderWorldCopies:false};
+function mapLoadBtn(){return IS_FIREFOX&&!mapOptedIn()?`<p class="mapoff"><button type="button" class="geo-btn" data-map-optin>${lang==='fr'?'Charger la carte interactive':'Load interactive map'}</button></p>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-map-optin]');if(!b)return;
+  try{sessionStorage.setItem('movocco-interactive-map','1')}catch(err){}
+  _webglCache=null;if(typeof render==='function')render()});
+function watchGL(map,onLost){try{const cv=map.getCanvas();if(!cv)return;
+  cv.addEventListener('webglcontextlost',ev=>{ev.preventDefault();_mapDead=true;try{map.remove()}catch(e){}if(onLost)onLost()},{once:true})}catch(e){}}
 function routeLine(a,b){return {type:'Feature',geometry:{type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]}}}
 function kmBetween(a,b){const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lon-a.lon)*Math.PI/180,la=(a.lat+b.lat)/2*Math.PI/180;
 const h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la)*Math.cos(la)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
@@ -87,7 +108,7 @@ ${marks}</div><span class="stillmap-attr">© OpenStreetMap contributors</span></
 }
 function mapFallback(el,a,b,reason){el.classList.add('nogl');
   const msg=reason==='tiles'?T[lang].maperr:T[lang].mapoff;
-  el.innerHTML=stillMapHtml([{lat:a.lat,lon:a.lon,label:a[lang],cls:'a'},{lat:b.lat,lon:b.lon,label:b[lang],cls:'b'}],el,{minSpan:260})+`<p class="mapoff">${esc(msg)}</p>`+mapCard(a,b,reason==='tiles');$('glink')?.remove()}
+  el.innerHTML=stillMapHtml([{lat:a.lat,lon:a.lon,label:a[lang],cls:'a'},{lat:b.lat,lon:b.lon,label:b[lang],cls:'b'}],el,{minSpan:260})+`<p class="mapoff">${esc(msg)}</p>`+mapLoadBtn()+mapCard(a,b,reason==='tiles');$('glink')?.remove()}
 let _tileFail=false;
 function drawMap(a,b){
   const el=$('map');
@@ -96,8 +117,9 @@ function drawMap(a,b){
   if(!_map){
     el.classList.remove('nogl');el.innerHTML='';
     try{
-      _map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'},route:{type:'geojson',data:routeLine(a,b)}},layers:[{id:'osm',type:'raster',source:'osm'},{id:'route',type:'line',source:'route',layout:{'line-cap':'round'},paint:{'line-color':'#F36D3C','line-width':4,'line-dasharray':[2,1.5]}}]},center:[(a.lon+b.lon)/2,(a.lat+b.lat)/2],zoom:12});
+      _map=new maplibregl.Map({...MAP_LIGHT,container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'},route:{type:'geojson',data:routeLine(a,b)}},layers:[{id:'osm',type:'raster',source:'osm'},{id:'route',type:'line',source:'route',layout:{'line-cap':'round'},paint:{'line-color':'#F36D3C','line-width':4,'line-dasharray':[2,1.5]}}]},center:[(a.lon+b.lon)/2,(a.lat+b.lat)/2],zoom:12});
       _map.addControl(new maplibregl.NavigationControl(),'top-right');
+      watchGL(_map,()=>{_map=null;_markers=[];_stopPins=[];mapFallback(el,a,b,true)});
       // Pins on an empty background look like a working map. If the tile source cannot
       // load, fall back to the stop card and say so (Instinct, #review msg 596).
       _tileFail=false;
@@ -626,10 +648,17 @@ function hubsWithCoords(){return hbAll().filter(h=>typeof hbCat==='undefined'||h
   return {id:h.id,lat:c.lat,lon:c.lon,label:p?p[lang]:(h[lang]||h.en),icon:HB_ICON[hbCats(h)[0]]||'📍'};}).filter(Boolean)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');
   if(b&&b.tagName!=='ARTICLE'){e.preventDefault();goHub(b.dataset.hub)}});
+let _hubsMap=null,_hubMarkers=[];
 function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
   const pts=hubsWithCoords();if(!pts.length)return;
-  if(_hubsMap){try{_hubsMap.remove()}catch(e){}_hubsMap=null}
+  if(_hubsMap&&window.maplibregl&&webglOK()){
+    _hubMarkers.forEach(m=>m.remove());_hubMarkers=[];
+    for(const p of pts){const b=document.createElement('button');b.type='button';b.className='hubpin';b.dataset.hub=p.id;
+      const i=document.createElement('i');i.setAttribute('aria-hidden','true');
+      const s2=document.createElement('b');s2.textContent=(p.icon?p.icon+' ':'')+p.label;b.append(i,s2);
+      _hubMarkers.push(new maplibregl.Marker({element:b,anchor:'center'}).setLngLat([p.lon,p.lat]).addTo(_hubsMap))}
+    return}
   $('hubs-map-cred')?.remove();
   el.innerHTML='';el.classList.remove('nogl');
   const centre=place('talborjt')||pts[0];
@@ -640,10 +669,11 @@ function initHubsMap(){
   if(window.maplibregl&&webglOK()){
     const sw=stillLatLon(win.x,win.y+win.h),ne=stillLatLon(win.x+win.w,win.y);
     try{
-      _hubsMap=new maplibregl.Map({container:'hubs-map',bounds:[[sw.lon,sw.lat],[ne.lon,ne.lat]],
+      _hubsMap=new maplibregl.Map({...MAP_LIGHT,container:'hubs-map',bounds:[[sw.lon,sw.lat],[ne.lon,ne.lat]],
         fitBoundsOptions:{padding:0,animate:false},attributionControl:false,
         style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]}});
       _hubsMap.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+      watchGL(_hubsMap,()=>{_hubsMap=null;_hubMarkers=[];el.classList.add('nogl');el.innerHTML=stillMapHtml(pts,el,{win:win,aria:T[lang].hubsMapH2})+`<p class="mapoff">${esc(T[lang].hubsMapOff)}</p>`});
       const cred=document.createElement('span');cred.className='stillmap-attr';cred.id='hubs-map-cred';
       cred.textContent='© OpenStreetMap contributors | MapLibre';
       el.insertAdjacentElement('afterend',cred);
@@ -664,7 +694,7 @@ function initHubsMap(){
           const s=document.createElement('b');s.textContent=(p.icon?p.icon+' ':'')+p.label;
           b.append(i,s);
           const anchor=q.out?'center':(q.x>78?'right':q.x<22?'left':'center');
-          new maplibregl.Marker({element:b,anchor:anchor}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap);
+          _hubMarkers.push(new maplibregl.Marker({element:b,anchor:anchor}).setLngLat([ll.lon,ll.lat]).addTo(_hubsMap));
         }
       });
       _hubsMap.on('error',ev=>{
@@ -679,7 +709,7 @@ function initHubsMap(){
   }
   if(!_hubsMap){
     el.classList.add('nogl');
-    el.innerHTML=stillMapHtml(pts,el,{win:win,aria:T[lang].hubsMapH2})+`<p class="mapoff">${esc(T[lang].hubsMapOff)}</p>`;
+    el.innerHTML=stillMapHtml(pts,el,{win:win,aria:T[lang].hubsMapH2})+`<p class="mapoff">${esc(T[lang].hubsMapOff)}</p>`+mapLoadBtn();
   }
 }
 // Plan your trip page. The production CSP sets form-action 'none', so a plain form submit is
@@ -987,24 +1017,33 @@ const EXP=[
 {id:'massa',img:'assets/destinations/massa.jpg',lat:30.0600,lon:-9.6600,coast:1,cats:['natural','coastal'],
  en:{n:'Massa',loc:'Coast and river, south of Agadir',by:'Grand taxi',o:'Where the Massa river meets the sea, inside the Souss-Massa National Park. Birds, dunes and a wild beach.',high:['The river mouth','Birds of the national park','Dunes and wild beach'],things:['Watch birds','Walk near the river','See the dunes'],get:'Shared grand taxi south from Agadir via Inezgane. Price unknown — agree the seat price before boarding.',prac:'It is a protected park: stay on paths and do not disturb the birds.'},
  fr:{n:'Massa',loc:'Côte et rivière, au sud d’Agadir',by:'Grand taxi',o:'Là où la rivière Massa arrive à la mer, dans le parc national du Souss-Massa. Oiseaux, dunes et plage sauvage.',high:['La bouche de la rivière','Les oiseaux du parc','Les dunes et la plage sauvage'],things:['Regarder les oiseaux','Marcher près de la rivière','Voir les dunes'],get:'Grand taxi partagé vers le sud depuis Agadir, par Inezgane. Prix inconnu — fixez le prix par place avant de monter.',prac:'C’est un parc protégé : restez sur les chemins et ne dérangez pas les oiseaux.'}}];
-let exCat='all',_exMap=null,_exdMap=null;
+let exCat='all',_exMap=null,_exdMap=null,_exMarkers=[],_exdMarkers=[];
 function exCard(d,big){const u=EX_UI[lang],c=d[lang];
  return `<article class="ex-card${big?' big':''}"><a href="destination.html?place=${d.id}"><img src="${d.img}?v=20261214h96" alt="${esc(c.n)}, Souss-Massa" loading="lazy"><div class="ex-card-b"><small>${esc(c.loc)} · ${d.cats.map(k=>esc(u.cats[k])).join(' · ')}</small><h3>${esc(c.n)}</h3><p>${esc(c.o)}</p><p class="ex-by"><span>${esc(u.by)}:</span> ${esc(c.by)}</p><span class="ex-go">${esc(u.explore)}</span></div></a></article>`}
 function exMap(elId,pts,zoom){const el=$(elId);if(!el)return;
- if(_exMap&&elId==='ex-map'){try{_exMap.remove()}catch(e){}_exMap=null}
- if(_exdMap&&elId==='exd-map'){try{_exdMap.remove()}catch(e){}_exdMap=null}
+ const existing=elId==='ex-map'?_exMap:_exdMap;
+ if(existing&&window.maplibregl&&webglOK()){
+   const old=elId==='ex-map'?_exMarkers:_exdMarkers;old.forEach(m=>m.remove());
+   const fresh=pts.map(p=>{const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin';if(p.href)b.href=p.href;
+     const s=document.createElement('b');s.textContent='📍 '+p.label;b.append(s);
+     return new maplibregl.Marker({element:b,anchor:'center'}).setLngLat([p.lon,p.lat]).addTo(existing)});
+   if(elId==='ex-map')_exMarkers=fresh;else _exdMarkers=fresh;
+   if(pts.length>1){const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend([p.lon,p.lat]));existing.fitBounds(b,{padding:50,animate:false})}
+   return}
  el.innerHTML='';
- if(!(window.maplibregl&&webglOK())){el.innerHTML='<p class="hb-note">'+pts.map(p=>esc(p.label)).join(' · ')+'</p>';return}
- try{const m=new maplibregl.Map({container:elId,center:[pts[0].lon,pts[0].lat],zoom:zoom||8,attributionControl:false,
+ if(!(window.maplibregl&&webglOK())){el.innerHTML='<p class="hb-note">'+pts.map(p=>esc(p.label)).join(' · ')+'</p>'+mapLoadBtn();return}
+ try{const m=new maplibregl.Map({...MAP_LIGHT,container:elId,center:[pts[0].lon,pts[0].lat],zoom:zoom||8,attributionControl:false,
   style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]}});
   m.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  watchGL(m,()=>{if(elId==='ex-map'){_exMap=null;_exMarkers=[]}else{_exdMap=null;_exdMarkers=[]}el.innerHTML='<p class="hb-note">'+pts.map(p=>esc(p.label)).join(' · ')+'</p>'});
   const cred=document.createElement('span');cred.className='stillmap-attr';cred.textContent='© OpenStreetMap contributors | MapLibre';el.insertAdjacentElement('afterend',cred);
-  pts.forEach(p=>{const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin';if(p.href)b.href=p.href;
+  const fresh=pts.map(p=>{const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin';if(p.href)b.href=p.href;
    const s=document.createElement('b');s.textContent='📍 '+p.label;b.append(s);
-   new maplibregl.Marker({element:b,anchor:'center'}).setLngLat([p.lon,p.lat]).addTo(m)});
+   return new maplibregl.Marker({element:b,anchor:'center'}).setLngLat([p.lon,p.lat]).addTo(m)});
+  if(elId==='ex-map')_exMarkers=fresh;else _exdMarkers=fresh;
   if(pts.length>1){const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend([p.lon,p.lat]));m.fitBounds(b,{padding:50,animate:false})}
   if(elId==='ex-map')_exMap=m;else _exdMap=m;
- }catch(e){el.innerHTML='<p class="hb-note">'+pts.map(p=>esc(p.label)).join(' · ')+'</p>'}}
+ }catch(e){el.innerHTML='<p class="hb-note">'+pts.map(p=>esc(p.label)).join(' · ')+'</p>'+mapLoadBtn()}}
 function renderExplore(){const grid=$('ex-grid');if(!grid)return;const u=EX_UI[lang];
  document.querySelectorAll('[data-ex]').forEach(n=>{const k=n.dataset.ex;if(u[k])n.textContent=u[k]});
  const search=$('ex-search');if(search)search.placeholder=u.searchPh;
@@ -1559,7 +1598,7 @@ function bandMapInit(a,b){
   if(BAND.map||BAND.still) return;
   if(!window.maplibregl||!webglOK()){BAND.still=true;return}
   try{
-    BAND.map=new maplibregl.Map({container:'bandmap',attributionControl:{compact:true},
+    BAND.map=new maplibregl.Map({...MAP_LIGHT,container:'bandmap',attributionControl:{compact:true},
       style:{version:8,sources:{osm:{type:'raster',tiles:['tiles/{z}/{x}/{y}.webp'],tileSize:256,minzoom:13,maxzoom:15,attribution:'© OpenStreetMap contributors'}},
         layers:[{id:'bg',type:'background',paint:{'background-color':'#0A1B29'}},
                 {id:'osm',type:'raster',source:'osm',paint:{'raster-saturation':-0.45,'raster-contrast':0.55,'raster-brightness-min':0.25,'raster-brightness-max':1,'raster-hue-rotate':205,'raster-opacity':1}},
