@@ -219,7 +219,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     && accountHtml.includes('id="mycontribs"') && accountHtml.includes('id="myreports"'), 'account UI present on account.html');
   assert(!index.includes('id="account"') && !index.includes('id="authbox"')
     && !index.includes('id="contribform"') && !index.includes('id="reportform"'), 'home page no longer carries the account flow');
-  assert(appJs.includes("['account.html','navAccount','account']"), 'account page linked in the nav');
+  assert(appJs.includes("['account.html','navSignIn','account']") && appJs.includes("navSignIn:'Sign in / Sign up'"), 'sign in / sign up linked in the nav');
   assert(css.includes('.authbtn{min-height:44px'), 'auth buttons 44px targets');
   // P0 audit fixes (14 Dec 2026): lang saved by chrome toggle + account sync,
   // hub plan direction, destination/saved links, hidden panel inert, report selects.
