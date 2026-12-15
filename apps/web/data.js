@@ -20,7 +20,7 @@ hubs:[
   srcs:[{s:"owner",date:{en:"13 Dec 2026",fr:"13 déc. 2026"}},{s:"trajetmaroc",date:{en:"reviewed 21 Oct 2026",fr:"revue le 21 oct. 2026"}},{s:"falktime",date:{en:"7 Oct 2018",fr:"7 oct. 2018"}},{s:"frommers",date:{en:"consulted 14 Dec 2026",fr:"consulté le 14 déc. 2026"}}]},
  {id:"talborjt",place:"talborjt",kind:"centre",services:["alsa","petit","walk"],
   note:{en:"The centre, where most trips start. Every journey on this site is planned from here. The Talborjt taxi rank is a few streets away and has its own card below.",fr:"Le centre, d'où partent la plupart des trajets. Chaque trajet de ce site est planifié depuis ici. La station de taxis de Talborjt est à quelques rues ; elle a sa propre carte plus bas."},
-  coords:{lat:30.4175,lon:-9.6000,src:{en:"a district point from checked 13 Dec 2026 — not a station entrance",fr:"un point de quartier, vérifié le 13 déc. 2026 — pas une entrée de station"}},
+  coords:{lat:30.4237254,lon:-9.5905693,src:{en:"a district point from checked 13 Dec 2026 — not a station entrance",fr:"un point de quartier, vérifié le 13 déc. 2026 — pas une entrée de station"}},
   srcs:[{s:"owner",date:{en:"13 Dec 2026",fr:"13 déc. 2026"}}]},
  {id:"port",kind:"tramEnd",en:"Amalway terminus — Port",fr:"Terminus Amalway — Port",services:["amalway"],
   note:{en:"The Amalway Trambus terminus at the Port.",fr:"Le terminus du Trambus Amalway au Port."},
@@ -73,13 +73,13 @@ checked:"2026-12-13",
 // from Instinct data.js v3.1 (DevSquad #files attachment 18, read 2026-12-13): pin is a bus
 // stop, not a doorway. Walking uses pack straight-line km only, labelled.
 places:[
-{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4175,lon:-9.6000,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
+{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4237254,lon:-9.5905693,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
 {id:"corniche",en:"Agadir Corniche / Beach",fr:"Corniche / Plage d'Agadir",lat:30.4237,lon:-9.6103,stop:"Al Mouggar",q:"Agadir Corniche Beach, Morocco",kind:"Beach"},
 {id:"souk",en:"Souk El Had",fr:"Souk El Had",lat:30.4137,lon:-9.5782,stop:"Souk El Had Entree 6",q:"Souk El Had, Agadir, Morocco",kind:"Market",amalway:"Souk El Had"},
-{id:"marina",en:"Marina / Le Port",fr:"Marina / Le Port",lat:30.4298,lon:-9.6147,stop:"MARINA",q:"Agadir Marina, Morocco",kind:"Marina",amalway:"Port"},
-{id:"oufella",en:"Agadir Oufella Kasbah",fr:"Kasbah Agadir Oufella",lat:30.4299,lon:-9.6237,stop:"Agadir Kasbah Oufela",q:"Agadir Oufella Kasbah, Morocco",kind:"Landmark"},
+{id:"marina",en:"Marina / Le Port",fr:"Marina / Le Port",lat:30.4248743,lon:-9.6128595,stop:"MARINA",q:"Agadir Marina, Morocco",kind:"Marina",amalway:"Port"},
+{id:"oufella",en:"Agadir Oufella Kasbah",fr:"Kasbah Agadir Oufella",lat:30.4303142,lon:-9.6235447,stop:"Agadir Kasbah Oufela",q:"Agadir Oufella Kasbah, Morocco",kind:"Landmark"},
 {id:"gare",en:"Agadir Bus Station",fr:"Gare routière d'Agadir",lat:30.4165,lon:-9.5663,stop:"Gare Routiere",q:"Gare Routière Agadir, Morocco",kind:"Station"},
-{id:"taghazout",en:"Taghazout",fr:"Taghazout",lat:30.5387,lon:-9.6958,stop:"Taghazout",q:"Taghazout, Morocco",kind:"Village",outside:true},
+{id:"taghazout",en:"Taghazout",fr:"Taghazout",lat:30.5442664,lon:-9.7079779,stop:"Taghazout",q:"Taghazout, Morocco",kind:"Village",outside:true},
 {id:"crocoparc",en:"Crocoparc",fr:"Crocoparc",lat:30.3884,lon:-9.4833,stop:"CROCOPARC",q:"Crocoparc Agadir, Morocco",kind:"Attraction",outside:true},
 {id:"airport",en:"Agadir Al Massira Airport",fr:"Aéroport Agadir Al Massira",lat:30.3310,lon:-9.4104,stop:"Aeroport Massira",q:"Agadir Al Massira Airport, Morocco",kind:"Airport",outside:true},
 {id:"elhajeb",en:"El Hajeb (Tikiouine) — Amalway terminus",fr:"El Hajeb (Tikiouine) — terminus Amalway",lat:30.3760,lon:-9.4954,stop:"El Hajeb Tikiouine",q:"El Hajeb Tikiouine Agadir, Morocco",kind:"Station",amalway:"El Hajeb",outside:true}
