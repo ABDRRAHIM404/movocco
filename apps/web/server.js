@@ -33,17 +33,17 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'assets/logo-dark.png', 'assets/movocco-logo-strip.jpg', 'assets/favicon-32.png', 'assets/favicon-180.png', 'assets/map-agadir-area.webp', 'assets/step-1.webp', 'assets/step-2.webp', 'assets/step-3.webp',
   'assets/transport/alsa.jpg', 'assets/transport/amalway.jpg', 'assets/transport/petit.jpg', 'assets/transport/grand.jpg', 'assets/transport/app.jpg', 'assets/transport/guide.jpg', 'assets/transport/rental.jpg',
   'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg', 'assets/destinations/imsouane.jpg', 'assets/destinations/tiznit.jpg', 'assets/destinations/taroudant.jpg', 'assets/destinations/paradise.jpg', 'assets/destinations/massa.jpg',
-  'vendor/maplibre-gl/maplibre-gl.js', 'vendor/maplibre-gl/maplibre-gl.css']);
+  'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css']);
 
 function headers(res, type) {
   res.setHeader('Content-Type', type);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  // MapLibre is vendored locally (vendor/maplibre-gl) — no CDN. Only external
+  // Leaflet is vendored locally (vendor/leaflet) — no CDN, no WebGL. Only external
   // origin left is OpenStreetMap raster tiles. Supabase is fetched server-side
   // only, so connect-src needs no Supabase origin. style-src-attr
-  // 'unsafe-inline' is required because MapLibre positions markers/popups via
+  // 'unsafe-inline' is required because Leaflet positions markers/popups via
   // style attributes; style elements stay 'self' only.
   res.setHeader('Content-Security-Policy',
     "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; " +

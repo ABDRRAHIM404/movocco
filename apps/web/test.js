@@ -29,18 +29,18 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   r = await get('/server.js'); assert(r.s === 404, 'server source not served');
   r = await get('/'); assert(r.s === 200 && r.b.includes('Movocco'), 'index');
   assert(r.h.get('content-security-policy').includes("default-src 'self'"), 'CSP');
-  // Step 7: MapLibre vendored locally, no CDN anywhere, CSP has no unpkg.
+  // Step 7: Leaflet vendored locally, no CDN anywhere, CSP has no unpkg.
   assert(!/unpkg|cdn\./i.test(r.b), 'no CDN in index');
-  assert(!r.b.includes('vendor/maplibre-gl'), 'home roadmap: no maplibre on homepage');
+  assert(!r.b.includes('vendor/leaflet'), 'home roadmap: no leaflet on homepage');
   assert(r.b.includes('contact-form') && !r.b.includes('Save &amp; account'), 'homepage contact kept');
   assert(!r.b.includes('Agadir map') && r.b.includes('how-steps') && r.b.includes('how-sticky') && r.b.includes('Travel · Plan · Explore Morocco'), 'home roadmap replaces Agadir map, slogan kept');
   assert(!r.h.get('content-security-policy').includes('unpkg'), 'CSP no unpkg');
   assert(r.h.get('content-security-policy').includes("script-src 'self';"), 'CSP script self only');
   assert(r.h.get('content-security-policy').includes('tile.openstreetmap.org'), 'CSP allows OSM tiles');
-  r = await get('/vendor/maplibre-gl/maplibre-gl.js');
-  assert(r.s === 200 && r.b.length > 500000 && r.b.includes('MapLibre'), 'vendored js served');
-  r = await get('/vendor/maplibre-gl/maplibre-gl.css');
-  assert(r.s === 200 && r.b.includes('maplibregl'), 'vendored css served');
+  r = await get('/vendor/leaflet/leaflet.js');
+  assert(r.s === 200 && r.b.length > 100000 && r.b.includes('Leaflet'), 'vendored js served');
+  r = await get('/vendor/leaflet/leaflet.css');
+  assert(r.s === 200 && r.b.includes('leaflet'), 'vendored css served');
   r = await get('/vendor/../server.js'); assert(r.s === 404, 'vendor traversal blocked');
   // results.html is gone: old links land on the plan page, on the same journey.
   const gone = await fetch(base + '/results.html?from=talborjt&to=souk', { redirect: 'manual' });
@@ -293,7 +293,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   let m = await mock('/'); assert(m.status === 200 && m.body.includes('Movocco'), 'handler / 200');
   m = await mock('/api/health'); assert(m.status === 200 && JSON.parse(m.body).ok, 'handler health');
   m = await mock('/style.css'); assert(m.status === 200 && m.body.length > 100, 'handler static css');
-  m = await mock('/vendor/maplibre-gl/maplibre-gl.js'); assert(m.status === 200, 'handler vendor js');
+  m = await mock('/vendor/leaflet/leaflet.js'); assert(m.status === 200, 'handler vendor js');
   m = await mock('/auth.js'); assert(m.status === 404, 'handler auth.js 404');
   m = await mock('/results.html?from=talborjt&to=souk');
   assert(m.status === 302 && m.headers.location === '/destinations.html?from=talborjt&to=souk', 'handler redirects the removed page and keeps the pair');
@@ -374,10 +374,10 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(/<form[^>]+action="destinations\.html"/.test(destHtml) && destHtml.includes('id="from"') && destHtml.includes('id="to"'), 'the plan page carries the route search');
   assert(appSrc.includes('destinations.html?from=talborjt&to=${encodeURIComponent(p.id)}'), 'a destination card plans the journey');
   // The plan page explains itself in one ticket strip, then does the thing: search, then the
-  // five ways inline under it. No map, no WebGL, no tiles on this page, so nothing here can crash.
+  // five ways inline under it. No map and no tiles on this page, so nothing here can crash.
   assert(destHtml.includes('Where would you like to go?') && destHtml.includes('Discover') && destHtml.includes('Compare') && destHtml.includes('Navigate'), 'plan page is Discover Compare Navigate');
   assert(destHtml.indexOf('id="plan-form"') < destHtml.indexOf('id="plan-results-wrap"'), 'the options sit under the search');
-  assert(destHtml.includes('vendor/maplibre-gl/maplibre-gl.js') && destHtml.includes('id="map"') && destHtml.includes('id="pickmap"'), 'plan page carries MapLibre map and map picker');
+  assert(destHtml.includes('vendor/leaflet/leaflet.js') && destHtml.includes('id="map"') && destHtml.includes('id="pickmap"'), 'plan page carries Leaflet map and map picker');
   assert(destHtml.includes('id="from-text"') && destHtml.includes('role="combobox"') && destHtml.includes('id="plan-date"'), 'plan search has autocomplete and optional date');
   assert(appSrc.includes("sortTransfers:'Fewest transfers'") && appSrc.includes('plan2-filters') || appSrc.includes('plan-filters'), 'plan sort and filters present');
   assert(!destHtml.toLowerCase().includes('cheapest'), 'plan page never labels cheapest');

@@ -261,8 +261,8 @@ section:not(.hero)::before{
 .stoprow .stoppin{width:6px;height:6px;margin-top:9px;background:var(--accent);flex:0 0 auto}
 .stoplist{margin:var(--s3) 0 0;padding:0;list-style:none}
 
-/* MapLibre furniture, toned to the system */
-.maplibregl-popup-content{border-radius:var(--radius);padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.12);border:1px solid var(--rule)}
+/* Leaflet furniture, toned to the system */
+.leaflet-popup-content{border-radius:var(--radius);padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.12);border:1px solid var(--rule)}
 .stoppop{display:flex;flex-direction:column;gap:2px;font-family:var(--text);color:var(--ink)}
 .stoppop strong{font-size:13.5px}
 .stoppop span{font-size:12px;color:var(--ink-3)}

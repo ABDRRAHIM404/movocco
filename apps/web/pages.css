@@ -31,7 +31,7 @@
 /* The demo hero and map blocks: demo.css points the hero at assets/agadir-hero.jpg
    (restored: the demo is the design) and has no height for a live map container. */
 #map{height:380px;padding:0;overflow:hidden;border-radius:18px}
-#map .maplibregl-map{border-radius:18px}
+#map.leaflet-container{border-radius:18px}
 /* Home search panel on narrow screens: the demo's tab row and control row are
    single-line flex rows that overflow a 390 viewport. Wrapping only. */
 .search-tabs{flex-wrap:wrap}
@@ -180,7 +180,7 @@ textarea.acc-field{min-height:110px;resize:vertical}
 @media(max-width:750px){.more-menu{display:none}}
 @media(min-width:751px){.nav-links a.navm{display:none}}
 
-/* ---- Still map: the bundled OSM image used wherever WebGL is missing, and the hubs map ---- */
+/* ---- Still map: the bundled OSM image used wherever tiles cannot load, and the hubs map ---- */
 .stillmap{position:relative;width:100%;aspect-ratio:3.3;border-radius:18px;overflow:hidden;background:#dfe8ef;border:1px solid var(--line)}
 .stillmap-img{position:absolute;max-width:none;display:block}
 .stillwrap{display:flex;flex-direction:column;gap:6px}
@@ -193,7 +193,7 @@ textarea.acc-field{min-height:110px;resize:vertical}
 #map.nogl{height:auto;padding:14px;background:#fff}
 .hubmap-wrap{padding-top:0;padding-bottom:34px}
 .hubmap{position:relative;height:360px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#dfe8ef}
-.hubmap .maplibregl-map{border-radius:20px}
+.hubmap.leaflet-container{border-radius:20px}
 .hubmap.nogl{height:auto;padding:14px;background:#fff}
 .hubpin{margin-top:var(--dy,0px);display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px 5px 7px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;cursor:pointer;font-family:inherit}
 .hubpin i{width:10px;height:10px;border-radius:50%;background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.22);display:inline-block;flex:0 0 auto}
@@ -1384,3 +1384,18 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .lw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .lw-actions button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 @media(max-width:640px){.lw-phgrid{grid-template-columns:1fr}}
+
+/* Leaflet maps (no WebGL): divIcon pins reuse the existing pin styles. */
+.mv-divicon{background:none;border:0}
+.mv-divicon>*{transform:translate(-50%,-50%)}
+.mv-divicon>.mpin{transform:none}
+.leaflet-container{font:inherit;background:#dbe7f1}
+#map.leaflet-container,.hubmap.leaflet-container{border-radius:20px}
+.leaflet-popup-content{margin:10px 14px;line-height:1.35}
+.leaflet-popup-content .stoppop{display:grid;gap:2px}
+#pickmap-canvas.leaflet-container{height:min(54vh,440px);border-radius:16px;overflow:hidden;z-index:0}
+@media(max-width:750px){#pickmap-canvas.leaflet-container{height:340px}}
+.pickpin{cursor:pointer;white-space:nowrap}
+.band-leaflet{background:#0A2C4A}
+.band-leaflet .leaflet-tile{filter:saturate(.55) contrast(1.08) brightness(.8) hue-rotate(185deg)}
+.leaflet-marker-icon .bandpin{position:static}
