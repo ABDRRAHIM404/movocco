@@ -73,7 +73,7 @@ checked:"2026-12-13",
 // from Instinct data.js v3.1 (DevSquad #files attachment 18, read 2026-12-13): pin is a bus
 // stop, not a doorway. Walking uses pack km only, labelled.
 places:[
-{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4237254,lon:-9.5905693,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
+{id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4237254,lon:-9.5905693,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre",amalway:"Place Al Amal"},
 {id:"corniche",en:"Agadir Corniche / Beach",fr:"Corniche / Plage d'Agadir",lat:30.4237,lon:-9.6103,stop:"Al Mouggar",q:"Agadir Corniche Beach, Morocco",kind:"Beach"},
 {id:"souk",en:"Souk El Had",fr:"Souk El Had",lat:30.4137,lon:-9.5782,stop:"Souk El Had Entree 6",q:"Souk El Had, Agadir, Morocco",kind:"Market",amalway:"Souk El Had"},
 {id:"marina",en:"Marina / Le Port",fr:"Marina / Le Port",lat:30.4248743,lon:-9.6128595,stop:"MARINA",q:"Agadir Marina, Morocco",kind:"Marina",amalway:"Port"},
@@ -111,7 +111,7 @@ modes:[
 // Supported routes only (content pack v1). Key = sorted place ids. walkKm = pack km.
 routes:{
 "airport|talborjt":{options:[{mode:"airport",fare:50,note:{en:"L-AE Al Massira → P.E. Vallée des oiseaux, the city-centre interchange beside Bank Al-Maghrib (about 27 km, 10 stops, roughly hourly). The operator lists ~50 min for the run.",fr:"L-AE Al Massira → pôle d'échange Vallée des oiseaux, l'échangeur du centre-ville à côté de Bank Al-Maghrib (environ 27 km, 10 arrêts, environ toutes les heures). L'opérateur indique ~50 min de trajet."},time:{en:"~50 min",fr:"~50 min"}}]},
-"marina|talborjt":{walkKm:1.96,options:[{mode:"alsa",fare:5,note:{en:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH."},time:{en:"",fr:""}}]},
+"marina|talborjt":{walkKm:1.96,options:[{mode:"alsa",fare:5,note:{en:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH."},time:{en:"",fr:""}},{mode:"amalway",fare:5,note:{en:"Amalway Trambus, Place Al Amal ↔ Port, 5 DH.",fr:"Trambus Amalway, Place Al Amal ↔ Port, 5 DH."},time:{en:"",fr:""}}]},
 "souk|talborjt":{walkKm:2.0,options:[{mode:"alsa",fare:5,note:{en:"Five Alsa lines serve Souk El Had. L26: 06:30–21:00, every 30 min.",fr:"Cinq lignes Alsa desservent Souk El Had. L26 : 06h30–21h00, toutes les 30 min."},time:{en:"",fr:""}}]},
 "oufella|talborjt":{options:[{mode:"alsa",fare:5,note:{en:"L24 one-stop shuttle from Pied Oufela (0.76 km), 5 DH. Reach Pied Oufela on foot (~2.1 km) or by taxi.",fr:"L24 navette un arrêt depuis Pied Oufela (0,76 km), 5 DH. Pied Oufela à pied (~2,1 km) ou en taxi."},time:{en:"",fr:""}}]},
 "corniche|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Corniche→Kasbah. Walk/taxi to Pied Oufela, then L24 one stop up, 5 DH.",fr:"Pas de bus direct Corniche→Kasbah. À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."},time:{en:"",fr:""}}]},
@@ -132,7 +132,7 @@ routes:{
 },
 trips:[
 {from:"airport",to:"talborjt",en:"Airport → City centre",fr:"Aéroport → Centre-ville",note:{en:"L-AE shuttle 50 DH single, 80 DH return valid 15 days, to the P.E. Vallée des oiseaux interchange in the centre, beside Bank Al-Maghrib.",fr:"Navette L-AE 50 DH aller, 80 DH aller-retour valable 15 jours, jusqu'au pôle d'échange Vallée des oiseaux, au centre, à côté de Bank Al-Maghrib."}},
-{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Alsa L3 / L5, Talborjt ↔ Marina / Le Port, 5 DH."}},
+{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"Alsa L3 / L5 and Amalway Trambus, Talborjt ↔ Marina / Le Port, 5 DH.",fr:"Alsa L3 / L5 et Trambus Amalway, Talborjt ↔ Marina / Le Port, 5 DH."}},
 {from:"talborjt",to:"souk",en:"Centre → Souk El Had",fr:"Centre → Souk El Had",note:{en:"Five Alsa lines, 5 DH. L26 every 30 min.",fr:"Cinq lignes Alsa, 5 DH. L26 toutes les 30 min."}},
 {from:"talborjt",to:"oufella",en:"Centre → Kasbah Oufella",fr:"Centre → Kasbah Oufella",note:{en:"Walk/taxi to Pied Oufela, then L24 one stop, 5 DH.",fr:"À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."}},
 {from:"talborjt",to:"taghazout",en:"Centre → Taghazout",fr:"Centre → Taghazout",note:{en:"L32/L33 from Anezi V. Price unknown — the 5 DH city fare does not apply.",fr:"L32/L33 depuis Anezi V. Prix inconnu — le 5 DH urbain ne s'applique pas."}},

@@ -11,6 +11,8 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const p2 = plan('talborjt', 'marina');
   assert(p2.options.some(o => o.mode === 'alsa' && o.fare === 5 && /L3 \/ L5/.test(o.note.en)), 'bus L3/L5 Talborjt-Marina 5 DH');
   assert(plan('marina', 'talborjt').options.some(o => o.mode === 'alsa' && o.fare === 5), 'bus Marina-Talborjt 5 DH');
+  assert(p2.options.some(o => o.mode === 'amalway' && o.fare === 5), 'Trambus Talborjt-Marina 5 DH');
+  assert(plan('marina', 'talborjt').options.some(o => o.mode === 'amalway' && o.fare === 5), 'Trambus Marina-Talborjt 5 DH');
   assert(plan('talborjt', 'talborjt').error, 'same place rejected');
   assert(plan('x', 'souk').error, 'unknown place rejected');
   const p3 = plan('airport', 'talborjt');
