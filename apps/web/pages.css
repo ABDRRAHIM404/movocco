@@ -1236,6 +1236,12 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan2-swap{margin-bottom:6px}
 .plan2-go{min-height:52px;white-space:nowrap}
 .plan2-helpers{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.plan2-inputwrap{position:relative;display:block}
+.plan2-inputwrap input{padding-right:52px}
+.plan2-geo-icon{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.plan2-geo-icon:hover{color:var(--orange-deep);background:rgba(255,118,28,.12)}
+.plan2-geo-icon:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.plan2-geo-icon:disabled{opacity:.5;cursor:default}
 .plan2-search .plan-msg{grid-column:1/-1}
 .plan2-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(8,29,59,.2);padding:6px;max-height:320px;overflow:auto}
 .plan2-suggest button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:var(--ink)}
