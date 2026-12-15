@@ -138,9 +138,8 @@ function plan(fromId, toId, live) {
       note: note || null, time: time || null });
   };
   if (route && route.walkKm) push('walk', 0, null,
-    { en: `${route.walkKm} km straight-line, about ${Math.round(route.walkKm / 4.5 * 60)} min at 4.5 km/h (estimate)`,
-      fr: `${route.walkKm} km à vol d'oiseau, environ ${Math.round(route.walkKm / 4.5 * 60)} min à 4,5 km/h (estimation)` },
-    { en: `~${Math.round(route.walkKm / 4.5 * 60)} min (est.)`, fr: `~${Math.round(route.walkKm / 4.5 * 60)} min (est.)` });
+    { en: `${route.walkKm} km · about ${Math.round(route.walkKm / 4.5 * 60)} min on foot`, fr: `${route.walkKm} km · environ ${Math.round(route.walkKm / 4.5 * 60)} min à pied` },
+    { en: `≈ ${Math.round(route.walkKm / 4.5 * 60)} min`, fr: `≈ ${Math.round(route.walkKm / 4.5 * 60)} min` });
   if (route) for (const o of route.options) push(o.mode, o.fare, o.fareLabel, o.note, o.time);
   for (const id of ['petit', 'grand', 'app']) { if (id === 'grand' && (a.id === 'talborjt' || b.id === 'talborjt')) continue; const m = D.modes.find(x => x.id === id); push(id, m.fare); }
   rows.sort((x, y) => (x.fare ?? 999) - (y.fare ?? 999));

@@ -71,7 +71,7 @@ hubs:[
 checked:"2026-12-13",
 // q = Google Maps place-name query (central map). lat/lon/stop = real ALSA stop coordinates
 // from Instinct data.js v3.1 (DevSquad #files attachment 18, read 2026-12-13): pin is a bus
-// stop, not a doorway. Walking uses pack straight-line km only, labelled.
+// stop, not a doorway. Walking uses pack km only, labelled.
 places:[
 {id:"talborjt",en:"Talborjt (city centre)",fr:"Talborjt (centre-ville)",lat:30.4237254,lon:-9.5905693,stop:"Anezi",q:"Talborjt, Agadir, Morocco",kind:"Centre"},
 {id:"corniche",en:"Agadir Corniche / Beach",fr:"Corniche / Plage d'Agadir",lat:30.4237,lon:-9.6103,stop:"Al Mouggar",q:"Agadir Corniche Beach, Morocco",kind:"Beach"},
@@ -108,31 +108,31 @@ modes:[
   confirm:{en:["Ask whether a helmet is included, and wear it.", "Ask what licence the rental requires and whether your licence is accepted.", "For a transfer, fix the price and the meeting point in writing before you book."],fr:["Demandez si un casque est fourni, et portez-le.", "Demandez quel permis est exigé et si le vôtre est accepté.", "Pour un transfert, fixez le prix et le point de rendez-vous par écrit avant de réserver."]},
   notverified:{en:"Ask about insurance before booking.",fr:"Renseignez-vous sur l'assurance avant de réserver."}}
 ],
-// Supported routes only (content pack v1). Key = sorted place ids. walkKm = pack straight-line km.
+// Supported routes only (content pack v1). Key = sorted place ids. walkKm = pack km.
 routes:{
 "airport|talborjt":{options:[{mode:"airport",fare:50,note:{en:"L-AE Al Massira → P.E. Vallée des oiseaux, the city-centre interchange beside Bank Al-Maghrib (about 27 km, 10 stops, roughly hourly). The operator lists ~50 min for the run.",fr:"L-AE Al Massira → pôle d'échange Vallée des oiseaux, l'échangeur du centre-ville à côté de Bank Al-Maghrib (environ 27 km, 10 arrêts, environ toutes les heures). L'opérateur indique ~50 min de trajet."},time:{en:"~50 min",fr:"~50 min"}}]},
 "marina|talborjt":{walkKm:1.96,note:{en:"No direct bus Talborjt→Marina (only L12 from Gare Routière, 4.9 km round the bay — walking is shorter), so no bus row is shown.",fr:"Pas de bus direct Talborjt→Marina (seul le L12 depuis la Gare Routière, 4,9 km par la baie), donc aucune ligne bus affichée."},options:[]},
 "souk|talborjt":{walkKm:2.0,options:[{mode:"alsa",fare:5,note:{en:"Five Alsa lines serve Souk El Had. L26: 06:30–21:00, every 30 min.",fr:"Cinq lignes Alsa desservent Souk El Had. L26 : 06h30–21h00, toutes les 30 min."},time:{en:"",fr:""}}]},
 "oufella|talborjt":{options:[{mode:"alsa",fare:5,note:{en:"L24 one-stop shuttle from Pied Oufela (0.76 km), 5 DH. Reach Pied Oufela on foot (~2.1 km) or by taxi.",fr:"L24 navette un arrêt depuis Pied Oufela (0,76 km), 5 DH. Pied Oufela à pied (~2,1 km) ou en taxi."},time:{en:"",fr:""}}]},
 "corniche|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Corniche→Kasbah. Walk/taxi to Pied Oufela, then L24 one stop up, 5 DH.",fr:"Pas de bus direct Corniche→Kasbah. À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."},time:{en:"",fr:""}}]},
-"taghazout|talborjt":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Price unknown",fr:"Prix inconnu"},note:{en:"L32/L33 from Anezi V, 16.3 km straight-line, 20 stops. Outside Agadir boundary — the 5 DH city fare does not apply.",fr:"L32/L33 depuis Anezi V, 16,3 km à vol d'oiseau, 20 arrêts. Hors limite d'Agadir — le tarif urbain 5 DH ne s'applique pas."},time:{en:"",fr:""}}]},
+"taghazout|talborjt":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Price unknown",fr:"Prix inconnu"},note:{en:"L32/L33 from Anezi V, 16.3 km, 20 stops. Outside Agadir boundary — the 5 DH city fare does not apply.",fr:"L32/L33 depuis Anezi V, 16,3 km à vol d'oiseau, 20 arrêts. Hors limite d'Agadir — le tarif urbain 5 DH ne s'applique pas."},time:{en:"",fr:""}}]},
 "crocoparc|talborjt":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Price unknown",fr:"Prix inconnu"},note:{en:"L34 from Rn1 Souk Tikiouine V, every 10 min. Ask the fare before boarding.",fr:"L34 depuis Rn1 Souk Tikiouine V, toutes les 10 min. Demandez le tarif avant de monter."},time:{en:"",fr:""}}]},
-"gare|talborjt":{walkKm:2.9,options:[{mode:"alsa",fare:5,note:{en:"L2, 2.9 km straight-line.",fr:"L2, 2,9 km à vol d'oiseau."},time:{en:"",fr:""}}]},
-"corniche|talborjt":{walkKm:1.2,options:[{mode:"alsa",fare:5,note:{en:"L8/L98, 1.0 km straight-line — or walk 1.2 km.",fr:"L8/L98, 1,0 km à vol d'oiseau — ou 1,2 km à pied."},time:{en:"",fr:""}}]},
+"gare|talborjt":{walkKm:2.9,options:[{mode:"alsa",fare:5,note:{en:"L2, 2.9 km.",fr:"L2, 2,9 km à vol d'oiseau."},time:{en:"",fr:""}}]},
+"corniche|talborjt":{walkKm:1.2,options:[{mode:"alsa",fare:5,note:{en:"L8/L98, 1.0 km — or walk 1.2 km.",fr:"L8/L98, 1,0 km à vol d'oiseau — ou 1,2 km à pied."},time:{en:"",fr:""}}]},
 "marina|souk":{options:[{mode:"amalway",fare:5,note:{en:"Amalway Port → Souk El Had. No direct Alsa bus: Marina is L12 only (Marina–Aït Melloul round the bay, never reaches Souk El Had).",fr:"Amalway Port → Souk El Had. Pas de bus Alsa direct : Marina = L12 seul (Marina–Aït Melloul par la baie, n'atteint jamais Souk El Had)."},time:{en:"",fr:""}}]},
 "elhajeb|souk":{options:[{mode:"amalway",fare:5,note:{en:"Amalway Souk El Had → El Hajeb.",fr:"Amalway Souk El Had → El Hajeb."},time:{en:"",fr:""}}]},
 "elhajeb|marina":{options:[{mode:"amalway",fare:5,note:{en:"Amalway whole line Port → El Hajeb, 34 stations.",fr:"Amalway ligne entière Port → El Hajeb, 34 stations."},time:{en:"~45 min",fr:"~45 min"}}]},
 // Dataset-generated pairs (Instinct, DevSquad #building msg 380). Two of his six held back
 // by head decision: corniche|souk (boarding stop name "Camping Med V V" reads as a typo)
 // and elhajeb|talborjt (alighting stop not named El Hajeb) — not shipped until names verified.
-"corniche|taghazout":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Price unknown",fr:"Prix inconnu"},note:{en:"Alsa L32, board Al Mouggar V, get off Taghazout, 17 stops, 15.2 km straight-line. Outside Agadir boundary — 5 DH city fare does not apply.",fr:"Alsa L32, montée Al Mouggar V, descente Taghazout, 17 arrêts, 15,2 km à vol d'oiseau. Hors limite d'Agadir — le 5 DH urbain ne s'applique pas."},time:{en:"",fr:""}}]},
-"gare|souk":{walkKm:0.7,options:[{mode:"alsa",fare:5,note:{en:"Alsa L2, board Entree amsernat-Ecole, get off Marche Des Poissons, 1 stop, 0.7 km straight-line.",fr:"Alsa L2, montée Entree amsernat-Ecole, descente Marche Des Poissons, 1 arrêt, 0,7 km à vol d'oiseau."},time:{en:"",fr:""}}]},
-"gare|marina":{options:[{mode:"alsa",fare:5,note:{en:"Alsa L12, board MARINA V, get off Gare Routiere V, 10 stops, 4.9 km straight-line (round the bay).",fr:"Alsa L12, montée MARINA V, descente Gare Routiere V, 10 arrêts, 4,9 km à vol d'oiseau (par la baie)."},time:{en:"",fr:""}}]},
-"marina|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Marina→Kasbah. Reach Pied Oufela on foot/taxi first, then Alsa L24, board Pied Oufela Agadir, get off Agadir Kasbah Oufela, 1 stop, 0.8 km straight-line.",fr:"Pas de bus direct Marina→Kasbah. Rejoindre d'abord Pied Oufela à pied/taxi, puis Alsa L24, montée Pied Oufela Agadir, descente Agadir Kasbah Oufela, 1 arrêt, 0,8 km à vol d'oiseau."},time:{en:"",fr:""}}]}
+"corniche|taghazout":{options:[{mode:"alsa",fare:null,fareLabel:{en:"Price unknown",fr:"Prix inconnu"},note:{en:"Alsa L32, board Al Mouggar V, get off Taghazout, 17 stops, 15.2 km. Outside Agadir boundary — 5 DH city fare does not apply.",fr:"Alsa L32, montée Al Mouggar V, descente Taghazout, 17 arrêts, 15,2 km à vol d'oiseau. Hors limite d'Agadir — le 5 DH urbain ne s'applique pas."},time:{en:"",fr:""}}]},
+"gare|souk":{walkKm:0.7,options:[{mode:"alsa",fare:5,note:{en:"Alsa L2, board Entree amsernat-Ecole, get off Marche Des Poissons, 1 stop, 0.7 km.",fr:"Alsa L2, montée Entree amsernat-Ecole, descente Marche Des Poissons, 1 arrêt, 0,7 km à vol d'oiseau."},time:{en:"",fr:""}}]},
+"gare|marina":{options:[{mode:"alsa",fare:5,note:{en:"Alsa L12, board MARINA V, get off Gare Routiere V, 10 stops, 4.9 km (round the bay).",fr:"Alsa L12, montée MARINA V, descente Gare Routiere V, 10 arrêts, 4,9 km à vol d'oiseau (par la baie)."},time:{en:"",fr:""}}]},
+"marina|oufella":{options:[{mode:"alsa",fare:5,note:{en:"No direct bus Marina→Kasbah. Reach Pied Oufela on foot/taxi first, then Alsa L24, board Pied Oufela Agadir, get off Agadir Kasbah Oufela, 1 stop, 0.8 km.",fr:"Pas de bus direct Marina→Kasbah. Rejoindre d'abord Pied Oufela à pied/taxi, puis Alsa L24, montée Pied Oufela Agadir, descente Agadir Kasbah Oufela, 1 arrêt, 0,8 km à vol d'oiseau."},time:{en:"",fr:""}}]}
 },
 trips:[
 {from:"airport",to:"talborjt",en:"Airport → City centre",fr:"Aéroport → Centre-ville",note:{en:"L-AE shuttle 50 DH single, 80 DH return valid 15 days, to the P.E. Vallée des oiseaux interchange in the centre, beside Bank Al-Maghrib.",fr:"Navette L-AE 50 DH aller, 80 DH aller-retour valable 15 jours, jusqu'au pôle d'échange Vallée des oiseaux, au centre, à côté de Bank Al-Maghrib."}},
-{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"No direct bus. Walk 1.96 km straight-line, or L12 from Gare Routière round the bay.",fr:"Pas de bus direct. 1,96 km à pied à vol d'oiseau, ou L12 depuis la Gare Routière par la baie."}},
+{from:"talborjt",to:"marina",en:"Centre → Marina",fr:"Centre → Marina",note:{en:"No direct bus. Walk 1.96 km, or L12 from Gare Routière round the bay.",fr:"Pas de bus direct. 1,96 km à pied à vol d'oiseau, ou L12 depuis la Gare Routière par la baie."}},
 {from:"talborjt",to:"souk",en:"Centre → Souk El Had",fr:"Centre → Souk El Had",note:{en:"Five Alsa lines, 5 DH. L26 every 30 min.",fr:"Cinq lignes Alsa, 5 DH. L26 toutes les 30 min."}},
 {from:"talborjt",to:"oufella",en:"Centre → Kasbah Oufella",fr:"Centre → Kasbah Oufella",note:{en:"Walk/taxi to Pied Oufela, then L24 one stop, 5 DH.",fr:"À pied/taxi jusqu'à Pied Oufela, puis L24 un arrêt, 5 DH."}},
 {from:"talborjt",to:"taghazout",en:"Centre → Taghazout",fr:"Centre → Taghazout",note:{en:"L32/L33 from Anezi V. Price unknown — the 5 DH city fare does not apply.",fr:"L32/L33 depuis Anezi V. Prix inconnu — le 5 DH urbain ne s'applique pas."}},
@@ -141,12 +141,12 @@ trips:[
 {from:"talborjt",to:"corniche",en:"Centre → Corniche",fr:"Centre → Corniche",note:{en:"L8/L98 1.0 km, 5 DH — or walk 1.2 km free.",fr:"L8/L98 1,0 km, 5 DH — ou 1,2 km à pied gratuit."}}
 ],
 prices:[
-{en:"Alsa bus inside Agadir — 5 DH",fr:"Bus Alsa dans Agadir — 5 DH",note:{en:"13 Dec 2026",fr:"13 déc. 2026"}},
-{en:"Amalway Trambus — 5 DH",fr:"Trambus Amalway — 5 DH",note:{en:"Every 10 min from 06:00, 34 stations. 13 Dec 2026",fr:"Toutes les 10 min dès 06h00, 34 stations. 13 déc. 2026"}},
-{en:"Airport shuttle L-AE — 50 DH single / 80 DH return (valid 15 days)",fr:"Navette aéroport L-AE — 50 DH aller / 80 DH aller-retour (valable 15 jours)",note:{en:"Return ticket valid 15 days. Terminus: P.E. Vallée des oiseaux, beside Bank Al-Maghrib. 14 Dec 2026",fr:"Billet aller-retour valable 15 jours. Terminus : Vallée des oiseaux, à côté de Bank Al-Maghrib. 14 déc. 2026"}},
+{en:"Alsa bus inside Agadir — 5 DH",fr:"Bus Alsa dans Agadir — 5 DH",note:{en:"",fr:""}},
+{en:"Amalway Trambus — 5 DH",fr:"Trambus Amalway — 5 DH",note:{en:"Every 10 min from 06:00, 34 stations.",fr:"Toutes les 10 min dès 06h00, 34 stations."}},
+{en:"Airport shuttle L-AE — 50 DH single / 80 DH return (valid 15 days)",fr:"Navette aéroport L-AE — 50 DH aller / 80 DH aller-retour (valable 15 jours)",note:{en:"Return ticket valid 15 days. Terminus: P.E. Vallée des oiseaux, beside Bank Al-Maghrib.",fr:"Billet aller-retour valable 15 jours. Terminus : Vallée des oiseaux, à côté de Bank Al-Maghrib."}},
 {en:"Taghazout — price unknown",fr:"Taghazout — prix inconnu",note:{en:"Ask before boarding.",fr:"Demandez avant de monter."}},
 {en:"Tamri — price unknown",fr:"Tamri — prix inconnu",note:{en:"Ask before boarding.",fr:"Demandez avant de monter."}},
-{en:"Kasbah L24 — 5 DH",fr:"Kasbah L24 — 5 DH",note:{en:"13 Dec 2026",fr:"13 déc. 2026"}},
+{en:"Kasbah L24 — 5 DH",fr:"Kasbah L24 — 5 DH",note:{en:"",fr:""}},
 {en:"Crocoparc L34 — price unknown",fr:"Crocoparc L34 — prix inconnu",note:{en:"Ask before boarding.",fr:"Demandez avant de monter."}},
 {en:"Petit taxi / grand taxi / car rental / scooter / transfers — unknown",fr:"Petit taxi / grand taxi / location / scooter / transferts — inconnu",note:{en:"Agree the price before, or check the app.",fr:"Convenez du prix avant, ou vérifiez l'app."}}
 ],
