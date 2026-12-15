@@ -1570,3 +1570,68 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .ex-field:focus-within{border-color:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.18);background:#fff}
 .ex-field select{min-height:26px;font-size:.98rem}
 @media(max-width:640px){.plan-control{min-height:52px;padding:0 10px 0 12px;gap:7px}.plan-control>span{padding-right:7px;font-size:.62rem}.plan-control select{font-size:.9rem;padding-right:26px}}
+
+/* Transport page redesign h140 (scoped) */
+[data-page="transport"] .tg-hero{padding:118px 0 46px}
+[data-page="transport"] .tg-hero h1{font-size:clamp(2.35rem,5vw,3.9rem);line-height:1.04;letter-spacing:-.045em;margin:.28em 0 .38em;max-width:820px}
+[data-page="transport"] .tg-hero p{font-size:1.05rem;line-height:1.65;max-width:680px}
+.tg-panel{background:#fff;color:#10213e;border-radius:18px;padding:16px;margin-top:28px;box-shadow:0 22px 50px rgba(2,14,34,.28)}
+[data-page="transport"] .tg-tools{display:grid;grid-template-columns:minmax(280px,1fr) 240px;gap:12px;margin:0}
+.tg-field{display:flex;flex-direction:column;gap:6px;min-width:0;background:#f6f8fc;border:1px solid #e2eaf3;border-radius:13px;padding:9px 14px 11px}
+.tg-field>span{font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#68778c}
+.tg-field input,.tg-field select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#10213e;font:inherit;font-weight:750;padding:0;min-height:24px}
+.tg-field input::placeholder{color:#8a97aa;font-weight:600}.tg-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2762e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;padding-right:20px}
+.tg-field:focus-within{border-color:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.18);background:#fff}
+.tg-filter-row{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #e7edf4}
+.tg-filter-label{font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#68778c;flex:0 0 auto}
+[data-page="transport"] .tg-chips{margin:0}
+[data-page="transport"] .tg-chip{min-height:40px;padding:8px 15px;border-color:#d8e2ee;background:#fff;color:#24344a;font-weight:750}
+[data-page="transport"] .tg-chip:hover{border-color:#f2762e;color:#c2531a}
+[data-page="transport"] .tg-chip.on{background:#081d3b;border-color:#081d3b;color:#fff}
+[data-page="transport"] .tg-sec{padding:52px 0}
+.tg-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.tg-sec-head h2{margin:0}.tg-count{margin:0;color:#68778c;font-weight:800;white-space:nowrap}
+[data-page="transport"] .tg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+[data-page="transport"] .tg-card{display:flex;flex-direction:column;border-color:#e3eaf3;border-radius:18px;box-shadow:0 8px 28px rgba(12,40,80,.06);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+[data-page="transport"] .tg-card:hover{transform:translateY(-3px);border-color:#f2b28c;box-shadow:0 16px 38px rgba(12,40,80,.11)}
+.tg-card-img{display:block;overflow:hidden;background:#dfe8ef}
+[data-page="transport"] .tg-card img{height:205px;transition:transform .35s ease}
+[data-page="transport"] .tg-card:hover img{transform:scale(1.03)}
+[data-page="transport"] .tg-card-b{padding:20px;display:flex;flex-direction:column;flex:1}
+[data-page="transport"] .tg-card-b>small{text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;font-weight:850;color:#c2531a}
+[data-page="transport"] .tg-card-b h3{margin:7px 0 8px;font-size:1.35rem;line-height:1.18;color:#081d3b}
+.tg-card-desc{color:#43546b;line-height:1.58;margin:0}
+[data-page="transport"] .tg-fare{margin:14px 0 4px;padding-top:14px;border-top:1px solid #e7edf4;color:#081d3b}
+[data-page="transport"] .tg-det summary{min-height:44px;display:flex;align-items:center}
+[data-page="transport"] .tg-actions{margin-top:auto;padding-top:16px;border-top:1px solid #e7edf4;gap:10px}
+[data-page="transport"] .tg-actions a{font-weight:850;color:#c2531a;text-decoration:none;padding:8px 2px}
+[data-page="transport"] .tg-save{min-height:40px;font-weight:750;color:#0b2f5e}
+[data-page="transport"] .tg-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+[data-page="transport"] .tg-mini{border-radius:16px;padding:20px}
+[data-page="transport"] .tg-mini small{display:block;margin-bottom:10px;font-size:.68rem;font-weight:900;letter-spacing:.12em;color:#f2762e}
+[data-page="transport"] .tg-mini h3{font-size:1.12rem;line-height:1.25}
+[data-page="transport"] .tg-mini p{line-height:1.58;margin:0}
+[data-page="transport"] .tg-mini a{display:inline-block;margin-top:14px;font-weight:850;color:#c2531a;text-decoration:none}
+[data-page="transport"] .tg-band .tg-mini a{color:#ffb37e}
+#tg-understand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tg-faq{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:4px 20px}
+.tg-faq summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:850;font-size:1.02rem}
+.tg-faq summary::-webkit-details-marker{display:none}
+.tg-faq summary::after{content:"+";color:#f2762e;font-size:1.4rem;line-height:1}
+.tg-faq[open] summary::after{content:"−"}
+.tg-faq p{margin:0 0 18px;line-height:1.65;color:#dbe7f5}
+[data-page="transport"] .tg-sub{margin:36px 0 16px;font-size:1.35rem}
+[data-page="transport"] .tg-phrases{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-page="transport"] .tg-tablewrap{border:1px solid #e3eaf3;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(12,40,80,.06)}
+[data-page="transport"] .tg-table{min-width:0}
+[data-page="transport"] .tg-table th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:16px 18px;border:0}
+[data-page="transport"] .tg-table td{padding:16px 18px;border:0;border-top:1px solid #e7edf4;line-height:1.5;color:#33465f}
+[data-page="transport"] .tg-table tbody tr:nth-child(even){background:#f6f8fc}
+[data-page="transport"] .tg-table td:first-child a{font-weight:900;color:#081d3b;text-decoration:none}
+[data-page="transport"] .tg-table td:first-child a:hover{color:#c2531a}
+[data-page="transport"] :focus-visible{outline:3px solid rgba(242,118,46,.55);outline-offset:3px}
+@media(max-width:1024px){[data-page="transport"] .tg-grid,[data-page="transport"] .tg-cards,[data-page="transport"] .tg-phrases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){[data-page="transport"] .tg-hero{padding:102px 0 34px}[data-page="transport"] .tg-hero h1{font-size:2.25rem}.tg-panel{padding:12px;border-radius:16px}[data-page="transport"] .tg-tools{grid-template-columns:1fr}.tg-filter-row{align-items:flex-start;flex-direction:column;gap:10px}[data-page="transport"] .tg-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}[data-page="transport"] .tg-chips::-webkit-scrollbar{display:none}[data-page="transport"] .tg-chip{flex:0 0 auto}[data-page="transport"] .tg-sec{padding:40px 0}[data-page="transport"] .tg-grid,[data-page="transport"] .tg-cards,[data-page="transport"] .tg-phrases,#tg-understand{grid-template-columns:1fr}[data-page="transport"] .tg-card img{height:195px}
+[data-page="transport"] .tg-table thead{display:none}[data-page="transport"] .tg-table,[data-page="transport"] .tg-table tbody,[data-page="transport"] .tg-table tr,[data-page="transport"] .tg-table td{display:block;width:100%}[data-page="transport"] .tg-table tr{padding:8px 0}[data-page="transport"] .tg-table td{border:0;padding:7px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px}[data-page="transport"] .tg-table td::before{content:attr(data-label);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#68778c;padding-top:3px}
+[data-page="transport"] .tg-foot .tg-btn{flex:1 1 calc(50% - 12px);text-align:center}}
+@media(prefers-reduced-motion:reduce){[data-page="transport"] .tg-card,[data-page="transport"] .tg-card img{transition:none}[data-page="transport"] .tg-card:hover{transform:none}[data-page="transport"] .tg-card:hover img{transform:none}}
