@@ -35,6 +35,7 @@ const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', '
   'assets/destinations/souk.jpg', 'assets/destinations/marina.jpg', 'assets/destinations/taghazout.jpg', 'assets/destinations/oufella.jpg', 'assets/destinations/imsouane.jpg', 'assets/destinations/tiznit.jpg', 'assets/destinations/taroudant.jpg', 'assets/destinations/paradise.jpg', 'assets/destinations/massa.jpg',
   'assets/audio/phrase1.mp3', 'assets/audio/phrase2.mp3', 'assets/audio/phrase3.mp3', 'assets/audio/phrase4.mp3',
   'assets/audio/phrase5.mp3', 'assets/audio/phrase6.mp3', 'assets/audio/phrase7.mp3', 'assets/audio/phrase8.mp3',
+  'assets/audio/wisdom1.mp3', 'assets/audio/wisdom2.mp3', 'assets/audio/wisdom3.mp3', 'assets/audio/wisdom4.mp3', 'assets/audio/wisdom5.mp3', 'assets/audio/wisdom6.mp3', 'assets/audio/wisdom7.mp3', 'assets/audio/wisdom8.mp3', 'assets/audio/wisdom9.mp3', 'assets/audio/wisdom10.mp3', 'assets/audio/wisdom11.mp3', 'assets/audio/wisdom12.mp3', 'assets/audio/wisdom13.mp3', 'assets/audio/wisdom14.mp3', 'assets/audio/wisdom15.mp3', 'assets/audio/wisdom16.mp3', 'assets/audio/wisdom17.mp3', 'assets/audio/wisdom18.mp3',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css']);
 
 function headers(res, type) {
