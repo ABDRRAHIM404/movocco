@@ -9,7 +9,22 @@ const $=id=>document.getElementById(id);
 const src=v=>typeof v==='string'?v:(v&&(v[lang]||v.en))||'';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return isNaN(d)?v:d.toLocaleDateString(lang==='fr'?'fr-MA':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
-const fmtFare=v=>v===null?'—':v.toLocaleString(lang==='fr'?'fr-MA':'en-GB',{maximumFractionDigits:2})+' DH';
+let currency='DH';try{currency=localStorage.getItem('movocco-currency')||'DH'}catch(e){}
+if(!['DH','EUR','USD'].includes(currency))currency='DH';
+const CUR_RATE={EUR:0.092,USD:0.10},CUR_SYM={DH:'DH',EUR:'€',USD:'$'};
+const fmtMoney=v=>{if(currency==='DH')return v.toLocaleString(lang==='fr'?'fr-MA':'en-GB',{maximumFractionDigits:2})+' DH';
+ const x=v*CUR_RATE[currency];return '≈ '+CUR_SYM[currency]+x.toLocaleString(lang==='fr'?'fr-MA':'en-GB',{minimumFractionDigits:x<10?2:0,maximumFractionDigits:x<10?2:1})};
+const fmtRange=(lo,hi)=>lo===hi?fmtMoney(lo):(currency==='DH'?'≈ '+lo+'–'+hi+' DH':'≈ '+CUR_SYM[currency]+(lo*CUR_RATE[currency]).toFixed(2)+'–'+(hi*CUR_RATE[currency]).toFixed(2));
+const fmtFare=v=>v===null?'—':fmtMoney(v);
+function convertDHText(root){if(currency==='DH'||!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d\s*DH\b/.test(n.nodeValue)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(\d+(?:[.,]\d+)?)\s*DH\b/g,(m,v)=>fmtMoney(parseFloat(v.replace(',','.'))))})}
+let _curObs=null;
+function watchCurrency(){convertDHText(document.body);
+ if(_curObs||typeof MutationObserver==='undefined')return;
+ _curObs=new MutationObserver(ms=>{if(currency==='DH')return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)convertDHText(n)}))});
+ _curObs.observe(document.body,{childList:true,subtree:true})}
 const place=id=>D.places.find(p=>p.id===id);
 const mode=id=>D.modes.find(m=>m.id===id);
 const pin=p=>`${p.lat},${p.lon}`;
@@ -266,9 +281,9 @@ function appEstimate(a,b){
 function planFare(r,a,b){const t=T[lang],f=r.fareLabel,lab=f&&typeof f==='object'?(f[lang]||f.en):(typeof f==='string'?f:'');
  if(r.id==='walk')return lab||t.free;
  if(r.id==='petit'){const pair=(a&&b)?[a,b]:_planPair,e=pair?petitEstimate(pair[0],pair[1]):null;
-  if(e)return '≈ '+(e.low===e.high?e.low:e.low+'–'+e.high)+' DH';return t.metered}
+  if(e)return fmtRange(e.low,e.high);return t.metered}
  if(r.id==='app'){const pair=(a&&b)?[a,b]:_planPair,e=pair?appEstimate(pair[0],pair[1]):null;
-  if(e)return '≈ '+(e.low===e.high?e.low:e.low+'–'+e.high)+' DH';return t.bandApp}
+  if(e)return fmtRange(e.low,e.high);return t.bandApp}
  if(typeof r.fare==='number')return fmtFare(r.fare);return lab||t.unknown}
 function planWalk(a,b,r){const t=T[lang];
  if(r.id==='walk'){const m=String(r.note||'').match(/([\d.]+)\s*km/);return m?m[1]+' km':t.plan2Door}
@@ -408,9 +423,11 @@ function renderSiteChrome(){
     // sit behind the ⋯ trigger on desktop and in the hamburger menu under 750px, so
     // both carry navm and are hidden from the bar above 750px.
     const items=[['index.html','navHome','home'],['destinations.html','navDestinations','destinations'],['explore.html','navExplore','explore'],['transport.html','navTransport','transport'],['hubs.html','navHubs','hubs'],['wisdom.html','navWisdom','wisdom'],['account.html','navAccount','account'],['saved.html','navSaved','saved']];
-    head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}${(key==='navAccount'||key==='navSaved')?' navm':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><details class="more-menu" id="more-menu"><summary aria-label="${esc(T[lang].more)}" title="${esc(T[lang].more)}">⋯</summary><div class="more-panel"><a class="${page==='account'?'current':''}" href="account.html" data-i="navAccount">${esc(T[lang].navAccount)}</a><a class="${page==='saved'?'current':''}" href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a></div></details><button id="menu-toggle" class="menu-toggle" type="button" aria-label="${esc(T[lang].more)}" aria-expanded="false">☰</button></div></div></header>`;
+    head.innerHTML=`<header class="site-header"><div class="container nav-container"><a href="index.html" class="brand" aria-label="Movocco home"><img class="brand-logo" src="assets/logo-dark.png" alt="Movocco — Travel, Plan, Explore Morocco"></a><nav class="nav-links" id="main-nav" aria-label="Main navigation">${items.map(([url,key,id])=>`<a class="${page===id?'current':''}${(key==='navAccount'||key==='navSaved')?' navm':''}" href="${url}" data-i="${key}">${esc(T[lang][key])}</a>`).join('')}</nav><div class="nav-actions"><button id="currency" class="signin" type="button" aria-label="Currency" title="DH / € / $">${CUR_SYM[currency]}</button><button id="lang" class="signin" type="button" aria-label="${esc(T[lang].langlabel)}">${lang==='en'?'FR':'EN'}</button><details class="more-menu" id="more-menu"><summary aria-label="${esc(T[lang].more)}" title="${esc(T[lang].more)}">⋯</summary><div class="more-panel"><a class="${page==='account'?'current':''}" href="account.html" data-i="navAccount">${esc(T[lang].navAccount)}</a><a class="${page==='saved'?'current':''}" href="saved.html" data-i="navSaved">${esc(T[lang].navSaved)}</a></div></details><button id="menu-toggle" class="menu-toggle" type="button" aria-label="${esc(T[lang].more)}" aria-expanded="false">☰</button></div></div></header>`;
     const lb=$('lang');
     if(lb) lb.onclick=()=>{lang=lang==='en'?'fr':'en';try{localStorage.setItem('movocco-lang',lang)}catch(e){}render()};
+    const cb=$('currency');
+    if(cb) cb.onclick=()=>{currency=currency==='DH'?'EUR':currency==='EUR'?'USD':'DH';try{localStorage.setItem('movocco-currency',currency)}catch(e){}render();if(typeof planSearch==='function')planSearch();watchCurrency()};
     const mt=$('menu-toggle'), nav=$('main-nav');
     if(mt&&nav) mt.onclick=()=>{const open=nav.classList.toggle('open');mt.setAttribute('aria-expanded',String(open))};
   }
@@ -635,7 +652,7 @@ function renderRoads(){
   const hub=hubsWithCoords().map(h=>({...h,km:kmBetween(a,h)})).sort((x,y)=>x.km-y.km)[0];
   const snap=hub?(hub.km<0.05?T[lang].rsSnapHere.replace('{place}',a[lang])
       :T[lang].rsSnap.replace('{hub}',hub.label).replace('{km}',hub.km.toFixed(1))):'';
-  const price=r=>r.fare===null?(r.priceText||T[lang].unknown):(r.fare===0?T[lang].free:r.fare+' DH');
+  const price=r=>r.fare===null?(r.priceText||T[lang].unknown):(r.fare===0?T[lang].free:fmtMoney(r.fare));
   scene.innerHTML=`<div class="road-stage" id="road-stage">
 <div class="rs-origin"><span class="rs-dot" id="rs-hub-dot" aria-hidden="true"></span><span class="rs-ring" aria-hidden="true"></span><b>${esc(a[lang])}</b><small>${esc(snap)}</small></div>
 <ul class="rs-roads">${rows.map((r,i)=>`<li class="rs-road" style="--i:${i}"><span class="rs-link" aria-hidden="true"></span><a class="rs-card" href="destinations.html?from=${encodeURIComponent(a.id)}&to=${encodeURIComponent(b.id)}"><span class="rs-icon" aria-hidden="true">${r.icon}</span><span class="rs-body"><span class="rs-name">${esc(r.name)}</span><strong class="rs-price">${esc(price(r))}</strong></span></a></li>`).join('')}</ul>
@@ -977,7 +994,7 @@ function renderHubs(){
     catch(e){show(esc(HB_UI[lang].needAccount)+' <a href="account.html">'+esc(HB_UI[lang].account)+'</a>')}}}
 }
 
-function render(){renderChrome();wireSteps();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();renderExplore();renderExploreDetail();renderWisdom();}
+function render(){renderChrome();wireSteps();renderSiteChrome();renderHome();renderRoads();renderNearestHub();renderContact();renderPlanForm();renderHubs();initHubsMap();renderDemoDestinations();renderDemoDestination();renderDemoTransport();renderTrips();renderModes();renderPrices();renderPhrases();renderStations();renderDestinations();renderDestination();renderSaved();renderExplore();renderExploreDetail();renderWisdom();watchCurrency();}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // On the plan page the options render in place, so the pair controls must not call the
