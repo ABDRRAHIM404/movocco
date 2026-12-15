@@ -1473,3 +1473,13 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan-guide-row span{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:#081d3b;color:#fff;font-size:.8rem;font-weight:850}
 @media(max-width:900px){.journey{grid-template-columns:180px 1fr}.journey-side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;flex-direction:row;align-items:center;text-align:left}.journey-fare{margin-right:auto}.plan2-mapbox{position:static}.plan2-mapbox #map{height:380px}}
 @media(max-width:640px){.plan-toolbar{align-items:stretch}.plan-controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.plan-control select{min-width:0;width:100%}.journey{grid-template-columns:1fr;gap:16px;padding:18px}.journey-side{flex-wrap:wrap}.journey-open{flex:1}.plan-summary-route{font-size:1.05rem}.plan2-mapbox #map{height:320px}}
+
+/* Homepage transport cards on mobile (h111): desktop span-3/span-4 grid columns leaked into the <=480px 1-column rule, creating a narrow implicit column (vertical one-letter text, tall empty cards). Force a clean 2-column grid, readable labels, shorter photos. */
+@media(max-width:640px){
+ body[data-page="home"] .every-way .transport-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body[data-page="home"] .every-way .transport-strip a{grid-column:auto;min-width:0;padding:0 0 12px}
+ body[data-page="home"] .every-way .transport-strip a:nth-child(7){grid-column:span 2}
+ body[data-page="home"] .every-way .transport-strip img{height:112px}
+ body[data-page="home"] .every-way .transport-strip a:nth-child(7) img{height:132px}
+ body[data-page="home"] .every-way .transport-strip a span{padding:10px 8px 0;font-size:.88rem;line-height:1.3;overflow-wrap:normal;word-break:normal}
+}
