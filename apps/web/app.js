@@ -36,6 +36,16 @@ function leafletMap(el,opts){
 function pinMarker(map,el,lat,lon){
   return L.marker([lat,lon],{icon:L.divIcon({className:'mv-divicon',html:el,iconSize:null,iconAnchor:[0,0]}),
     keyboard:false,riseOnHover:true}).addTo(map)}
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.pin-gmap'))ev.stopPropagation()},true);
+function gmapWalk(lat,lon){return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=walking`}
+function pinTip(name,lat,lon){
+  const b=document.createElement('b');b.className='pin-tip';
+  const s=document.createElement('span');s.textContent=name;b.appendChild(s);
+  const a=document.createElement('a');a.className='pin-gmap';a.href=gmapWalk(lat,lon);
+  a.target='_blank';a.rel='noopener';
+  a.textContent=lang==='fr'?'Y aller à pied · Google Maps ↗':'Walk there · Google Maps ↗';
+  a.addEventListener('click',ev=>ev.stopPropagation());
+  b.appendChild(a);return b}
 const PIN_COLORS={bus:'#0b6ea8',amalway:'#f2762e',petit:'#d99a00',grand:'#7c4dff',intercity:'#0e9f6e',airport:'#d64570',railway:'#5b6b80',dest:'#f2762e'};
 const PIN_LABELS={en:{bus:'City bus',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Intercity bus',airport:'Airport bus',railway:'Railway',dest:'Destination'},fr:{bus:'Bus de ville',amalway:'Amalway',petit:'Petit taxi',grand:'Grand taxi',intercity:'Bus entre villes',airport:"Bus de l'aéroport",railway:'Train',dest:'Destination'}};
 function placeTransport(p){return p.id==='airport'?'airport':p.amalway?'amalway':'bus'}
@@ -107,7 +117,7 @@ function stillMapHtml(pins,el,opt){
   const marks=pins.map((p,i)=>{
     const q=stillPos(win,p);
     const anchor=q.out?'':(q.x<20?' anchor-left':q.x>80?' anchor-right':'');
-    return `<button type="button" class="smpin${p.cls?' '+p.cls:''}${q.out?' out':''}${anchor}" style="left:${q.x.toFixed(2)}%;top:${q.y.toFixed(2)}%;--a:${q.deg.toFixed(0)}deg;--dy:${dyOf[i]}px"${p.id?` data-hub="${esc(p.id)}"`:''}><i aria-hidden="true"></i><b>${q.out?esc(p.num||''):esc(p.label)}</b></button>`}).join('');
+    return `<button type="button" class="smpin${p.cls?' '+p.cls:''}${q.out?' out':''}${anchor}" style="left:${q.x.toFixed(2)}%;top:${q.y.toFixed(2)}%;--a:${q.deg.toFixed(0)}deg;--dy:${dyOf[i]}px"${p.id?` data-hub="${esc(p.id)}"`:''}><i aria-hidden="true"></i><b class="pin-tip"><span>${q.out?esc(p.num||''):esc(p.label)}</span>${q.out?'':`<a class="pin-gmap" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking" target="_blank" rel="noopener">${lang==='fr'?'Y aller à pied · Google Maps ↗':'Walk there · Google Maps ↗'}</a>`}</b></button>`}).join('');
   // The attribution sits under the panel, never on it, so no marker can hide it or sit under it.
   return `<div class="stillwrap"><div class="stillmap" role="img" aria-label="${esc(opt.aria||T[lang].maplabel)}">
 <img class="stillmap-img" src="${STILL_MAP.src}" alt="" width="${STILL_MAP.w}" height="${STILL_MAP.h}" decoding="async" style="width:${(STILL_MAP.w/win.w*100).toFixed(2)}%;height:${(STILL_MAP.h/win.h*100).toFixed(2)}%;left:${(-win.x/win.w*100).toFixed(2)}%;top:${(-win.y/win.h*100).toFixed(2)}%">
@@ -135,6 +145,8 @@ function drawMap(a,b){
     const pop=document.createElement('div');pop.className='stoppop';
     const strong=document.createElement('strong');strong.textContent=p.stop;pop.appendChild(strong);
     const near=document.createElement('span');near.textContent=`${p[lang]} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}`;pop.appendChild(near);
+    const ga=document.createElement('a');ga.className='pin-gmap';ga.href=gmapWalk(p.lat,p.lon);ga.target='_blank';ga.rel='noopener';
+    ga.textContent=lang==='fr'?'Y aller à pied · Google Maps ↗':'Walk there · Google Maps ↗';pop.appendChild(ga);
     _stopPins.push(pinMarker(_map,dot,p.lat,p.lon).bindPopup(pop,{offset:[0,-8],closeButton:false}));
   }
   _markers.forEach(m=>m.remove());_markers=[];
@@ -643,7 +655,7 @@ let _hubsMap=null,_hubMarkers=[];
 function hubPinEl(p){
   const b=document.createElement('button');b.type='button';b.className='hubpin t-'+(p.cat||'bus');b.dataset.hub=p.id;b.setAttribute('aria-label',p.label);
   const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-  const s2=document.createElement('b');s2.textContent=(p.icon?p.icon+' ':'')+p.label;b.append(i,s2);return b}
+  b.append(i,pinTip((p.icon?p.icon+' ':'')+p.label,p.lat,p.lon));return b}
 function initHubsMap(){
   const el=$('hubs-map');if(!el)return;
   const pts=hubsWithCoords();if(!pts.length)return;mapLegend('hubs-map',pts.map(p=>p.cat));
@@ -808,9 +820,6 @@ function openMapPicker(which){
     const dist=bd<1?Math.round(bd*1000)+' m':bd.toFixed(1)+' km';
     const far=bd>3?T[lang].pickFar.replace('{km}',bd<10?bd.toFixed(1):Math.round(bd))+' ':'';
     out.textContent=far+T[lang].pickNearest+': '+best[lang]+' · '+dist+' '+T[lang].pickWalk+' · '+T[lang].pickAbout.replace('{m}',mins);
-    let gl2=document.getElementById('pickmap-glink');
-    if(!gl2){gl2=document.createElement('p');gl2.id='pickmap-glink';out.insertAdjacentElement('afterend',gl2)}
-    gl2.innerHTML=`<a class="mapcard-link" href="https://www.google.com/maps/search/?api=1&query=${best.lat},${best.lon}" target="_blank" rel="noopener">${lang==='fr'?'Voir cet arrêt sur Google Maps ↗':'See this stop on Google Maps ↗'}</a>`;
     ok.disabled=false;
   };
   if(leafletOK()){
@@ -834,7 +843,7 @@ function openMapPicker(which){
     for(const p of D.places){
       const b=document.createElement('button');b.type='button';b.className='hubpin pickpin t-'+placeTransport(p);b.setAttribute('aria-label',short(p));
       const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-      const s2=document.createElement('b');s2.textContent=short(p);b.append(i,s2);
+      b.append(i,pinTip(short(p),p.lat,p.lon));
       b.addEventListener('click',ev=>{ev.stopPropagation();choose(p,{lat:p.lat,lon:p.lon})});
       _pickPins.push(pinMarker(_pickMap,b,p.lat,p.lon));
     }
@@ -973,7 +982,7 @@ function exPinEl(p){
   const b=document.createElement(p.href?'a':'span');b.className='hubpin ex-pin t-'+(p.cat||'dest');if(p.href)b.href=p.href;
   b.setAttribute('aria-label',p.label);
   const i=document.createElement('i');i.setAttribute('aria-hidden','true');
-  const s2=document.createElement('b');s2.textContent=p.label;b.append(i,s2);return b}
+  b.append(i,pinTip(p.label,p.lat,p.lon));return b}
 function exMap(elId,pts,zoom){const el=$(elId);if(!el)return;
   const existing=elId==='ex-map'?_exMap:_exdMap;
   if(existing&&leafletOK()){

@@ -1403,10 +1403,15 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 /* Map dots: name only on hover/tap/focus, dot colour = transport type. */
 .hubpin,.smpin{background:none;border:0;box-shadow:none;padding:0;gap:0}
 .hubpin i,.smpin i{width:14px;height:14px;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(8,28,51,.45)}
-.hubpin b,.smpin b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#fff;border:1px solid #d7e0ea;border-radius:999px;padding:5px 10px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:5}
+".hubpin b,.smpin b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#fff;border:1px solid #d7e0ea;border-radius:14px;padding:6px 10px;font-size:.73rem;font-weight:800;color:#0b2b52;box-shadow:0 4px 14px rgba(12,40,80,.18);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:5}
+.pin-tip{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.pin-tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.pin-gmap{display:inline-block;background:#f2762e;color:#fff;text-decoration:none;font-size:.68rem;font-weight:800;line-height:1.2;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pin-gmap:hover,.pin-gmap:focus-visible{background:#d95d1e;outline:none}
+.stoppop .pin-gmap{align-self:flex-start;margin-top:4px}
 .hubpin{position:relative}
 .hubpin:hover b,.hubpin:focus-visible b,.hubpin:active b,.hubpin.is-current b,
-.smpin:hover b,.smpin:focus-visible b,.smpin:active b,.smpin.is-current b{opacity:1;transform:translate(-50%,0)}
+.smpin:hover b,.smpin:focus-visible b,.smpin:active b,.smpin.is-current b{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .hubpin.t-bus i,.smpin.t-bus i{background:#0b6ea8;box-shadow:0 0 0 3px rgba(11,110,168,.25)}
 .hubpin.t-amalway i,.hubpin.t-dest i{background:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.25)}
 .hubpin.t-petit i{background:#d99a00;box-shadow:0 0 0 3px rgba(217,154,0,.25)}
