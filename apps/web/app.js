@@ -559,6 +559,9 @@ function renderDemoTransport(){
   const em=$('tg-empty'); if(em)em.hidden=list.length>0;
   const cnt=$('tg-count'); if(cnt)cnt.textContent=list.length+' '+u.guides;
   const und=$('tg-understand'); if(und)und.innerHTML=TG_UNDER.map((x,i)=>`<details class="tg-faq"${i===0?' open':''}><summary>${esc(x[lang][0])}</summary><p>${esc(x[lang][1])}</p></details>`).join('');
+  if(und){const faqs=[...und.querySelectorAll('.tg-faq')];const openFaq=d=>faqs.forEach(x=>{x.open=x===d});
+    faqs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)faqs.forEach(x=>{if(x!==d)x.open=false})}));
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches)faqs.forEach(d=>{d.onmouseenter=()=>openFaq(d);d.onfocusin=()=>openFaq(d)});}
   const cards=(id,arr)=>{const n=$(id);if(n)n.innerHTML=arr.map((x,i)=>`<article class="tg-mini"><small>0${i+1}</small><h3>${esc(x[lang][0])}</h3><p>${esc(x[lang][1])}</p>${x.href?`<a href="${x.href}">${esc(u.plan)}</a>`:''}</article>`).join('')};
   cards('tg-local',TG_LOCAL);cards('tg-tips',TG_TIPS);
   const cmp=$('tg-compare');

@@ -1620,6 +1620,12 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .tg-faq summary::after{content:"+";color:#f2762e;font-size:1.4rem;line-height:1}
 .tg-faq[open] summary::after{content:"−"}
 .tg-faq p{margin:0 0 18px;line-height:1.65;color:#dbe7f5}
+.tg-faq{transition:background .2s ease,border-color .2s ease}
+@media(hover:hover) and (pointer:fine){.tg-faq:hover{background:#ffffff1c;border-color:rgba(242,118,46,.55)}}
+.tg-faq[open]{background:#ffffff16;border-color:rgba(242,118,46,.4)}
+.tg-faq[open] p{animation:tgFaqIn .25s ease}
+@keyframes tgFaqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tg-faq[open] p{animation:none}.tg-faq{transition:none}}
 [data-page="transport"] .tg-sub{margin:36px 0 16px;font-size:1.35rem}
 [data-page="transport"] .tg-phrases{grid-template-columns:repeat(3,minmax(0,1fr))}
 [data-page="transport"] .tg-tablewrap{border:1px solid #e3eaf3;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(12,40,80,.06)}
