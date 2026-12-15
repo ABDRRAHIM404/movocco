@@ -97,6 +97,60 @@ if(extra){
 const clear=$('clear-device');
 if(clear)clear.addEventListener('click',()=>{['movocco.saved','movocco.savedGuides','movocco.savedWisdom','movocco-lang','movocco-currency','movocco-sort-v2'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  const m=$('clear-msg');m.textContent='Saved items on this device were removed.';m.className='sup-msg ok';m.hidden=false});
+// Dashboard: logged-in only. Profile/settings, saved, contributions, notifications.
+const dash=$('dash-root');
+if(dash)(async()=>{
+ const fr=lang()==='fr';
+ const L=fr?{hi:'Bonjour',saved:'Enregistrés',journeys:'Trajets enregistrés',guides:'Guides enregistrés',phrases:'Phrases en darija',none:'Rien pour le moment.',remove:'Retirer',open:'Ouvrir',settings:'Réglages du compte',name:'Nom affiché',save:'Enregistrer',savedOk:'Enregistré.',signout:'Se déconnecter',contrib:'Mes envois',notif:'Notifications',viewAll:'Tout voir',plan:'Planifier un trajet',signin:'Connectez-vous d’abord',signinB:'Le tableau de bord est pour votre compte.',goSignin:'Se connecter',del:'Supprimer mes données',forgot:'Changer le mot de passe',err:'Impossible de charger. Vérifiez votre connexion.'}
+ :{hi:'Hello',saved:'Saved items',journeys:'Saved journeys',guides:'Saved guides',phrases:'Saved Darija phrases',none:'Nothing saved yet.',remove:'Remove',open:'Open',settings:'Account settings',name:'Display name',save:'Save',savedOk:'Saved.',signout:'Sign out',contrib:'My contributions',notif:'Notifications',viewAll:'View all',plan:'Plan a trip',signin:'Sign in first',signinB:'The dashboard belongs to your account.',goSignin:'Sign in',del:'Data deletion',forgot:'Change password',err:'Could not load. Check your connection.'};
+ try{
+  const me=await api('/api/auth/me');
+  if(!me.user){dash.innerHTML=`<div class="sup-empty"><h2>${L.signin}</h2><p>${L.signinB}</p><a class="primary-btn" href="account.html">${L.goSignin} →</a></div>`;return}
+  const user=me.user; window.__movUser=user;
+  const D=window.MOVOCCO||{places:[],modes:[]};
+  const pname=id=>{const p=D.places.find(x=>x.id===id);return p?(p[lang()]||p.en):id};
+  const mname=id=>{const m=D.modes.find(x=>x.id===id);return m?(m[lang()]||m.en):id};
+  const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+  const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const [c,r]=await Promise.all([api('/api/contributions').catch(()=>({items:[]})),api('/api/reports').catch(()=>({items:[]}))]);
+  const mine=[...(c.items||[]).map(x=>({kind:x.kind,msg:(x.payload&&x.payload.message)||'',status:x.status,at:x.created_at})),
+              ...(r.items||[]).map(x=>({kind:'report',msg:x.reason||'',status:x.status,at:x.created_at}))]
+   .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const itemList=items=>items.length?items.slice(0,5).map(x=>`<div class="dash-item"><span><b>${esc(x.kind)} · ${esc(x.status||'pending')}</b><p>${esc(x.msg)}</p></span><span class="sup-tag">${esc(x.status||'pending')}</span></div>`).join(''):`<p>${L.none}</p>`;
+  function savedHTML(){
+   const j=read('movocco.saved'),g=read('movocco.savedGuides'),w=read('movocco.savedWisdom');
+   const row=(title,sub,href,attr)=>`<div class="dash-item"><span><b>${esc(title)}</b><p>${esc(sub)}</p></span><span class="dash-actions" style="margin:0"><a class="sup-link" href="${href}">${L.open} →</a><button class="dash-rm" type="button" ${attr}>${L.remove}</button></span></div>`;
+   return `<h2>${L.saved}</h2>
+   <h3>${L.journeys} (${j.length})</h3><div class="dash-list">${j.length?j.map((s,i)=>row(pname(s.from)+' → '+pname(s.to),mname(s.mode),`destinations.html?from=${encodeURIComponent(s.from)}&to=${encodeURIComponent(s.to)}`,`data-rm-j="${i}"`)).join(''):`<p>${L.none}</p>`}</div>
+   <h3>${L.guides} (${g.length})</h3><div class="dash-list">${g.length?g.map((s,i)=>row(s,'','transport.html',`data-rm-g="${i}"`)).join(''):`<p>${L.none}</p>`}</div>
+   <h3>${L.phrases} (${w.length})</h3><div class="dash-list">${w.length?w.map((s,i)=>row(s,'','wisdom.html',`data-rm-w="${i}"`)).join(''):`<p>${L.none}</p>`}</div>
+   <div class="dash-actions"><a class="primary-btn" href="destinations.html">${L.plan} →</a><a class="secondary-btn" href="saved.html">${L.viewAll}</a></div>`;
+  }
+  const initials=String(user.displayName||user.email||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  dash.innerHTML=`<div class="dash-grid">
+   <article class="sup-card dash-wide"><div class="dash-head"><div class="dash-avatar" aria-hidden="true">${esc(initials)}</div><span><h2>${L.hi}, ${esc(user.displayName||user.email||'')}</h2><p>${esc(user.email||'')}</p></span></div></article>
+   <article class="sup-card" id="dash-saved">${savedHTML()}</article>
+   <article class="sup-card"><h2>${L.settings}</h2>
+    <form id="dash-profile" novalidate><label class="sup-label">${L.name}<input class="sup-field" id="dash-name" maxlength="60" value="${esc(user.displayName||'')}" autocomplete="nickname"></label>
+    <p class="sup-msg" id="dash-msg" role="alert" hidden></p>
+    <div class="dash-actions"><button class="primary-btn" type="submit">${L.save}</button></div></form>
+    <div class="dash-actions"><a class="sup-link" href="forgot-password.html">${L.forgot} →</a><a class="sup-link" href="data-deletion.html">${L.del} →</a></div>
+    <div class="dash-actions"><button class="dash-rm" id="dash-out" type="button">${L.signout}</button></div></article>
+   <article class="sup-card"><h2>${L.contrib}</h2><div class="dash-list">${itemList(mine)}</div><div class="dash-actions"><a class="sup-link" href="contributions.html">${L.viewAll} →</a></div></article>
+   <article class="sup-card"><h2>${L.notif}</h2><div class="dash-list">${itemList(mine)}</div><div class="dash-actions"><a class="sup-link" href="notifications.html">${L.viewAll} →</a></div></article>
+  </div>`;
+  const bindSaved=()=>{dash.querySelectorAll('[data-rm-j],[data-rm-g],[data-rm-w]').forEach(b=>b.onclick=()=>{
+    const map={'data-rm-j':'movocco.saved','data-rm-g':'movocco.savedGuides','data-rm-w':'movocco.savedWisdom'};
+    for(const a in map)if(b.hasAttribute(a)){const l=read(map[a]);l.splice(+b.getAttribute(a),1);write(map[a],l)}
+    $('dash-saved').innerHTML=savedHTML();bindSaved();});};
+  bindSaved();
+  $('dash-profile').addEventListener('submit',async ev=>{ev.preventDefault();
+   const m=$('dash-msg');try{const d=await api('/api/auth/profile',{displayName:$('dash-name').value.trim()});
+    window.__movUser=d.user;m.textContent=L.savedOk;m.className='sup-msg ok';m.hidden=false;}
+   catch(e){m.textContent=L.err;m.className='sup-msg';m.hidden=false}});
+  $('dash-out').onclick=async()=>{await api('/api/auth/signout',{}).catch(()=>{});window.__movUser=null;location.href='index.html'};
+ }catch(e){if(e.status===503||e.status===401){dash.innerHTML=`<div class="sup-empty"><h2>${L.signin}</h2><p>${L.signinB}</p><a class="primary-btn" href="account.html">${L.goSignin} →</a></div>`;return}dash.innerHTML=`<div class="sup-empty"><h2>${L.err}</h2><button class="primary-btn" type="button" onclick="location.reload()">↻</button></div>`}
+})();
 // Offline banner
 function offline(){let b=$('sup-offline');
  if(!navigator.onLine&&!b){b=document.createElement('div');b.id='sup-offline';b.className='sup-offline';b.setAttribute('role','alert');
