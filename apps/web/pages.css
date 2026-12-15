@@ -1556,3 +1556,17 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .nav-links .nav-underline.show{opacity:1}
 .nav-links.has-underline a.current:after{display:none}
 @media(max-width:750px){.nav-links .nav-underline{height:3px}}
+
+/* Dropdowns — Plan Sort/Transport + Explore Area/Sort, one professional style (h138) */
+.plan-control{min-height:54px;padding:0 14px 0 16px;gap:10px;background:#fff;border:1.5px solid #d7e0ec;border-radius:14px;box-shadow:0 3px 14px rgba(8,29,59,.06);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.plan-control:hover{border-color:#f2b28c;box-shadow:0 8px 22px rgba(8,29,59,.10);transform:translateY(-1px)}
+.plan-control:focus-within{border-color:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.18);transform:none}
+.plan-control>span{color:#7a8799;padding-right:10px;border-right:1px solid #e7edf4}
+.plan-control select,.ex-field select{appearance:none;-webkit-appearance:none;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23e8640f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:30px;font-weight:800;color:#081d3b;cursor:pointer}
+.plan-control select{min-height:50px;font-size:.95rem}
+.plan-control select option,.ex-field select option{color:#081d3b;background:#fff;font-weight:600}
+.ex-field{border:1.5px solid #d7e0ec;border-radius:14px;background:#f8fafc;box-shadow:0 3px 14px rgba(8,29,59,.05);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.ex-field:hover{border-color:#f2b28c;background:#fff}
+.ex-field:focus-within{border-color:#f2762e;box-shadow:0 0 0 3px rgba(242,118,46,.18);background:#fff}
+.ex-field select{min-height:26px;font-size:.98rem}
+@media(max-width:640px){.plan-control{min-height:52px;padding:0 10px 0 12px;gap:7px}.plan-control>span{padding-right:7px;font-size:.62rem}.plan-control select{font-size:.9rem;padding-right:26px}}
