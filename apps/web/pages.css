@@ -1855,3 +1855,9 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 [data-page="wisdom"] .lw-rail .lw-actions button,[data-page="wisdom"] .lw-rail .lw-save{width:100%;margin:0;text-align:center;justify-content:center}
 [data-page="wisdom"] .lw-card .lw-save{align-self:flex-end}
 @media(max-width:420px){[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{padding-right:126px}[data-page="wisdom"] .lw-rail{right:12px;width:98px}}
+
+/* Local Wisdom rail buttons stay fully inside the card */
+[data-page="wisdom"] .lw-phrase,[data-page="wisdom"] .lw-journey-phrase{min-height:148px;box-sizing:border-box}
+[data-page="wisdom"] .lw-rail{right:14px;width:104px;gap:6px;box-sizing:border-box}
+[data-page="wisdom"] .lw-rail .lw-listen,[data-page="wisdom"] .lw-rail .lw-actions button,[data-page="wisdom"] .lw-rail .lw-save{box-sizing:border-box;width:100%;max-width:100%;min-height:34px;padding:6px 10px;font-size:.82rem;line-height:1.15}
+@media(max-width:420px){[data-page="wisdom"] .lw-rail{right:10px;width:92px}}
