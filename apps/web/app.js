@@ -332,7 +332,7 @@ function renderWays(a,b,rows,note,target){
      <div class="journey-leg"><span class="journey-dot end" aria-hidden="true"></span><div><strong>${esc(off)}</strong><small>${esc(b[lang])}</small></div></div>
      ${r.note?`<p class="journey-note">${esc(r.note)}</p>`:''}
    </div>
-   <div class="journey-side"><strong class="journey-fare">${esc(fare)}</strong>${key==='petit'?`<small class="journey-fare-note">${esc(petitEstNote(a,b))}</small>`:key==='app'?`<small class="journey-fare-note">${esc(appEstNote(a,b))}</small>`:``}<button type="button" class="journey-open" data-open="${esc(key)}">${esc(t.plan2Details)}</button><div class="journey-actions"><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(key)}">${esc(t.saveBtn)}</button><a href="${gmap(a,b,key)}" target="_blank" rel="noopener">${esc(t.wayDirs)}</a></div></div>
+   <div class="journey-side"><strong class="journey-fare">${esc(fare)}</strong>${key==='app'?`<small class="journey-fare-note">${esc(appEstNote(a,b))}</small>`:``}<button type="button" class="journey-open" data-open="${esc(key)}">${esc(t.plan2Details)}</button><div class="journey-actions"><button class="save-btn" type="button" data-from="${esc(a.id)}" data-to="${esc(b.id)}" data-mode="${esc(key)}">${esc(t.saveBtn)}</button><a href="${gmap(a,b,key)}" target="_blank" rel="noopener">${esc(t.wayDirs)}</a></div></div>
    </article>`}).join('');
   el.innerHTML=(note?`<p class="src plan-note">${esc(note)}</p>`:'')+(shown.length?`<div class="journeys">${cards}</div>`:`<p class="empty-state">${esc(t.plan2NoFilter)}</p>`);
   wireSaveButtons();
