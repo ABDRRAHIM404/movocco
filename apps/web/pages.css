@@ -1699,3 +1699,8 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .phrase-listen{margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:#f28500;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem;cursor:pointer;min-height:40px}
 .phrase-listen:hover{background:#ff9a2e}
 .phrase-listen:focus-visible{outline:3px solid #ffd9bd;outline-offset:2px}
+
+/* Listen button on the right of the Useful words card (h148). */
+[data-page="transport"] .tg-phrases .phrase-card{padding-right:128px}
+[data-page="transport"] .tg-phrases .phrase-listen{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
+@media(max-width:420px){[data-page="transport"] .tg-phrases .phrase-card{padding-right:112px}[data-page="transport"] .tg-phrases .phrase-listen{right:12px;padding:8px 12px}}
