@@ -1436,10 +1436,10 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan-summary-route span{color:#c24e00;font-weight:800}
 .plan-summary-meta{display:flex;align-items:center;gap:14px;margin-top:4px;color:#43566e;font-size:.9rem}
 .plan-modify{background:none;border:0;padding:4px 0;font:inherit;font-weight:800;color:#c24e00;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.plan-controls{display:flex;gap:12px;flex-wrap:wrap}
-.plan-control{display:flex;flex-direction:column;gap:5px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--muted)}
-.plan-control select{min-height:46px;min-width:190px;border:1.5px solid var(--line);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23081d3b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding:10px 38px 10px 14px;font:inherit;font-size:.95rem;font-weight:700;color:#081d3b;appearance:none;cursor:pointer}
-.plan-control select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,118,28,.16)}
+.plan-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.plan-control{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(8,29,59,.05);cursor:pointer;transition:border-color .18s,box-shadow .18s}.plan-control:hover{border-color:#b9c6d8}.plan-control:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,118,28,.16)}.plan-control>span{font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:850;color:var(--muted);white-space:nowrap}
+.plan-control select{min-height:44px;min-width:132px;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c24e00' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center;padding:10px 22px 10px 0;font:inherit;font-size:.95rem;font-weight:750;letter-spacing:0;text-transform:none;color:#081d3b;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.plan-control select:focus{outline:0}
 .plan-note{margin:0 0 14px}
 .journeys{display:flex;flex-direction:column;gap:12px}
 .journey{display:grid;grid-template-columns:210px 1fr 190px;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:none;transition:border-color .2s,box-shadow .2s}
@@ -1472,7 +1472,7 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 .plan-guide-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #eef1f6;color:#12314f;line-height:1.45}
 .plan-guide-row span{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:#081d3b;color:#fff;font-size:.8rem;font-weight:850}
 @media(max-width:900px){.journey{grid-template-columns:180px 1fr}.journey-side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;flex-direction:row;align-items:center;text-align:left}.journey-fare{margin-right:auto}.plan2-mapbox{position:static}.plan2-mapbox #map{height:380px}}
-@media(max-width:640px){.plan-toolbar{align-items:stretch}.plan-controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.plan-control select{min-width:0;width:100%}.journey{grid-template-columns:1fr;gap:16px;padding:18px}.journey-side{flex-wrap:wrap}.journey-open{flex:1}.plan-summary-route{font-size:1.05rem}.plan2-mapbox #map{height:320px}}
+@media(max-width:640px){.plan-toolbar{align-items:stretch}.plan-controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.plan-control{min-width:0;padding:0 10px;gap:6px}.plan-control select{min-width:0;width:100%}.journey{grid-template-columns:1fr;gap:16px;padding:18px}.journey-side{flex-wrap:wrap}.journey-open{flex:1}.plan-summary-route{font-size:1.05rem}.plan2-mapbox #map{height:320px}}
 
 /* Homepage transport cards on mobile (h111): desktop span-3/span-4 grid columns leaked into the <=480px 1-column rule, creating a narrow implicit column (vertical one-letter text, tall empty cards). Force a clean 2-column grid, readable labels, shorter photos. */
 @media(max-width:640px){
