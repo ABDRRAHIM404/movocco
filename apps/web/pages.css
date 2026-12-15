@@ -1667,3 +1667,10 @@ body:not([data-page="home"]){padding-top:0}body[data-page="account"] .page-main,
 @media(prefers-reduced-motion:reduce){.tg-flip-inner{transition:none}}
 
 [data-page="transport"] .tg-flip .tg-actions{margin-top:0}
+
+/* Useful words contrast (h143): readable text on the dark transport band. */
+[data-page="transport"] .tg-phrases .result-card{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);padding:18px;color:#fff;box-shadow:none}
+[data-page="transport"] .tg-phrases .result-card:hover{transform:none;background:rgba(255,255,255,.18);border-color:rgba(255,179,126,.75)}
+[data-page="transport"] .tg-phrases h3{margin:0 0 8px;color:#fff;font-size:1.05rem;line-height:1.35}
+[data-page="transport"] .tg-phrases .subtitle{display:block;color:#e8f1fb;font-size:.95rem;line-height:1.55}
+[data-page="transport"] .tg-phrases .subtitle[lang="ar"]{color:#ffd9bd;font-size:1rem;margin-bottom:2px}
