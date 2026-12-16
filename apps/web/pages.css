@@ -45,7 +45,7 @@
 
 /* Home hero: demo.css points it at assets/agadir-hero.jpg; the same picture is
    served as WebP at 1280 wide from here (demo.css stays byte-identical). */
-.hero{background-image:url('assets/explore-hero.jpg?v=20261215h137')}
+.hero{background-image:url('assets/explore-hero.jpg?v=20261216h163')}
 
 /* Destinations hero: the demo paints essaouira.jpg as a CSS background. The page
    now uses a real <img> so the picture can carry honest alt text in EN and FR,
