@@ -771,7 +771,7 @@ body[data-page="home"] .hero{position:relative}
 body[data-page="home"] .hero-inner{position:relative;z-index:1}
 body[data-page="home"] .phone{padding:10px}
 body[data-page="home"] .phone-video{display:block;width:100%;aspect-ratio:396/704;object-fit:cover;border-radius:36px;background:#081d3b}
-@media(prefers-reduced-motion:reduce){body[data-page="home"] .phone-video{display:none}body[data-page="home"] .phone{background:url("assets/hero-phone.jpg") center/cover;aspect-ratio:396/704}}
+@media(prefers-reduced-motion:reduce){body[data-page="home"] .phone-video{display:none}body[data-page="home"] .phone{background:url("assets/explore-hero.jpg?v=20261216h164") center/cover;aspect-ratio:396/704}}
 
 /* Simple GIF-style hero phone: pure CSS loop, no video (owner 14 Dec 2026) */
 body[data-page="home"] .phone-video{display:none}
