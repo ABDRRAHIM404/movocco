@@ -1,4 +1,4 @@
-const D=window.MOVOCCO;let lang='en';
+let D={places:[],hubs:[],modes:[],routes:{},trips:[],prices:[],phrases:[],amalwayStations:[],sources:{}};window.MOVOCCO=D;let lang='en';
 try{const savedLang=localStorage.getItem('movocco-lang');if(savedLang==='fr'||savedLang==='en')lang=savedLang}catch(e){} // language preference only, never tokens
 
 // Speed: data cache (stale-while-revalidate) + shaped skeletons + nav prefetch.
@@ -162,6 +162,56 @@ function mapFallback(el,a,b,reason){el.classList.add('nogl');
   const msg=reason==='tiles'?T[lang].maperr:T[lang].mapoff;
   el.innerHTML=stillMapHtml([{lat:a.lat,lon:a.lon,label:a[lang],cls:'a'},{lat:b.lat,lon:b.lon,label:b[lang],cls:'b'}],el,{minSpan:260})+`<p class="mapoff">${esc(msg)}</p>`+mapCard(a,b,reason==='tiles');$('glink')?.remove()}
 let _tileFail=false;
+
+let _geomCache={};
+async function lineGeometry(ref){
+  if(_geomCache[ref])return _geomCache[ref];
+  try{const r=await fetch('/api/lines/geometry?ref='+encodeURIComponent(ref));
+    if(!r.ok)return[];const d=await r.json();_geomCache[ref]=d.features||[];return _geomCache[ref]}
+  catch(e){return[]}
+}
+function geomLatLngs(g){if(!g)return[];
+  const lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
+  return lines.map(l=>l.map(c=>[c[1],c[0]]))}
+let _lineLayers=[];
+let _allGeomDrawn=false;
+async function drawAllLineGeometry(map){
+  if(_allGeomDrawn)return;_allGeomDrawn=true;
+  try{const d=await movCachedJSON('/api/lines/geometry',3600000);
+    for(const f of (d.features||[]))for(const ll of geomLatLngs(f.geometry))
+      L.polyline(ll,{color:f.properties.ref==='AMALWAY'?'#f2762e':'#0b6ea8',weight:2,opacity:.45}).addTo(map);
+  }catch(e){_allGeomDrawn=false}
+}
+async function drawLineGeometry(map,refs){
+  _lineLayers.forEach(l=>l.remove());_lineLayers=[];
+  const colors=['#0b6ea8','#f2762e','#7c4dff','#0e9f6e','#d64570'];
+  let i=0;
+  for(const ref of refs){
+    const feats=await lineGeometry(ref);
+    for(const f of feats)for(const ll of geomLatLngs(f.geometry)){
+      _lineLayers.push(L.polyline(ll,{color:ref==='AMALWAY'?'#f2762e':colors[i%colors.length],
+        weight:4,opacity:.9,lineCap:'round',lineJoin:'round'}).addTo(map));
+    }
+    for(const f of feats)for(const st of (f.properties.stops||[])){
+      if(st.lat==null)continue;
+      _lineLayers.push(L.circleMarker([st.lat,st.lon],{radius:3,color:'#fff',weight:1,
+        fillColor:ref==='AMALWAY'?'#f2762e':colors[i%colors.length],fillOpacity:1})
+        .bindTooltip((ref==='AMALWAY'?'Amalway':ref)+(st.name?' · '+st.name:''),{direction:'top'}).addTo(map));
+    }
+    i++;
+  }
+}
+function routeLineRefs(a,b){
+  const r=D.routes[[a.id,b.id].sort().join('|')];const refs=new Set();
+  if(r)for(const o of r.options){
+    if(o.mode==='amalway')refs.add('AMALWAY');
+    if(o.mode==='alsa'||o.mode==='airport'){
+      const note=(o.note&&o.note.en)||'';
+      for(const m of note.matchAll(/\bL-?AE\b|\bL(\d+)\b/g))refs.add(m[1]?'L'+m[1]:'L-AE');
+    }
+  }
+  return [...refs].filter(x=>x!=='L-AE');
+}
 function drawMap(a,b){
   const el=$('map'); if(!el) return;
   if(!leafletOK()){mapFallback(el,a,b,true);return}
@@ -190,9 +240,10 @@ function drawMap(a,b){
     const sp=document.createElement('span');sp.textContent=pt[lang];d.appendChild(sp);
     _markers.push(pinMarker(_map,d,pt.lat,pt.lon));
   }
-  if(_routeLine)_routeLine.remove();
-  _routeLine=L.polyline([[a.lat,a.lon],[b.lat,b.lon]],
-    {color:'#F36D3C',weight:4,dashArray:'8 6',lineCap:'round'}).addTo(_map);
+  if(_routeLine)_routeLine.remove();_routeLine=null;
+  // Real road geometry of the line(s) serving this pair, from the database.
+  // No geometry held = no invented line drawn.
+  drawLineGeometry(_map,routeLineRefs(a,b));
   const padX=innerWidth<600?40:120,padY=innerWidth<600?46:70;
   _map.invalidateSize();
   _map.fitBounds(llBounds([a,b]),{paddingTopLeft:[padX,padY],paddingBottomRight:[padX,padY],maxZoom:14,animate:false});
@@ -535,52 +586,10 @@ const TG_UI={
 en:{kicker:'Inform · Understand · Travel with confidence',h1:'Understand how Morocco moves.',intro:'Discover the different ways to travel around Morocco, learn how each transport service works and get practical information before starting your journey.',searchL:'Search',placeL:'Place',filterL:'Filter',guides:'guides',searchPh:'Search a guide: taxi, bus, airport…',allLoc:'All places',airport:'Airport',gare:'Bus station',catK:'01 / Categories',catH:'Every way to move',empty:'No guide matches. Try another word.',undK:'02 / Understanding',undH:'What tourists ask first',phrasesH:'Useful words',locK:'03 / Local guides',locH:'Agadir and around',tipK:'04 / Travel tips',tipH:'Before you ride',cmpK:'05 / Compare',cmpH:'Which one for you?',mapBtn:'See stations on the map →',reportBtn:'Report wrong information',planBtn:'Plan my trip →',all:'All',saved:'Saved ✓',save:'Save guide',overview:'Overview',how:'How it works',where:'Where to find it',pricing:'Pricing',routes:'Routes and coverage',hours:'Operating hours',tips:'Practical tips',rules:'Important rules',unknownHours:'Ask at the station or stop.',use:'Best for',cover:'Coverage',pay:'You pay',avail:'Availability',type:'Transport',plan:'Plan a trip →',stations:'Stations →'},
 fr:{kicker:'Informer · Comprendre · Voyager en confiance',h1:'Comprenez comment le Maroc bouge.',intro:'Découvrez les façons de voyager au Maroc, apprenez comment chaque transport marche, et préparez votre trajet avant de partir.',searchL:'Chercher',placeL:'Lieu',filterL:'Filtrer',guides:'guides',searchPh:'Chercher un guide : taxi, bus, aéroport…',allLoc:'Tous les lieux',airport:'Aéroport',gare:'Gare routière',catK:'01 / Catégories',catH:'Toutes les façons de bouger',empty:'Aucun guide. Essayez un autre mot.',undK:'02 / Comprendre',undH:'Les questions des touristes',phrasesH:'Mots utiles',locK:'03 / Guides locaux',locH:'Agadir et autour',tipK:'04 / Conseils',tipH:'Avant de monter',cmpK:'05 / Comparer',cmpH:'Lequel pour vous ?',mapBtn:'Voir les stations sur la carte →',reportBtn:'Signaler une erreur',planBtn:'Planifier mon trajet →',all:'Tout',saved:'Enregistré ✓',save:'Enregistrer',overview:'En bref',how:'Comment ça marche',where:'Où le trouver',pricing:'Prix',routes:'Lignes et zones',hours:'Horaires',tips:'Conseils pratiques',rules:'Règles importantes',unknownHours:'Demandez à la station ou à l’arrêt.',use:'Idéal pour',cover:'Zone',pay:'Vous payez',avail:'Disponibilité',type:'Transport',plan:'Planifier un trajet →',stations:'Stations →'}};
 // id, category, photo, locations, mode id for fare/checked
-const TG_GUIDES=[
-{id:'bus',cat:'bus',img:'alsa',loc:'agadir taghazout',mode:'alsa',
- en:{t:'City bus — ALSA & Amalway',o:'The city network: ALSA buses on fixed lines, plus the Amalway Trambus on its own track from the Port to El Hajeb (34 stations).',how:'Wait at a named stop, raise your hand, board at the front and pay the driver. On Amalway, use the station platform.',where:'Named stops across Agadir; Amalway stations from Port to El Hajeb, passing Souk El Had.',routes:'Inside Agadir, and lines out to Taghazout (L32/L33) and Crocoparc (L34) — the city fare does not apply outside Agadir.',hours:'Amalway: every 10 min from 06:00. Example ALSA line L26 to Souk El Had: 06:30–21:00, every 30 min. Other lines: check at the stop.',tips:'Say your stop name when you board. Keep small coins ready.',rules:'One ticket per ride. Keep your ticket until you get off.'},
- fr:{t:'Bus de ville — ALSA et Amalway',o:'Le réseau de la ville : les bus ALSA sur des lignes fixes, et le Trambus Amalway sur sa voie, du Port à El Hajeb (34 stations).',how:'Attendez à un arrêt, levez la main, montez devant et payez le chauffeur. Pour Amalway, utilisez le quai de la station.',where:'Des arrêts nommés dans tout Agadir ; les stations Amalway du Port à El Hajeb, par Souk El Had.',routes:'Dans Agadir, et des lignes vers Taghazout (L32/L33) et Crocoparc (L34) — le prix de la ville ne vaut pas hors d’Agadir.',hours:'Amalway : toutes les 10 min dès 06h00. Exemple : la ligne ALSA L26 vers Souk El Had, 06h30–21h00, toutes les 30 min. Autres lignes : demandez à l’arrêt.',tips:'Dites le nom de votre arrêt en montant. Gardez des pièces prêtes.',rules:'Un ticket par trajet. Gardez votre ticket jusqu’à la descente.'}},
-{id:'petit',cat:'taxi',img:'petit',loc:'agadir',mode:'petit',
- en:{t:'Petit taxi',o:'Small orange-red taxis for short trips inside the city, door to door.',how:'Wave one down in the street or take one at a taxi stand. The fare runs on the meter.',where:'Streets and stands across Agadir — near Souk El Had, the Marina and Talborjt.',routes:'Inside the city limits only. For Taghazout or the airport, use a grand taxi, bus or app.',hours:'Day and night; the night meter rate applies roughly 20:00–06:00.',tips:'Ask for the meter before you sit down. Say a landmark plus the district.',rules:'Meter on, or agree the total price before you get in. Small car: little luggage space.'},
- fr:{t:'Petit taxi',o:'Petits taxis orange-rouge pour les trajets courts dans la ville, porte à porte.',how:'Arrêtez-en un dans la rue ou prenez-en un à une station de taxis. Le prix marche au compteur.',where:'Dans les rues et les stations d’Agadir — près de Souk El Had, de la Marina et de Talborjt.',routes:'Dans la ville seulement. Pour Taghazout ou l’aéroport, prenez un grand taxi, un bus ou une app.',hours:'Jour et nuit ; le tarif de nuit vaut environ de 20h00 à 06h00.',tips:'Demandez le compteur avant de monter. Dites un repère et le quartier.',rules:'Compteur allumé, ou fixez le prix total avant de monter. Petite voiture : peu de place pour les bagages.'}},
-{id:'grand',cat:'taxi',img:'grand',loc:'agadir taghazout gare',mode:'grand',
- en:{t:'Grand taxi',o:'Shared cars and vans between towns. Shared = you pay per seat and it leaves when full. Private = you pay for the whole car.',how:'Go to the grand taxi stand, find the car for your town, agree the seat price, then wait until it fills — or hire it private.',where:'Grand taxi stands, including near the bus station (Gare Routière). Ask for your destination by name.',routes:'Between towns: Taghazout, Inezgane, Aït Melloul and further in Souss-Massa.',hours:'No fixed timetable — shared cars leave when full.',tips:'Agree the per-seat price before boarding. Confirm where it drops you.',rules:'Shared price is per seat. If you want to leave now, you pay for the empty seats too.'},
- fr:{t:'Grand taxi',o:'Voitures et fourgons partagés entre les villes. Partagé = vous payez par place, départ quand c’est plein. Privé = vous payez toute la voiture.',how:'Allez à la station de grands taxis, trouvez la voiture pour votre ville, fixez le prix par place, puis attendez qu’elle se remplisse — ou prenez-la en privé.',where:'Les stations de grands taxis, aussi près de la gare routière. Demandez votre destination par son nom.',routes:'Entre les villes : Taghazout, Inezgane, Aït Melloul et plus loin dans le Souss-Massa.',hours:'Pas d’horaire fixe — les voitures partagées partent quand elles sont pleines.',tips:'Fixez le prix par place avant de monter. Vérifiez où il vous dépose.',rules:'Le prix partagé est par place. Pour partir tout de suite, vous payez aussi les places vides.'}},
-{id:'intercity',cat:'bus',img:'guide',loc:'gare agadir',mode:null,
- en:{t:'Intercity bus',o:'Long-distance coaches between cities — companies such as CTM and Supratours, plus other operators at the bus station.',how:'Buy your ticket at the station or the company office, keep it with your luggage tag, and board when your bus is called.',where:'Agadir bus station (Gare Routière). Company offices are at and around the station.',routes:'From Agadir to other Moroccan cities. Check the board at the station for today’s departures.',hours:'Depends on the company and the day — check at the station. We do not publish times we have not checked.',tips:'Arrive early with your ticket and ID. Ask where luggage goes before boarding.',rules:'Ticket first, then board. Keep the luggage tag until arrival.'},
- fr:{t:'Bus entre villes',o:'Les cars longue distance entre les villes — des compagnies comme CTM et Supratours, et d’autres à la gare routière.',how:'Achetez votre ticket à la gare ou au bureau de la compagnie, gardez-le avec l’étiquette bagage, et montez quand on appelle votre bus.',where:'La gare routière d’Agadir. Les bureaux des compagnies sont à la gare et autour.',routes:'D’Agadir vers les autres villes du Maroc. Regardez le tableau à la gare pour les départs du jour.',hours:'Cela dépend de la compagnie et du jour — demandez à la gare. Nous ne publions pas d’horaires non vérifiés.',tips:'Arrivez en avance avec votre ticket et une pièce d’identité. Demandez où vont les bagages avant de monter.',rules:'Ticket d’abord, puis montez. Gardez l’étiquette bagage jusqu’à l’arrivée.'}},
-{id:'rural',cat:'taxi',img:'grand',loc:'taghazout agadir',mode:'grand',
- en:{t:'Rural & shared transport',o:'Shared grand taxis and local connections linking villages and small towns around Agadir, like Taghazout and the coast.',how:'Find the shared car for your village at the stand, agree the seat price, and ride with other passengers.',where:'Grand taxi stands in Agadir and in each town. Ask locals: “Fin kayn…?” — where is…?',routes:'Agadir ↔ Taghazout and other Souss-Massa towns and villages.',hours:'No timetable — cars leave when full, mostly in the daytime.',tips:'Travel earlier in the day; shared cars are harder to find late. Carry small cash.',rules:'Price per seat, agreed before boarding. The drop point may be the town centre, not your exact address.'},
- fr:{t:'Transport rural et partagé',o:'Grands taxis partagés et liaisons locales entre les villages et petites villes autour d’Agadir, comme Taghazout et la côte.',how:'Trouvez la voiture partagée pour votre village à la station, fixez le prix par place, et voyagez avec d’autres passagers.',where:'Les stations de grands taxis à Agadir et dans chaque ville. Demandez : « Fin kayn…? » — où est…?',routes:'Agadir ↔ Taghazout et d’autres villes et villages du Souss-Massa.',hours:'Pas d’horaire — départ quand c’est plein, surtout le jour.',tips:'Voyagez tôt dans la journée ; le soir, c’est plus dur à trouver. Gardez de la petite monnaie.',rules:'Prix par place, fixé avant de monter. La dépose peut être au centre-ville, pas à votre adresse exacte.'}},
-{id:'airport',cat:'airport',img:'alsa',loc:'airport agadir',mode:'airport',
- en:{t:'Airport transfers',o:'Agadir Al Massira Airport is outside the city. Options: the ALSA L-AE shuttle bus, grand taxi, or a ride app.',how:'Shuttle: board L-AE at the airport for the Vallée des oiseaux interchange in the centre. Taxi/app: agree or check the price before you ride.',where:'L-AE stop at the airport; city terminus at Vallée des oiseaux, beside Bank Al-Maghrib.',routes:'Airport ↔ Agadir centre, about 27 km, 10 stops on the shuttle.',hours:'Shuttle roughly hourly, about 50 min. Check the stop board for today.',tips:'Keep your return ticket safe — it is valid 15 days. Agree taxi prices before boarding.',rules:'Shuttle ticket: 50 DH single, 80 DH return. Taxis: price agreed first, no meter surprise.'},
- fr:{t:'Transferts aéroport',o:'L’aéroport Agadir Al Massira est hors de la ville. Options : la navette ALSA L-AE, un grand taxi, ou une app.',how:'Navette : prenez le L-AE à l’aéroport vers Vallée des oiseaux, au centre. Taxi/app : fixez ou vérifiez le prix avant de monter.',where:'Arrêt L-AE à l’aéroport ; terminus en ville à Vallée des oiseaux, à côté de Bank Al-Maghrib.',routes:'Aéroport ↔ centre d’Agadir, environ 27 km, 10 arrêts en navette.',hours:'Navette environ toutes les heures, environ 50 min. Regardez le panneau à l’arrêt pour aujourd’hui.',tips:'Gardez votre ticket retour — il vaut 15 jours. Fixez le prix du taxi avant de monter.',rules:'Navette : 50 DH aller, 80 DH aller-retour. Taxis : prix fixé avant, pas de surprise.'}},
-{id:'app',cat:'app',img:'app',loc:'agadir airport',mode:'app',
- en:{t:'Ride apps — inDrive / Uber / SimpleRide',o:'Book a car in the app, door to door, with the price shown before you confirm.',how:'Set pickup and destination, check the price in the app, confirm, and meet the driver at the pin.',where:'Wherever you are in Agadir — set the pickup pin where the car can stop.',routes:'Inside Agadir and to nearby places, as the app allows.',hours:'Depends on drivers online in the app.',tips:'Check the car plate before getting in. Keep the trip in the app.',rules:'Price is the one shown in the app — no cash negotiation needed.'},
- fr:{t:'Apps — inDrive / Uber / SimpleRide',o:'Réservez une voiture dans l’app, porte à porte, avec le prix affiché avant de confirmer.',how:'Choisissez le départ et la destination, vérifiez le prix dans l’app, confirmez, et retrouvez le chauffeur au point indiqué.',where:'Où que vous soyez à Agadir — mettez le point là où la voiture peut s’arrêter.',routes:'Dans Agadir et vers les lieux proches, selon l’app.',hours:'Cela dépend des chauffeurs en ligne dans l’app.',tips:'Vérifiez la plaque avant de monter. Gardez le trajet dans l’app.',rules:'Le prix est celui affiché dans l’app — pas besoin de négocier en espèces.'}},
-{id:'rental',cat:'app',img:'rental',loc:'agadir airport',mode:'rental',
- en:{t:'Car & scooter rental',o:'Rent a car or scooter for a day out of the city — the coast, the valleys, places buses do not reach well.',how:'Book with an agency, check the deposit and insurance in writing, then inspect the vehicle before you sign.',where:'Rental agencies in Agadir and at the airport.',routes:'Where you drive — best outside the city, not for short city trips.',hours:'Agency hours; ask when you book.',tips:'Ask about deposit, insurance excess, fuel and mileage before signing. Helmet on a scooter, always.',rules:'Bring the licence the agency asks for. Get the total price in writing.'},
- fr:{t:'Location voiture et scooter',o:'Louez une voiture ou un scooter pour une journée hors de la ville — la côte, les vallées, les lieux mal desservis par les bus.',how:'Réservez chez une agence, vérifiez la caution et l’assurance par écrit, puis regardez le véhicule avant de signer.',where:'Les agences de location à Agadir et à l’aéroport.',routes:'Où vous conduisez — mieux hors de la ville, pas pour les petits trajets en ville.',hours:'Horaires de l’agence ; demandez à la réservation.',tips:'Demandez caution, franchise, carburant et kilométrage avant de signer. Casque en scooter, toujours.',rules:'Apportez le permis demandé par l’agence. Demandez le prix total par écrit.'}}];
-const TG_UNDER=[
-{en:['Petit or grand taxi?','Petit: small, orange-red, inside the city, meter. Grand: shared, between towns, price per seat, leaves when full.'],fr:['Petit ou grand taxi ?','Petit : petit, orange-rouge, dans la ville, compteur. Grand : partagé, entre les villes, prix par place, départ quand c’est plein.']},
-{en:['Shared or private?','Shared grand taxi: cheaper per seat, you wait for it to fill. Private: you pay the whole car and leave now.'],fr:['Partagé ou privé ?','Grand taxi partagé : moins cher par place, vous attendez qu’il se remplisse. Privé : vous payez toute la voiture et partez tout de suite.']},
-{en:['How do I find the right stop?','Bus stops are named. Check the line number and direction, raise your hand, and say your stop when you board.'],fr:['Comment trouver le bon arrêt ?','Les arrêts de bus ont des noms. Vérifiez le numéro de ligne et le sens, levez la main, et dites votre arrêt en montant.']},
-{en:['How do I pay?','Bus and Trambus: cash to the driver, 5 DH inside Agadir. Petit taxi: meter. Grand taxi: agreed seat price. Apps: price in the app.'],fr:['Comment payer ?','Bus et Trambus : espèces au chauffeur, 5 DH dans Agadir. Petit taxi : compteur. Grand taxi : prix par place fixé avant. Apps : prix dans l’app.']},
-{en:['Asking locals','“Fin kayn l’arrêt?” = where is the stop? “Bshhal?” = how much? People will point you the right way.'],fr:['Demander aux gens','« Fin kayn l’arrêt ? » = où est l’arrêt ? « Bshhal ? » = combien ? Les gens vous montrent le chemin.']},
-{en:['Changing transport','Plan the change at a hub: Souk El Had, Vallée des oiseaux, Gare Routière. Leave time between the two rides.'],fr:['Changer de transport','Prévoyez le changement à un pôle : Souk El Had, Vallée des oiseaux, Gare Routière. Gardez du temps entre les deux trajets.']}];
-const TG_LOCAL=[
-{en:['Agadir city bus','5 DH inside Agadir. Lines to Souk El Had, the Corniche, Gare Routière and the Kasbah (L24).'],fr:['Bus de ville d’Agadir','5 DH dans Agadir. Lignes vers Souk El Had, la Corniche, la Gare Routière et la Kasbah (L24).'],href:'destinations.html?from=talborjt&to=souk'},
-{en:['Agadir petit taxis','Orange-red, metered: day 2 DH + 2 DH/km, night 3 DH + 3 DH/km. City only.'],fr:['Petits taxis d’Agadir','Orange-rouge, au compteur : jour 2 DH + 2 DH/km, nuit 3 DH + 3 DH/km. Ville seulement.'],href:'#mode-petit'},
-{en:['Grand taxi stations','Shared cars to Taghazout, Inezgane and Aït Melloul. Price per seat, agree first.'],fr:['Stations de grands taxis','Voitures partagées vers Taghazout, Inezgane et Aït Melloul. Prix par place, à fixer avant.'],href:'hubs.html'},
-{en:['To Taghazout','ALSA L32/L33 from Anezi, or shared grand taxi. City fare does not apply — price unknown, ask first.'],fr:['Vers Taghazout','ALSA L32/L33 depuis Anezi, ou grand taxi partagé. Le prix de la ville ne vaut pas — prix inconnu, demandez avant.'],href:'destinations.html?from=talborjt&to=taghazout'},
-{en:['To Aït Melloul & Inezgane','Bus and shared grand taxi from Agadir. Check the line and seat price at the stand.'],fr:['Vers Aït Melloul et Inezgane','Bus et grand taxi partagé depuis Agadir. Vérifiez la ligne et le prix par place à la station.'],href:'hubs.html'},
-{en:['Airport Al Massira','L-AE shuttle 50 DH single / 80 DH return, or taxi/app with price agreed first.'],fr:['Aéroport Al Massira','Navette L-AE 50 DH aller / 80 DH aller-retour, ou taxi/app avec prix fixé avant.'],href:'destinations.html?from=airport&to=talborjt'}];
-const TG_TIPS=[
-{en:['Do not overpay','Meter on in a petit taxi, seat price agreed in a grand taxi, app price checked before you confirm.'],fr:['Ne payez pas trop','Compteur dans le petit taxi, prix par place fixé dans le grand taxi, prix vérifié dans l’app avant de confirmer.']},
-{en:['Find the right station','Say the town name at the stand and check the car’s destination before you sit down.'],fr:['Trouvez la bonne station','Dites le nom de la ville à la station et vérifiez la destination de la voiture avant de monter.']},
-{en:['Between cities','Buy intercity tickets at the Gare Routière, arrive early, keep the luggage tag.'],fr:['Entre les villes','Achetez les tickets à la Gare Routière, arrivez en avance, gardez l’étiquette bagage.']},
-{en:['Missed your ride?','Shared cars leave when full — the next one fills after. For buses, ask at the stop for the next line.'],fr:['Vous avez raté votre trajet ?','Les voitures partagées partent pleines — la suivante se remplit après. Pour les bus, demandez la prochaine ligne à l’arrêt.']},
-{en:['At night','Petit taxi night meter from about 20:00. Prefer lit stands and app rides with the plate checked.'],fr:['La nuit','Compteur de nuit du petit taxi dès environ 20h00. Préférez les stations éclairées et les apps, plaque vérifiée.']},
-{en:['Before a shared taxi','Seat price, drop point, and shared or private — three questions, before boarding.'],fr:['Avant un taxi partagé','Prix par place, lieu de dépose, partagé ou privé — trois questions, avant de monter.']}];
+let TG_GUIDES=[];
+let TG_UNDER=[];
+let TG_LOCAL=[];
+let TG_TIPS=[];
 let tgCat='all';
 function tgSaved(){try{return JSON.parse(localStorage.getItem('movocco.savedGuides')||'[]')}catch(e){return[]}}
 function renderDemoTransport(){
@@ -841,7 +850,7 @@ function renderContact(){
 // Hubs map: every hub we hold coordinates for, on the live Leaflet map, and
 // on the bundled still map if tiles cannot load. A station outside the city window keeps a
 // marker on the frame, pointing the way it really lies, so no hub goes missing.
-function hbAll(){const list=D.hubs.slice();if(!list.some(h=>h.id==='airport'))list.push({id:'airport',place:'airport',kind:'airport',services:['airport','petit','grand'],note:{en:'Agadir Al Massira Airport. The airport bus, petit taxis and grand taxis all serve it — pick the one that fits your trip.',fr:"Aéroport Agadir Al Massira. Le bus de l'aéroport, les petits taxis et les grands taxis le desservent — choisissez celui qui va bien pour votre trajet."},coords:{lat:30.3310,lon:-9.4104},dests:{en:'Agadir city centre by airport bus L-AE, or by taxi.',fr:"Centre d'Agadir en bus aéroport L-AE, ou en taxi."},srcs:[{s:'owner',date:{en:'14 Dec 2026',fr:'14 déc. 2026'}}]});return list}
+function hbAll(){return D.hubs.slice()}
 function hbCats(h){const c=[];if(h.services.some(s=>['alsa','amalway'].includes(s)))c.push('bus');if(h.services.includes('petit'))c.push('petit');if(h.services.includes('grand'))c.push('grand');if(h.id==='gare')c.push('intercity');if(h.id==='airport')c.push('airport');return c}
 const HB_ICON={bus:'🚌',petit:'🚕',grand:'🚐',intercity:'🧳',railway:'🚆',airport:'✈️'};
 function hubsWithCoords(){return hbAll().filter(h=>typeof hbCat==='undefined'||hbCat==='all'||hbCats(h).includes(hbCat)).map(h=>{
@@ -876,6 +885,7 @@ function initHubsMap(){
         el.innerHTML=stillMapHtml(pts,el,{win:win,aria:T[lang].hubsMapH2})+`<p class="mapoff">${esc(T[lang].maperr)}</p>`});
       mapCredit(el,'hubs-map-cred');
       _hubMarkers=pts.map(p=>pinMarker(_hubsMap,hubPinEl(p),p.lat,p.lon));
+      drawAllLineGeometry(_hubsMap);
       _hubsMap.invalidateSize();
       _hubsMap.fitBounds(llBounds(pts),{padding:[36,36],maxZoom:13,animate:false});
     }catch(e){_hubsMap=null}
@@ -1157,28 +1167,7 @@ if($('lang'))$('lang').onclick=()=>{lang=lang==='en'?'fr':'en';try{localStorage.
 const EX_UI={
 en:{kicker:'Discover · Explore · Experience',h1:'Discover Morocco, one destination at a time.',intro:'From coastal villages and beautiful beaches to historic towns and natural landscapes, discover the places that make Morocco worth exploring.',searchPh:'Search a place: beach, surf, souk…',searchLabel:'Search',areaLabel:'Area',sortLabel:'Sort',filterLabel:'Filter',featured:'Featured',count:'destinations',allAreas:'Coast and inland',coast:'Coast',inland:'Inland',sortFeat:'Sort: featured',sortName:'Sort: name',featK:'01 / Featured',featH:'Start with these',allK:'02 / Destinations',allH:'Agadir and Souss-Massa',mapK:'03 / Map',mapH:'Where they are',mapNote:'Tap a pin to open the place.',planBtn:'Plan my trip →',guideBtn:'Transport guide →',hubsBtn:'Hubs →',wisBtn:'Local wisdom →',checked:'',all:'All',empty:'No place matches. Try another word.',explore:'Explore →',by:'Reachable by',back:'← All destinations',over:'Overview',high:'Highlights',things:'Things to do',get:'How to get there',prac:'Practical information',near:'Nearby destinations',plan:'Plan a trip there →',guide:'Transport guide →',hubs:'Stations and hubs →',wisdom:'Local wisdom →',notFound:'That place is not here yet.',browse:'Browse destinations →',region:'Souss-Massa, Morocco',cats:{coastal:'Coastal',natural:'Nature',cultural:'Culture & history',city:'City & town',adventure:'Adventure'}},
 fr:{kicker:'Découvrir · Explorer · Vivre',h1:'Découvrez le Maroc, un lieu à la fois.',intro:'Villages au bord de la mer, belles plages, vieilles villes et nature : découvrez les lieux qui donnent envie de visiter le Maroc.',searchPh:'Chercher un lieu : plage, surf, souk…',searchLabel:'Chercher',areaLabel:'Zone',sortLabel:'Tri',filterLabel:'Filtrer',featured:'À la une',count:'lieux',allAreas:'Côte et intérieur',coast:'Côte',inland:'Intérieur',sortFeat:'Tri : à la une',sortName:'Tri : nom',featK:'01 / À la une',featH:'Commencez par ceux-ci',allK:'02 / Lieux',allH:'Agadir et le Souss-Massa',mapK:'03 / Carte',mapH:'Où ils sont',mapNote:'Touchez un point pour ouvrir le lieu.',planBtn:'Planifier mon trajet →',guideBtn:'Guide des transports →',hubsBtn:'Stations →',wisBtn:'Conseils locaux →',checked:'',all:'Tout',empty:'Aucun lieu. Essayez un autre mot.',explore:'Découvrir →',by:'On y va en',back:'← Tous les lieux',over:'En bref',high:'À voir',things:'À faire',get:'Comment y aller',prac:'Infos pratiques',near:'Lieux proches',plan:'Planifier un trajet →',guide:'Guide des transports →',hubs:'Stations →',wisdom:'Conseils locaux →',notFound:'Ce lieu n’est pas encore ici.',browse:'Voir les lieux →',region:'Souss-Massa, Maroc',cats:{coastal:'Côte',natural:'Nature',cultural:'Culture et histoire',city:'Ville',adventure:'Aventure'}}};
-const EXP=[
-{id:'agadir',img:'assets/explore-hero.jpg',lat:30.4205162,lon:-9.5838532,coast:1,feat:1,cats:['coastal','city'],planTo:'corniche',
- en:{n:'Agadir',loc:'Agadir city',by:'Petit taxi · City bus',o:'The main city of Souss-Massa: a long beach, a marina, a big souk and the old kasbah above the bay. Most trips in the region start here.',high:['The beach and corniche','Souk El Had market','Agadir Oufella kasbah','The marina and port'],things:['Walk the corniche','Shop at Souk El Had','Go up to the kasbah for the view','Eat fish near the port'],get:'Inside the city: ALSA bus and Amalway Trambus, 5 DH. Petit taxis run on the meter (day 2 DH start + 2 DH/km).',prac:'Start from Talborjt, the centre. Agree taxi prices first if there is no meter.'},
- fr:{n:'Agadir',loc:'Ville d’Agadir',by:'Petit taxi · Bus de ville',o:'La grande ville du Souss-Massa : une longue plage, une marina, un grand souk et la vieille kasbah au-dessus de la baie. La plupart des trajets de la région partent d’ici.',high:['La plage et la corniche','Le marché Souk El Had','La kasbah Agadir Oufella','La marina et le port'],things:['Marcher sur la corniche','Acheter au Souk El Had','Monter à la kasbah pour la vue','Manger du poisson près du port'],get:'Dans la ville : bus ALSA et Trambus Amalway, 5 DH. Les petits taxis marchent au compteur (jour : 2 DH + 2 DH/km).',prac:'Partez de Talborjt, le centre. Fixez le prix du taxi avant s’il n’y a pas de compteur.'}},
-{id:'taghazout',img:'assets/destinations/taghazout.jpg',lat:30.5442664,lon:-9.7079779,coast:1,feat:1,cats:['coastal','adventure'],planTo:'taghazout',
- en:{n:'Taghazout',loc:'Coast, north of Agadir',by:'Grand taxi · Bus',o:'A fishing village turned surf town, north of Agadir. Small streets, boats on the beach and surf spots along the coast.',high:['The village beach and boats','Surf spots on the coast','Cafés above the sea'],things:['Surf or take a lesson','Walk the village streets','Watch the boats come in'],get:'ALSA L32/L33 from Anezi in Agadir, or a shared grand taxi. The 5 DH city fare does not apply — price unknown, ask before boarding.',prac:'Shared grand taxis leave when full. Agree the seat price first.'},
- fr:{n:'Taghazout',loc:'Côte, au nord d’Agadir',by:'Grand taxi · Bus',o:'Un village de pêcheurs devenu ville de surf, au nord d’Agadir. Petites rues, bateaux sur la plage et spots de surf sur la côte.',high:['La plage du village et les bateaux','Les spots de surf','Les cafés au-dessus de la mer'],things:['Surfer ou prendre un cours','Marcher dans les rues du village','Regarder les bateaux rentrer'],get:'Bus ALSA L32/L33 depuis Anezi à Agadir, ou grand taxi partagé. Le prix de la ville (5 DH) ne vaut pas — prix inconnu, demandez avant de monter.',prac:'Les grands taxis partagés partent quand ils sont pleins. Fixez le prix par place avant.'}},
-{id:'imsouane',img:'assets/destinations/imsouane.jpg',lat:30.8420,lon:-9.8190,coast:1,cats:['coastal','adventure'],
- en:{n:'Imsouane',loc:'Coast, north of Taghazout',by:'Grand taxi',o:'A quiet fishing village in a bay, known for long, easy waves and fresh fish. Further and calmer than Taghazout.',high:['The bay and the harbour','Long surf waves','Fish restaurants by the port'],things:['Surf the bay','Eat grilled fish','Walk around the harbour'],get:'Shared grand taxi along the coast, via Taghazout. Price unknown — agree the seat price before boarding.',prac:'It is a long ride. Go early, and check how you will come back before you leave.'},
- fr:{n:'Imsouane',loc:'Côte, au nord de Taghazout',by:'Grand taxi',o:'Un village de pêcheurs calme dans une baie, connu pour ses vagues longues et faciles et son poisson frais. Plus loin et plus calme que Taghazout.',high:['La baie et le port','Les vagues longues pour surfer','Les restaurants de poisson près du port'],things:['Surfer dans la baie','Manger du poisson grillé','Marcher autour du port'],get:'Grand taxi partagé le long de la côte, par Taghazout. Prix inconnu — fixez le prix par place avant de monter.',prac:'Le trajet est long. Partez tôt, et vérifiez le retour avant de partir.'}},
-{id:'tiznit',img:'assets/destinations/tiznit.jpg',lat:29.6974,lon:-9.7316,coast:0,cats:['cultural','city'],
- en:{n:'Tiznit',loc:'Inland, south of Agadir',by:'Intercity bus · Grand taxi',o:'A walled town famous for silver jewellery. Old walls, a medina and workshops where silver is made by hand.',high:['The old town walls','Silver jewellery shops','The medina streets'],things:['Look at silver work','Walk inside the walls','Visit the local souks'],get:'Intercity bus from Agadir bus station (Gare Routière), or shared grand taxi via Inezgane. Price unknown — check at the station, agree taxi prices first.',prac:'Ask the price of silver by weight and work before you buy.'},
- fr:{n:'Tiznit',loc:'Intérieur, au sud d’Agadir',by:'Bus entre villes · Grand taxi',o:'Une ville avec de vieux murs, connue pour les bijoux en argent. Une médina et des ateliers où l’argent est fait à la main.',high:['Les vieux murs de la ville','Les boutiques de bijoux en argent','Les rues de la médina'],things:['Regarder le travail de l’argent','Marcher dans les murs','Visiter les souks'],get:'Bus entre villes depuis la gare routière d’Agadir, ou grand taxi partagé par Inezgane. Prix inconnu — demandez à la gare, fixez le prix du taxi avant.',prac:'Demandez le prix de l’argent au poids et au travail avant d’acheter.'}},
-{id:'taroudant',img:'assets/destinations/taroudant.jpg',lat:30.4703,lon:-8.8770,coast:0,cats:['cultural','city'],
- en:{n:'Taroudant',loc:'Souss valley, east of Agadir',by:'Intercity bus · Grand taxi',o:'An old walled city in the Souss valley, with ramparts, souks and a slower pace than Agadir.',high:['The city ramparts','The souks','Old gates of the city'],things:['Walk along the walls','Shop in the souks','Drink tea in the centre'],get:'Intercity bus from Agadir bus station, or shared grand taxi via Inezgane. Price unknown — check at the station, agree taxi prices first.',prac:'It can be hot in the valley. Take water and a hat.'},
- fr:{n:'Taroudant',loc:'Vallée du Souss, à l’est d’Agadir',by:'Bus entre villes · Grand taxi',o:'Une vieille ville avec des murs, dans la vallée du Souss : remparts, souks et un rythme plus calme qu’Agadir.',high:['Les remparts de la ville','Les souks','Les vieilles portes'],things:['Marcher le long des murs','Acheter dans les souks','Boire un thé au centre'],get:'Bus entre villes depuis la gare routière d’Agadir, ou grand taxi partagé par Inezgane. Prix inconnu — demandez à la gare, fixez le prix du taxi avant.',prac:'Il peut faire chaud dans la vallée. Prenez de l’eau et un chapeau.'}},
-{id:'paradise',img:'assets/destinations/paradise.jpg',lat:30.5880,lon:-9.5270,coast:0,cats:['natural','adventure'],
- en:{n:'Paradise Valley',loc:'Mountains, near Agadir',by:'Grand taxi',o:'A green valley in the hills with palm trees, rocks and natural pools. A nature break close to the coast.',high:['Natural pools','Palm trees and rocks','The valley path'],things:['Swim in the pools','Walk the valley','Rest in the shade'],get:'Shared grand taxi or a hired car from Agadir. Price unknown — agree the price and the return time before you go.',prac:'Water level changes with the season. Wear shoes that can get wet, and take your rubbish back.'},
- fr:{n:'Paradise Valley',loc:'Montagne, près d’Agadir',by:'Grand taxi',o:'Une vallée verte dans les collines : palmiers, rochers et bassins naturels. Une pause nature près de la côte.',high:['Les bassins naturels','Les palmiers et les rochers','Le chemin de la vallée'],things:['Nager dans les bassins','Marcher dans la vallée','Se reposer à l’ombre'],get:'Grand taxi partagé ou voiture louée depuis Agadir. Prix inconnu — fixez le prix et l’heure du retour avant de partir.',prac:'L’eau change avec la saison. Mettez des chaussures qui peuvent être mouillées, et rapportez vos déchets.'}},
-{id:'massa',img:'assets/destinations/massa.jpg',lat:30.0600,lon:-9.6600,coast:1,cats:['natural','coastal'],
- en:{n:'Massa',loc:'Coast and river, south of Agadir',by:'Grand taxi',o:'Where the Massa river meets the sea, inside the Souss-Massa National Park. Birds, dunes and a wild beach.',high:['The river mouth','Birds of the national park','Dunes and wild beach'],things:['Watch birds','Walk near the river','See the dunes'],get:'Shared grand taxi south from Agadir via Inezgane. Price unknown — agree the seat price before boarding.',prac:'It is a protected park: stay on paths and do not disturb the birds.'},
- fr:{n:'Massa',loc:'Côte et rivière, au sud d’Agadir',by:'Grand taxi',o:'Là où la rivière Massa arrive à la mer, dans le parc national du Souss-Massa. Oiseaux, dunes et plage sauvage.',high:['La bouche de la rivière','Les oiseaux du parc','Les dunes et la plage sauvage'],things:['Regarder les oiseaux','Marcher près de la rivière','Voir les dunes'],get:'Grand taxi partagé vers le sud depuis Agadir, par Inezgane. Prix inconnu — fixez le prix par place avant de monter.',prac:'C’est un parc protégé : restez sur les chemins et ne dérangez pas les oiseaux.'}}];
+let EXP=[];
 let exCat='all',_exMap=null,_exdMap=null,_exMarkers=[],_exdMarkers=[];
 function exCard(d,big){const u=EX_UI[lang],c=d[lang];
  return `<article class="ex-card${big?' big':''}"><a href="destination.html?place=${d.id}"><span class="ex-card-img"><img src="${d.img}?v=20261214h96" alt="${esc(c.n)}, Souss-Massa" loading="lazy">${big?`<span class="ex-card-tag">${esc(u.featured)}</span>`:''}</span><div class="ex-card-b"><small>${esc(c.loc)}</small><h3>${esc(c.n)}</h3><p class="ex-card-desc">${esc(c.o)}</p><p class="ex-card-cats">${d.cats.map(k=>esc(u.cats[k])).join(' · ')}</p><div class="ex-card-foot"><p class="ex-by"><span>${esc(u.by)}:</span> ${esc(c.by)}</p><span class="ex-go">${esc(u.explore)}</span></div></div></a></article>`}
@@ -1252,59 +1241,13 @@ function renderExploreDetail(){const el=$('exd');if(!el)return;const u=EX_UI[lan
 const LW_UI={
 en:{kicker:'Learn · Understand · Connect',h1:"Travel like you've been here before.",intro:'Practical, respectful know-how from the people who move here every day, built right into every journey.',place:'Agadir',allLoc:'All places',searchL:'Search',placeL:'Place',filterL:'Filter',modeL:'Your ride',tipsCount:'tips',phCount:'expressions',culCount:'customs',praCount:'tips',locCount:'places',searchPh:'Search a tip or a word: taxi, hello, souk…',tipsK:'01 / Local tips',tipsH:'Know before you go',phK:'02 / Words',phH:'Say it in Darija',phNote:'Darija first, Tamazight under it. Copy it or listen.',culK:'03 / Culture',culH:'Be a good guest',praK:'04 / Every day',praH:'Small things that help',locK:'05 / By place',locH:'Agadir and around',jouK:'06 / On your journey',jouH:'The right tip for your ride',planBtn:'Plan my trip →',guideBtn:'Transport guide →',hubsBtn:'Hubs →',exBtn:'Explore destinations →',reportBtn:'Report a wrong word or tip',checked:'Customs can change from town to town — ask, smile, and people will help.',all:'All',cats:{tips:'Local tips',phrases:'Words',culture:'Culture',practical:'Every day',places:'By place',journey:'On your journey'},tip:'Tip',copy:'Copy',copied:'Copied',listen:'Listen',save:'Save',saved:'Saved',empty:'Nothing matches. Try another word.',say:'Say this',modes:{grand:'Grand taxi',petit:'Petit taxi',bus:'City bus',station:'At the station',souk:'At the souk'},pcats:{greet:'Greetings',every:'Every day',trans:'Transport',shop:'Shopping'}},
 fr:{kicker:'Apprendre · Comprendre · Se lier',h1:'Voyagez comme si vous étiez déjà venu.',intro:'Des conseils simples et respectueux, par les gens qui bougent ici chaque jour, dans chaque trajet.',place:'Agadir',allLoc:'Tous les lieux',searchL:'Chercher',placeL:'Lieu',filterL:'Filtre',modeL:'Votre trajet',tipsCount:'conseils',phCount:'expressions',culCount:'habitudes',praCount:'conseils',locCount:'lieux',searchPh:'Chercher un conseil ou un mot : taxi, bonjour, souk…',tipsK:'01 / Conseils locaux',tipsH:'À savoir avant de partir',phK:'02 / Les mots',phH:'Dites-le en darija',phNote:'La darija d’abord, le tamazight en dessous. Copiez ou écoutez.',culK:'03 / Culture',culH:'Être un bon invité',praK:'04 / Chaque jour',praH:'Les petites choses qui aident',locK:'05 / Par lieu',locH:'Agadir et autour',jouK:'06 / Pendant le trajet',jouH:'Le bon conseil pour votre trajet',planBtn:'Planifier mon trajet →',guideBtn:'Guide des transports →',hubsBtn:'Stations →',exBtn:'Lieux à visiter →',reportBtn:'Signaler un mot ou un conseil faux',checked:'Les habitudes changent d’une ville à l’autre — demandez, souriez, et les gens vont aider.',all:'Tout',cats:{tips:'Conseils locaux',phrases:'Les mots',culture:'Culture',practical:'Chaque jour',places:'Par lieu',journey:'Pendant le trajet'},tip:'Conseil',copy:'Copier',copied:'Copié',listen:'Écouter',save:'Garder',saved:'Gardé',empty:'Rien ne va. Essayez un autre mot.',say:'Dites ceci',modes:{grand:'Grand taxi',petit:'Petit taxi',bus:'Bus de ville',station:'À la gare',souk:'Au souk'},pcats:{greet:'Bonjour et merci',every:'Chaque jour',trans:'Transport',shop:'Achats'}}};
-const LW_TIPS=[
-{en:['Shared grand taxis leave when every seat is full.','There is no fixed time. You wait at the station until the car is full, then it goes. If you are in a hurry, you can pay for the empty seats.'],fr:['Les grands taxis partagés partent quand toutes les places sont pleines.','Il n’y a pas d’heure fixe. Vous attendez à la station jusqu’à ce que la voiture soit pleine, puis elle part. Si vous êtes pressé, vous pouvez payer les places vides.']},
-{en:['Agree on the fare before the ride begins.','For grand taxis and any ride with no meter, ask the price per seat first. Say it back, smile, then get in.'],fr:['Fixez le prix avant de partir.','Pour les grands taxis et les trajets sans compteur, demandez le prix par place d’abord. Répétez-le, souriez, puis montez.']},
-{en:['Petit taxis stay inside the city limits.','The small orange taxis work inside Agadir only. For Taghazout or Inezgane, you need a grand taxi or a bus.'],fr:['Les petits taxis restent dans la ville.','Les petits taxis orange travaillent dans Agadir seulement. Pour Taghazout ou Inezgane, il faut un grand taxi ou un bus.']},
-{en:['The meter is your friend.','In a petit taxi, ask for the meter: “Afak, cha3el l’compteur.” Day: 2 DH start + 2 DH/km. Night is more.'],fr:['Le compteur est votre ami.','Dans un petit taxi, demandez le compteur : « Afak, cha3el l’compteur. » Le jour : 2 DH + 2 DH/km. La nuit, c’est plus.']},
-{en:['City bus and Trambus: 5 DH inside Agadir.','Keep small coins ready. Pay when you get on, keep your ticket until you get off.'],fr:['Bus de ville et Trambus : 5 DH dans Agadir.','Gardez des petites pièces. Payez quand vous montez, gardez votre ticket jusqu’à la descente.']},
-{en:['Ask people — it works.','“Fin kayna a9rab ma7atta?” (Where is the nearest station?) People here help visitors a lot. A smile and “shukran” go far.'],fr:['Demandez aux gens — ça marche.','« Fin kayna a9rab ma7atta ? » (Où est la station la plus proche ?) Les gens aident beaucoup les visiteurs. Un sourire et « shukran » aident beaucoup.']}];
+let LW_TIPS=[];
 // [cat, en, fr, darija, arabic, tamazight, tifinagh]
-const LW_PHRASES=[
-['greet','Hello','Bonjour','Salam','سلام','Azul','ⴰⵣⵓⵍ'],
-['greet','Thank you','Merci','Shukran','شكرا','Tanmmirt','ⵜⴰⵏⵎⵎⵉⵔⵜ'],
-['greet','Please','S’il vous plaît','Afak','عافاك','I rbbi','ⵉ ⵔⴱⴱⵉ'],
-['greet','Excuse me','Pardon','Smeh liya','سمح ليا','Samḥ iyi','ⵙⴰⵎⵃ ⵉⵢⵉ'],
-['greet','Goodbye','Au revoir','Bslama','بالسلامة','Ar timlilit','ⴰⵔ ⵜⵉⵎⵍⵉⵍⵉⵜ'],
-['every','Yes / No','Oui / Non','Iyeh / La','إييه / لا','Yah / Uhu','ⵢⴰⵀ / ⵓⵀⵓ'],
-['every',"OK, that's fine",'D’accord, ça va','Safi','صافي','Wakha','ⵡⴰⵅⵅⴰ'],
-['every','How much?','C’est combien ?','Bshhal?','بشحال؟','Mnck?','ⵎⵏⵛⴽ؟'],
-['every','Where is…?','Où est… ?','Fin kayn…?','فين كاين…؟','Mani…?','ⵎⴰⵏⵉ…؟'],
-['trans','Stop here','Arrêtez ici','Hbes hna, afak','حبس هنا عافاك','Bid ghid','ⴱⵉⴷ ⵖⵉⴷ'],
-['trans','Where is the bus station?','Où est la gare des bus ?','Fin kayna ma7attat l’bus?','فين كاينة محطة الباص؟','',''],
-['trans','Where can I find a taxi?','Où trouver un taxi ?','Fin n9der nl9a taxi?','فين نقدر نلقى طاكسي؟','',''],
-['trans','Does this bus go to Souk El Had?','Ce bus va à Souk El Had ?','Wach had l’bus kaymchi l Souk El Had?','واش هاد الباص كيمشي لسوق الأحد؟','',''],
-['trans','One ticket, please','Un ticket, s’il vous plaît','Wa7ed ticket, afak','واحد تيكي عافاك','',''],
-['trans','Please turn on the meter','Mettez le compteur, s’il vous plaît','Afak, cha3el l’compteur','عافاك شعل الكونتور','',''],
-['shop','Too expensive','Trop cher','Ghali bzzaf','غالي بزاف','Ighla bzzaf','ⵉⵖⵍⴰ ⴱⵣⵣⴰⴼ'],
-['shop','Can you lower the price?','Vous pouvez baisser le prix ?','Wach t9der tn9es chwiya?','واش تقدر تنقص شوية؟','',''],
-['shop',"That's fine, I take it",'D’accord, je le prends','Safi, ghadi nakhdo','صافي غادي ناخدو','Wakha','ⵡⴰⵅⵅⴰ']];
-const LW_CULTURE=[
-{en:['Greet first, then ask.','Start with “Salam” and a smile before your question. It opens doors here.'],fr:['Dites bonjour d’abord, puis demandez.','Commencez par « Salam » et un sourire avant votre question. Ça ouvre les portes ici.']},
-{en:['Photos: ask first.','Ask before you take a photo of a person. Many say yes with a smile; respect a no.'],fr:['Photos : demandez d’abord.','Demandez avant de prendre une personne en photo. Beaucoup disent oui avec un sourire ; respectez un non.']},
-{en:['At the souk, take your time.','Look, ask the price, drink the tea if it is offered. Bargaining is normal and friendly — keep it light.'],fr:['Au souk, prenez votre temps.','Regardez, demandez le prix, buvez le thé si on vous l’offre. Marchander est normal et amical — restez léger.']},
-{en:['Religious places: be quiet and covered.','Dress with respect near mosques, speak low, and do not walk in during prayer unless you are invited.'],fr:['Lieux religieux : calme et tenue respectueuse.','Habillez-vous avec respect près des mosquées, parlez doucement, et n’entrez pas pendant la prière si on ne vous invite pas.']},
-{en:['Tea is a welcome.','If someone offers tea, it is a sign of welcome. Accept with thanks, or say no with a smile and a hand on your heart.'],fr:['Le thé, c’est un accueil.','Si on vous offre un thé, c’est un signe d’accueil. Acceptez avec merci, ou dites non avec un sourire et la main sur le cœur.']},
-{en:['Dress for the place.','At the beach, beach clothes are fine. In town and villages, longer clothes feel more respectful.'],fr:['Habillez-vous selon le lieu.','À la plage, les habits de plage vont bien. En ville et dans les villages, des habits plus longs sont plus respectueux.']}];
-const LW_PRACTICAL=[
-{en:['Keep small coins.','Buses, taxis and small shops love 1, 2, 5 and 10 DH coins. Big notes are hard to change.'],fr:['Gardez des petites pièces.','Les bus, taxis et petites boutiques aiment les pièces de 1, 2, 5 et 10 DH. Les gros billets sont durs à changer.']},
-{en:['Cash first.','Many taxis and small places take cash only. Keep some dirhams with you.'],fr:['L’argent liquide d’abord.','Beaucoup de taxis et de petits lieux prennent seulement l’argent liquide. Gardez des dirhams avec vous.']},
-{en:['At night, agree and stay lit.','At night taxi prices go up. Agree first, wait in a lit place, and share your trip with a friend if you can.'],fr:['La nuit, fixez le prix et restez dans la lumière.','La nuit, les prix des taxis montent. Fixez le prix d’abord, attendez dans un lieu éclairé, et partagez votre trajet avec un ami si vous pouvez.']},
-{en:['If you are lost, ask a shop.','Shop owners know their street well. Ask with “Salam, fin kayn…?” and show the name on your phone.'],fr:['Si vous êtes perdu, demandez à une boutique.','Les boutiques connaissent bien leur rue. Demandez avec « Salam, fin kayn… ? » et montrez le nom sur votre téléphone.']},
-{en:['Friday is slower.','On Friday around midday many places close for prayer. Plan trips and shopping around it.'],fr:['Le vendredi est plus calme.','Le vendredi vers midi, beaucoup de lieux ferment pour la prière. Pensez vos trajets et vos achats avec ça.']},
-{en:['Water and sun.','The Agadir sun is strong even with sea wind. Take water, a hat, and rest in the shade at midday.'],fr:['Eau et soleil.','Le soleil d’Agadir est fort, même avec le vent de la mer. Prenez de l’eau, un chapeau, et reposez-vous à l’ombre à midi.']}];
-const LW_PLACES=[
-{loc:'Agadir',en:['Agadir','Start at Talborjt, the centre. Petit taxis for the city, bus and Trambus 5 DH, grand taxis for towns around.'],fr:['Agadir','Partez de Talborjt, le centre. Petits taxis pour la ville, bus et Trambus 5 DH, grands taxis pour les villes autour.']},
-{loc:'Inezgane',en:['Inezgane','The big transport town south of Agadir. Many grand taxis and buses change here — ask which car, agree the seat price.'],fr:['Inezgane','La grande ville de transport au sud d’Agadir. Beaucoup de grands taxis et de bus changent ici — demandez quelle voiture, fixez le prix par place.']},
-{loc:'Aït Melloul',en:['Aït Melloul','A working town near Agadir. Buses and shared taxis link it with Agadir and Inezgane all day.'],fr:['Aït Melloul','Une ville de travail près d’Agadir. Les bus et taxis partagés la lient à Agadir et Inezgane toute la journée.']},
-{loc:'Taghazout',en:['Taghazout','Surf village north of Agadir. Bus L32/L33 from Anezi or shared grand taxi — the 5 DH city fare does not apply, ask the price first.'],fr:['Taghazout','Village de surf au nord d’Agadir. Bus L32/L33 depuis Anezi ou grand taxi partagé — le prix de la ville (5 DH) ne vaut pas, demandez le prix d’abord.']},
-{loc:'Tiznit',en:['Tiznit','Silver town south of Agadir. Intercity bus from the Gare Routière or grand taxi via Inezgane. Ask silver prices by weight and work.'],fr:['Tiznit','Ville de l’argent au sud d’Agadir. Bus entre villes depuis la gare routière ou grand taxi par Inezgane. Demandez le prix de l’argent au poids et au travail.']}];
-const LW_JOURNEY={
-grand:{tip:0,phrase:7,href:'transport.html#mode-grand'},
-petit:{tip:3,phrase:14,href:'transport.html#mode-petit'},
-bus:{tip:4,phrase:13,href:'transport.html#mode-bus'},
-station:{tip:0,phrase:10,href:'hubs.html'},
-souk:{tip:1,phrase:15,href:'explore.html'}};
+let LW_PHRASES=[];
+let LW_CULTURE=[];
+let LW_PRACTICAL=[];
+let LW_PLACES=[];
+let LW_JOURNEY={};
 let lwCat='all';
 function lwSaved(){try{return JSON.parse(localStorage.getItem('movocco.savedWisdom')||'[]')}catch(e){return[]}}
 function lwCard(item,i,sec,label){const u=LW_UI[lang],c=item[lang],id=sec+i,saved=lwSaved().includes(id);
@@ -1351,7 +1294,23 @@ function renderWisdom(){const root=$('lw-tips');if(!root)return;const u=LW_UI[la
   phraseAudio.play().catch(()=>{})}});
  document.querySelectorAll('[data-lw-save]').forEach(b=>b.onclick=()=>{let l=lwSaved();const id=b.dataset.lwSave;l=l.includes(id)?l.filter(x=>x!==id):l.concat(id);try{localStorage.setItem('movocco.savedWisdom',JSON.stringify(l))}catch(e){}renderWisdom()});}
 
-render();
+// Data lives in Supabase; the server serves it at /api/bootstrap + /api/content/*.
+// No bundled dataset: if the database is down the page says so honestly.
+window.MOVOCCO_READY=(async()=>{
+  try{
+    const [boot,guides,explore,wisdom]=await Promise.all([
+      movCachedJSON('/api/bootstrap',300000),movCachedJSON('/api/content/guides',300000),
+      movCachedJSON('/api/content/explore',300000),movCachedJSON('/api/content/wisdom',300000)]);
+    D=window.MOVOCCO=boot;
+    TG_GUIDES=guides.guides||[];TG_UNDER=guides.under||[];TG_LOCAL=guides.local||[];TG_TIPS=guides.tips||[];
+    EXP=explore.destinations||[];
+    LW_TIPS=wisdom.tips||[];LW_PHRASES=wisdom.phrases||[];LW_CULTURE=wisdom.culture||[];
+    LW_PRACTICAL=wisdom.practical||[];LW_PLACES=wisdom.places||[];LW_JOURNEY=wisdom.journey||{};
+  }catch(e){console.error('[movocco] data unavailable',e);
+    const m=document.querySelector('main');if(m){const p=document.createElement('p');p.className='mapoff';
+      p.textContent=lang==='fr'?'Données indisponibles pour le moment. Réessayez dans un instant.':'Data unavailable right now. Please try again in a moment.';m.prepend(p)}}
+  render();
+})();
 // Motion: scroll reveal + header shadow (respect reduced motion via CSS)
 (function(){var els=document.querySelectorAll('.mapwrap,section,footer');els.forEach(function(e){e.classList.add('reveal')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}

@@ -1,9 +1,9 @@
 // Movocco fullstack local server — Node stdlib only, no dependencies.
-// Serves the frontend + JSON API. Step 9: planner fares, Amalway stations and
-// published lines read live from Supabase (server-side, anon role, see
-// supabase.js); route pairs/notes stay in the verified bundled pack (data.js)
-// because the DB holds no per-line stop order. Any DB failure falls back to
-// bundled data and the response says source: 'bundled-fallback'.
+// Serves the frontend + JSON API. ALL data (places, hubs, modes, routes,
+// trips, prices, phrases, guides, explore, wisdom, line geometry) reads
+// live from Supabase (server-side, anon role, see supabase.js). There is
+// no bundled dataset: if the database is unreachable the API answers
+// 503 {source:'unavailable'} instead of serving stale hardcoded data.
 // Run: node server.js  ->  http://127.0.0.1:4173
 // Step 12 Vercel: api/index.js re-exports `handler` as a serverless
 // function; local run is identical (same handler, plain http server).
@@ -14,9 +14,6 @@ const { URL } = require('url');
 const { createDb } = require('./supabase.js');
 const { createAuth } = require('./auth.js');
 
-global.window = {};
-require('./data.js');
-const D = global.window.MOVOCCO;
 const ROOT = __dirname;
 const PORT = process.env.PORT || 4173;
 const db = createDb();
@@ -26,7 +23,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 // supabase.js is server-only and deliberately NOT in this whitelist.
 const STATIC = new Set(['index.html', 'destinations.html', 'destination.html', 'saved.html', 'transport.html', 'hubs.html', 'explore.html', 'wisdom.html', 'account.html', 'dashboard.html',
   '404.html', '500.html', 'about.html', 'access-denied.html', 'accessibility.html', 'changelog.html', 'coming-soon.html', 'contact.html', 'contributions.html', 'cookies.html', 'data-deletion.html', 'disclaimer.html', 'forgot-password.html', 'help.html', 'how-it-works.html', 'maintenance.html', 'notifications.html', 'offline.html', 'privacy.html', 'report.html', 'reset-password.html', 'search.html', 'session-expired.html', 'suggest.html', 'terms.html', 'support.css', 'support.js', 'robots.txt', 'sitemap.xml',
-  'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'data.js', 'routes.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
+  'style.css', 'site.css', 'demo.css', 'pages.css', 'app.js', 'logo.png', 'logo-dark.png', 'logo-light.png', 'hero.jpg',
   'agadir-hero.jpg',
   'fonts/fraunces-latin.woff2', 'fonts/fraunces-latin-ext.woff2', 'fonts/fraunces-italic-latin.woff2',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2',
@@ -121,8 +118,7 @@ async function handleAuth(req, res, p) {
   }
 }
 
-// Live fare wins over bundled when the DB answered; unknown (null) bundled
-// fares stay unknown — a zone/stale fare is never replaced by the city fare.
+// Live fare wins when the DB answered; unknown (null) fares stay unknown.
 function liveFare(live, mode, bundledFare) {
   if (!live || bundledFare == null) return bundledFare;
   const f = live.fares[mode];
@@ -130,7 +126,7 @@ function liveFare(live, mode, bundledFare) {
 }
 
 // Cheapest-first plan from verified route table only. Unknown fares stay null, sorted last.
-function plan(fromId, toId, live) {
+function plan(fromId, toId, live, D) {
   const a = D.places.find(p => p.id === fromId), b = D.places.find(p => p.id === toId);
   if (!a || !b) return { error: 'unknown place' };
   if (a === b) return { error: 'from and to are the same place' };
@@ -152,7 +148,7 @@ function plan(fromId, toId, live) {
   return { from: a.id, to: b.id, walkKm: route ? route.walkKm || null : null,
     routeNote: route && route.note ? route.note : null,
     noDirectBus: !route, options: rows, checked: D.checked,
-    source: live ? 'supabase' : 'bundled-fallback' };
+    source: 'supabase' };
 }
 
 async function handler(req, res) {
@@ -164,10 +160,29 @@ async function handler(req, res) {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method not allowed' });
   if (p.startsWith('/api/')) {
-    const live = await db.live();   // null = bundled fallback, still answers
+    let D, live;
+    try { [D, live] = await Promise.all([db.webData('bootstrap'), db.live()]); }
+    catch (e) { console.error('[movocco] database unavailable:', e.message);
+      return json(res, 503, { error: 'data_unavailable', source: 'unavailable' }); }
     if (p === '/api/health') return json(res, 200, { ok: true, app: 'movocco', checked: D.checked,
-      source: live ? 'supabase' : 'bundled-fallback',
-      lines: live ? live.lines.length : null, stops: live ? live.stopsTotal : null });
+      source: 'supabase', lines: live ? live.lines.length : null, stops: live ? live.stopsTotal : null });
+    if (p === '/api/bootstrap') return json(res, 200, { ...D, source: 'supabase' });
+    if (p.startsWith('/api/content/')) {
+      const key = p.slice('/api/content/'.length);
+      if (!['guides', 'explore', 'wisdom'].includes(key)) return json(res, 404, { error: 'not found' });
+      try { return json(res, 200, await db.webData(key)); }
+      catch (e) { return json(res, 503, { error: 'data_unavailable', source: 'unavailable' }); }
+    }
+    if (p === '/api/lines/geometry') {
+      const ref = (url.searchParams.get('ref') || '').toUpperCase();
+      if (ref && !/^(L-?AE|L\d+|AMALWAY)$/.test(ref)) return json(res, 400, { error: 'invalid ref' });
+      try { const rows = await db.geometry(ref || null);
+        return json(res, 200, { source: 'supabase', type: 'FeatureCollection',
+          features: rows.map(r => ({ type: 'Feature', geometry: r.geometry,
+            properties: { ref: r.ref, osm_relation: r.osm_relation, name: r.name,
+              from: r.from_name, to: r.to_name, length_km: r.length_km, stops: r.stops } })) }); }
+      catch (e) { return json(res, 503, { error: 'data_unavailable', source: 'unavailable' }); }
+    }
     if (p === '/api/places') return json(res, 200, D.places);
     if (p === '/api/modes') return json(res, 200, D.modes.map(m =>
       ({ ...m, fare: liveFare(live, m.id, m.fare),
@@ -177,11 +192,11 @@ async function handler(req, res) {
     if (p === '/api/stations') return json(res, 200,
       live && live.amalwayStations.length ? live.amalwayStations : D.amalwayStations);
     if (p === '/api/lines') return json(res, 200,
-      { source: live ? 'supabase' : 'bundled-fallback', lines: live ? live.lines : [] });
+      { source: 'supabase', lines: live ? live.lines : [] });
     if (p === '/api/plan') {
       const from = url.searchParams.get('from') || '', to = url.searchParams.get('to') || '';
       if (!/^[a-z]+$/.test(from) || !/^[a-z]+$/.test(to)) return json(res, 400, { error: 'invalid place id' });
-      const out = plan(from, to, live);
+      const out = plan(from, to, live, D);
       return json(res, out.error ? 400 : 200, out);
     }
     return json(res, 404, { error: 'not found' });
