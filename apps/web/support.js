@@ -6,6 +6,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lang=()=>{try{return localStorage.getItem('movocco-lang')==='fr'?'fr':'en'}catch(e){return 'en'}};
 async function api(path,body){
+ if(!body&&window.movCachedJSON&&(path==='/api/contributions'||path==='/api/reports'))return window.movCachedJSON(path,60000);
  const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-Movocco-Auth':'1'},body:body?JSON.stringify(body):undefined});
  const d=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(d.error||'failed'),{status:r.status}); return d;
 }

@@ -215,8 +215,11 @@ async function handler(req, res) {
     headers(res, MIME[path.extname(file)] || 'application/octet-stream');
     // Assets revalidate instead of sitting in a browser for a day; vercel.json
     // carries the same rule for production (vendor/ and fonts/ stay immutable).
-    res.setHeader('Cache-Control', file.startsWith('vendor/') || file.startsWith('fonts/')
-      ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate');
+    const versioned=/[?&]v=/.test(req.url||'');
+    res.setHeader('Cache-Control', file.startsWith('vendor/') || file.startsWith('fonts/') || (versioned && /\.(css|js)$/.test(file))
+      ? 'public, max-age=31536000, immutable'
+      : /\.(png|jpe?g|webp|svg|ico|mp3)$/.test(file) ? 'public, max-age=604800, stale-while-revalidate=86400'
+      : 'public, max-age=0, must-revalidate');
     res.writeHead(200); res.end(req.method === 'HEAD' ? undefined : buf);
   });
 }
