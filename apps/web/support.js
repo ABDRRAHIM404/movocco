@@ -52,16 +52,15 @@ if(reset){
 // Search over real data + pages
 const searchForm=$('sup-search');
 if(searchForm){
- const D=window.MOVOCCO||{places:[],modes:[],hubs:[]};
  const pages=[['Plan a trip','destinations.html','Compare journeys and prices'],['Explore destinations','explore.html','Places around Agadir'],['Transport guide','transport.html','How each transport works'],['Stations','hubs.html','Where transport leaves from'],['Local Wisdom','wisdom.html','Darija phrases and tips'],['Help Center','help.html','Answers and help'],['About Movocco','about.html','What Movocco is'],['Saved','saved.html','Your saved journeys'],['Account','account.html','Sign in and your submissions']];
- const index=[
+ const buildIndex=()=>{const D=window.MOVOCCO||{places:[],modes:[],hubs:[]};return[
   ...D.places.map(p=>({cat:'Place',title:p[lang()]||p.en,desc:'Nearest stop: '+(p.stop||''),href:'destination.html?place='+encodeURIComponent(p.id),keys:(p.en+' '+p.fr+' '+(p.stop||'')).toLowerCase()})),
   ...D.modes.map(m=>({cat:'Transport',title:m[lang()]||m.en,desc:(m.fareLabel&&(m.fareLabel[lang()]||m.fareLabel.en))||'',href:'transport.html',keys:(m.en+' '+m.fr).toLowerCase()})),
   ...D.hubs.map(h=>{const p=D.places.find(x=>x.id===h.place);const name=p?(p[lang()]||p.en):h.id;return{cat:'Station',title:name,desc:(h.note&&(h.note[lang()]||h.note.en))||'',href:'hubs.html',keys:(name+' station hub').toLowerCase()}}),
-  ...pages.map(p=>({cat:'Page',title:p[0],desc:p[2],href:p[1],keys:(p[0]+' '+p[2]).toLowerCase()}))];
+  ...pages.map(p=>({cat:'Page',title:p[0],desc:p[2],href:p[1],keys:(p[0]+' '+p[2]).toLowerCase()}))]};
  const run=()=>{
   const q=$('q').value.trim().toLowerCase(),cat=$('cat').value;
-  const out=index.filter(x=>(!cat||x.cat===cat)&&(!q||x.keys.includes(q)||x.title.toLowerCase().includes(q)));
+  const out=buildIndex().filter(x=>(!cat||x.cat===cat)&&(!q||x.keys.includes(q)||x.title.toLowerCase().includes(q)));
   $('search-results').innerHTML=out.length?out.map(x=>`<a class="sup-result" href="${esc(x.href)}"><span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p></span><span class="sup-tag">${esc(x.cat)}</span></a>`).join('')
    :'<div class="sup-empty"><h2>No results</h2><p>Try a shorter word, or explore destinations instead.</p><a class="primary-btn" href="explore.html">Explore destinations →</a></div>';
   const u=new URL(location.href);q?u.searchParams.set('q',q):u.searchParams.delete('q');history.replaceState(null,'',u);
@@ -108,9 +107,8 @@ if(dash)(async()=>{
   const me=await api('/api/auth/me');
   if(!me.user){dash.innerHTML=`<div class="sup-empty"><h2>${L.signin}</h2><p>${L.signinB}</p><a class="primary-btn" href="account.html">${L.goSignin} →</a></div>`;return}
   const user=me.user; window.__movUser=user;
-  const D=window.MOVOCCO||{places:[],modes:[]};
-  const pname=id=>{const p=D.places.find(x=>x.id===id);return p?(p[lang()]||p.en):id};
-  const mname=id=>{const m=D.modes.find(x=>x.id===id);return m?(m[lang()]||m.en):id};
+  const pname=id=>{const D=window.MOVOCCO||{places:[],modes:[]};const p=D.places.find(x=>x.id===id);return p?(p[lang()]||p.en):id};
+  const mname=id=>{const D=window.MOVOCCO||{places:[],modes:[]};const m=D.modes.find(x=>x.id===id);return m?(m[lang()]||m.en):id};
   const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
   const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   const [c,r]=await Promise.all([api('/api/contributions').catch(()=>({items:[]})),api('/api/reports').catch(()=>({items:[]}))]);

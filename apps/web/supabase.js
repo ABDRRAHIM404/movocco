@@ -99,7 +99,22 @@ function createDb({ fetchImpl = fetch, env = process.env, ttlMs = TTL_MS, log = 
     return inflight;
   }
 
-  return { live, url };
+  const webCache=new Map();
+  async function webData(key){
+    const hit=webCache.get(key);
+    if(hit && Date.now()-hit.at<ttlMs) return hit.data;
+    if(!anonKey) throw new Error('SUPABASE_ANON_KEY not set');
+    const {rows}=await get('/web_data?select=payload,updated_at&key=eq.'+encodeURIComponent(key));
+    if(!rows.length) throw new Error('web_data missing: '+key);
+    const data=rows[0].payload; webCache.set(key,{at:Date.now(),data}); return data;
+  }
+  async function geometry(ref){
+    if(!anonKey) throw new Error('SUPABASE_ANON_KEY not set');
+    const q=ref?('&ref=eq.'+encodeURIComponent(ref)):'';
+    const {rows}=await get('/line_geometries?select=ref,osm_relation,name,from_name,to_name,length_km,geometry,stops&order=ref'+q);
+    return rows;
+  }
+  return { live, url, webData, geometry };
 }
 
 module.exports = { createDb, mapFares, config, DEFAULT_URL };

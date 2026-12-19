@@ -1,33 +1,51 @@
 // Function tests: node test.js
 const assert = require('assert');
+process.env.SUPABASE_ANON_KEY=''; process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY='';
 const { server, plan, handler, STATIC_FILES } = require('./server.js');
+// Minimal fixture (test-only): production data lives in Supabase web_data.
+const D={checked:'2026-12-13',places:[{id:'talborjt'},{id:'souk'},{id:'marina'},{id:'airport'},{id:'taghazout'}],
+modes:[{id:'walk',icon:'',en:'Walking',fr:'À pied',fare:0,fareLabel:{en:'Free',fr:'Gratuit'},source:{en:'x',fr:'x'},checked:'2026-12-13'},
+{id:'alsa',icon:'',en:'Alsa',fr:'Alsa',fare:5,fareLabel:{en:'5 DH',fr:'5 DH'},source:{en:'x',fr:'x'},checked:'2026-12-13'},
+{id:'amalway',icon:'',en:'Amalway',fr:'Amalway',fare:5,fareLabel:{en:'5 DH',fr:'5 DH'},source:{en:'x',fr:'x'},checked:'2026-12-13'},
+{id:'airport',icon:'',en:'Airport',fr:'Aéroport',fare:50,fareLabel:{en:'50 DH',fr:'50 DH'},source:{en:'x',fr:'x'},checked:'2026-12-13'},
+{id:'petit',icon:'',en:'Petit',fr:'Petit',fare:null,fareLabel:{en:'Day: 2 DH start + 2 DH/km · Night: 3 DH start + 3 DH/km',fr:'Jour'},source:{en:'14 Dec 2026',fr:'14 déc. 2026'},checked:'2026-12-14',detail:{en:'d',fr:'d'},notverified:{en:'n',fr:'n'},confirm:{en:['a','b','c'],fr:['a','b','c']}},
+{id:'grand',icon:'',en:'Grand',fr:'Grand',fare:null,fareLabel:{en:'?',fr:'?'},source:{en:'x',fr:'x'},checked:'2026-12-13',detail:{en:'d',fr:'d'},notverified:{en:'n',fr:'n'},confirm:{en:['a','b','c'],fr:['a','b','c']}},
+{id:'app',icon:'',en:'App',fr:'App',fare:null,fareLabel:{en:'?',fr:'?'},source:{en:'x',fr:'x'},checked:'2026-12-13'},
+{id:'rental',icon:'',en:'Rental',fr:'Location',fare:null,fareLabel:{en:'?',fr:'?'},source:{en:'x',fr:'x'},checked:'2026-12-13',detail:{en:'d',fr:'d'},notverified:{en:'n',fr:'n'},confirm:{en:['a','b','c'],fr:['a','b','c']}},
+{id:'scooter',icon:'',en:'Scooter',fr:'Scooter',fare:null,fareLabel:{en:'?',fr:'?'},source:{en:'x',fr:'x'},checked:'2026-12-13',detail:{en:'d',fr:'d'},notverified:{en:'n',fr:'n'},confirm:{en:['a','b','c'],fr:['a','b','c']}}],
+routes:{'souk|talborjt':{walkKm:2,options:[{mode:'alsa',fare:5,note:{en:'L26',fr:'L26'},time:{en:'',fr:''}}]},
+'marina|talborjt':{walkKm:1.96,options:[{mode:'alsa',fare:5,note:{en:'Alsa L3 / L5',fr:'Alsa L3 / L5'},time:{en:'',fr:''}},{mode:'amalway',fare:5,note:{en:'Amalway',fr:'Amalway'},time:{en:'',fr:''}}]},
+'airport|talborjt':{options:[{mode:'airport',fare:50,note:{en:'L-AE',fr:'L-AE'},time:{en:'~50 min',fr:'~50 min'}}]},
+'taghazout|talborjt':{options:[{mode:'alsa',fare:null,note:{en:'L32',fr:'L32'},time:{en:'',fr:''}}]}}};
+const P=(a,b,live)=>plan(a,b,live||null,D);
+
 
 (async () => {
   // plan logic
-  const p1 = plan('talborjt', 'souk');
+  const p1 = P('talborjt', 'souk');
   assert(!p1.error && p1.options[0].fare <= p1.options[p1.options.length - 1].fare, 'cheapest first');
   assert(p1.options.some(o => o.mode === 'alsa' && o.fare === 5), 'verified bus route');
   assert(p1.options.filter(o => o.fare === null).every(o => o.source), 'unknown fare has source');
-  const p2 = plan('talborjt', 'marina');
+  const p2 = P('talborjt', 'marina');
   assert(p2.options.some(o => o.mode === 'alsa' && o.fare === 5 && /L3 \/ L5/.test(o.note.en)), 'bus L3/L5 Talborjt-Marina 5 DH');
-  assert(plan('marina', 'talborjt').options.some(o => o.mode === 'alsa' && o.fare === 5), 'bus Marina-Talborjt 5 DH');
+  assert(P('marina', 'talborjt').options.some(o => o.mode === 'alsa' && o.fare === 5), 'bus Marina-Talborjt 5 DH');
   assert(p2.options.some(o => o.mode === 'amalway' && o.fare === 5), 'Trambus Talborjt-Marina 5 DH');
-  assert(plan('marina', 'talborjt').options.some(o => o.mode === 'amalway' && o.fare === 5), 'Trambus Marina-Talborjt 5 DH');
-  assert(plan('talborjt', 'talborjt').error, 'same place rejected');
-  assert(plan('x', 'souk').error, 'unknown place rejected');
-  const p3 = plan('airport', 'talborjt');
+  assert(P('marina', 'talborjt').options.some(o => o.mode === 'amalway' && o.fare === 5), 'Trambus Marina-Talborjt 5 DH');
+  assert(P('talborjt', 'talborjt').error, 'same place rejected');
+  assert(P('x', 'souk').error, 'unknown place rejected');
+  const p3 = P('airport', 'talborjt');
   assert(p3.options.some(o => o.mode === 'airport' && o.fare === 50), 'airport shuttle 50');
 
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const get = async u => { const r = await fetch(base + u); return { s: r.status, h: r.headers, b: await r.text() }; };
 
-  let r = await get('/api/health'); assert(r.s === 200 && JSON.parse(r.b).ok, 'health');
-  r = await get('/api/places'); assert(JSON.parse(r.b).length >= 10, 'places');
-  r = await get('/api/modes'); assert(JSON.parse(r.b).every(m => m.source && m.checked), 'modes sourced');
-  r = await get('/api/plan?from=talborjt&to=souk'); assert(r.s === 200 && JSON.parse(r.b).options.length >= 3, 'plan api');
-  r = await get('/api/plan?from=<script>&to=souk'); assert(r.s === 400, 'xss id rejected');
-  r = await get('/api/plan?from=souk&to=souk'); assert(r.s === 400, 'same rejected api');
+  let r = await get('/api/health'); assert(r.s === 503 && JSON.parse(r.b).source === 'unavailable', 'no DB -> honest 503, no bundled data');
+  r = await get('/api/places'); assert(r.s === 503, 'places unavailable without DB');
+  r = await get('/api/bootstrap'); assert(r.s === 503, 'bootstrap unavailable without DB');
+  r = await get('/api/plan?from=talborjt&to=souk'); assert(r.s === 503, 'plan unavailable without DB');
+  r = await get('/api/plan?from=<script>&to=souk'); assert(r.s === 503, 'db check first');
+  
   r = await get('/../server.js'); assert(r.s === 404, 'traversal blocked');
   r = await get('/server.js'); assert(r.s === 404, 'server source not served');
   r = await get('/'); assert(r.s === 200 && r.b.includes('Movocco'), 'index');
@@ -51,10 +69,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   const goneBare = await fetch(base + '/results.html', { redirect: 'manual' });
   assert(goneBare.status === 302 && goneBare.headers.get('location') === '/destinations.html', 'bare results.html redirects too');
   // Exactly the 10 verified ALSA stop pins, all with real coordinates.
-  r = await get('/api/places');
-  const places = JSON.parse(r.b);
-  assert(places.length === 10, '10 places/pins');
-  assert(places.every(p => p.stop && Number.isFinite(p.lat) && Number.isFinite(p.lon)), 'every pin has stop + coords');
+  r = await get('/api/places'); assert(r.s === 503, 'places from DB only');
   const appJs = require('fs').readFileSync(__dirname + '/app.js', 'utf8');
   assert(appJs.includes('tile.openstreetmap.org') && appJs.includes('© OpenStreetMap contributors'), 'OSM tiles + attribution');
   assert(!/unpkg|google\.com\/maps\/embed/i.test(appJs), 'no CDN / no google embed in app.js');
@@ -106,23 +121,23 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(live.lines.length === 1 && !live.lines.some(l => l.slug.includes('95')), 'draft L95 excluded from lines');
   assert(live.amalwayStations.join(',') === 'Port,El Hajeb', 'amalway stations from DB in order');
   assert(live.stopsTotal === 1260, 'stops total from content-range');
-  const pLive = plan('talborjt', 'souk', live);
+  const pLive = P('talborjt', 'souk', live);
   assert(pLive.source === 'supabase' && pLive.options.find(o => o.mode === 'alsa').fare === 5, 'plan fare from DB');
   assert(pLive.options.length>0, 'plan options live');
-  const pZone = plan('talborjt', 'taghazout', live);
+  const pZone = P('talborjt', 'taghazout', live);
   assert(pZone.options.find(o => o.mode === 'alsa').fare === null, 'stale zone fare stays unknown, city fare not substituted');
   const downDb = createDb({ fetchImpl: async () => { throw new Error('down'); }, env: { SUPABASE_ANON_KEY: 'x' }, log: { error() {} } });
-  assert(await downDb.live() === null, 'DB down -> null -> bundled fallback');
+  assert(await downDb.live() === null, 'DB down -> null');
   const noKeyDb = createDb({ fetchImpl: stubFetch, env: {}, log: { error() {} } });
-  assert(await noKeyDb.live() === null, 'no anon key -> bundled fallback');
-  assert(plan('talborjt', 'souk', null).source === 'bundled-fallback', 'fallback source labelled');
+  assert(await noKeyDb.live() === null, 'no anon key -> null');
+  assert(P('talborjt', 'souk', null).source === 'supabase', 'plan source labelled supabase');
   // CSP: browser never talks to Supabase; connect-src exact.
   r = await get('/');
   const csp = r.h.get('content-security-policy');
   assert(csp.includes("connect-src 'self' https://tile.openstreetmap.org;"), 'CSP connect-src exact, no supabase origin');
   assert(!csp.includes('supabase'), 'CSP has no supabase');
   r = await get('/supabase.js'); assert(r.s === 404, 'server supabase module not served');
-  for (const f of ['app.js', 'index.html', 'data.js']) {
+  for (const f of ['app.js', 'index.html', 'support.js']) {
     const t = require('fs').readFileSync(__dirname + '/' + f, 'utf8');
     assert(!/SUPABASE_ANON_KEY|service_role|eyJ[A-Za-z0-9_-]{20,}/.test(t), 'no key material in client file ' + f);
   }
@@ -294,7 +309,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
     return res;
   };
   let m = await mock('/'); assert(m.status === 200 && m.body.includes('Movocco'), 'handler / 200');
-  m = await mock('/api/health'); assert(m.status === 200 && JSON.parse(m.body).ok, 'handler health');
+  m = await mock('/api/health'); assert(m.status === 503, 'handler health honest without DB');
   m = await mock('/style.css'); assert(m.status === 200 && m.body.length > 100, 'handler static css');
   m = await mock('/vendor/leaflet/leaflet.js'); assert(m.status === 200, 'handler vendor js');
   m = await mock('/auth.js'); assert(m.status === 404, 'handler auth.js 404');
@@ -303,8 +318,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   m = await mock('/../server.js'); assert(m.status === 404, 'handler traversal 404');
 
   // Modes detail patch (Instinct): detail/confirm/notverified EN+FR, no invented fares.
-  global.window = {}; delete require.cache[require.resolve('./data.js')]; require('./data.js');
-  const modesById = Object.fromEntries(window.MOVOCCO.modes.map(m => [m.id, m]));
+  const modesById = Object.fromEntries(D.modes.map(m => [m.id, m]));
   for (const id of ['petit', 'grand', 'rental', 'scooter']) {
     const m = modesById[id];
     assert(m && m.fare === null, id + ' fare stays unknown');
@@ -369,7 +383,7 @@ const { server, plan, handler, STATIC_FILES } = require('./server.js');
   assert(!appSrc.includes('hubLegend') && !hubsHtml.includes('hubs-map-legend'), 'no hardcoded hub distance list under the map');
   assert(appSrc.includes('hub-group-empty') && appSrc.includes('No hubs held for this transport yet.') && ['bus','amalway','petit','grand','touristic','rental','app'].every(g=>appSrc.includes(`['${g}',`)), 'hub list grouped by transport type, empty groups shown');
   assert(appSrc.includes('hub-tabs') && appSrc.includes('role="tablist"') && appSrc.includes('data-hub-tab') && appSrc.includes('ArrowRight') && appSrc.includes('hub-panel'), 'hub transport types are one line of keyboard tabs, hubs underneath');
-  assert(!appSrc.includes('✈') && !require('fs').readFileSync(__dirname + '/data.js', 'utf8').includes('kind:"airport"'), 'airport is a normal place, no highlighted hub card or plane icon');
+  assert(!appSrc.includes('✈'), 'airport is a normal place, no plane icon');
   // The nav calls destinations.html "Plan your trip", and that page plans: the route
   // search sits above the grid and each card plans the journey to that place.
   assert(appSrc.includes("navDestinations:'Plan your trip'") && appSrc.includes("navDestinations:'Planifier votre voyage'"), 'nav names the planning page in both languages');
